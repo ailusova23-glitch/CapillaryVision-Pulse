@@ -9,7 +9,7 @@
   "description": "Превентивна DeepTech-екосистема самоконтролю мікроциркуляції, відновлення та профілактики.",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23240912'/%3E%3Ccircle cx='96' cy='96' r='54' fill='none' stroke='%23e11d48' stroke-width='12'/%3E%3Ctext x='96' y='108' font-family='sans-serif' font-size='40' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E10X%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23ff4d6d'/%3E%3Cstop offset='65%25' stop-color='%23590d22'/%3E%3Cstop offset='100%25' stop-color='%231d040c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ccircle cx='96' cy='96' r='62' fill='none' stroke='%23ffb3c1' stroke-opacity='0.35' stroke-width='3' stroke-dasharray='8 6'/%3E%3Ccircle cx='96' cy='96' r='44' fill='rgba(255,255,255,0.08)' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M52 100 H76 L86 74 L98 122 L110 86 L120 100 H140' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='96' y='156' font-family='sans-serif' font-size='18' font-weight='800' fill='%23ffe5ec' text-anchor='middle'%3ECAPILLARY%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
