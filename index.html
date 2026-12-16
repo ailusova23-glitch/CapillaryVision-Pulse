@@ -26,6 +26,7 @@
       --warn: #f59e0b;
       --crit: #ef4444;
       --info: #38bdf8;
+      --gold: #fbbf24;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
       --radius: 16px;
     }
@@ -359,7 +360,23 @@
     .cal-day.st-crit { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.75); }
     .cal-day.st-info { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.7); }
 
-    .chat-layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+    .chat-layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .contact-row .nav-btn {
+      margin-bottom: 0;
+      flex: 1;
+      min-width: 0;
+    }
+    .contact-del-btn {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
     .chat-messages {
       min-height: 210px;
       max-height: 310px;
@@ -379,6 +396,33 @@
     .msg.alert { background: rgba(239, 68, 68, 0.24); border: 1px solid #ef4444; align-self: stretch; max-width: 100%; }
 
     .badge.locked { opacity: 0.56; }
+
+    .superprize-card {
+      border: 2px solid var(--gold);
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), var(--bg-card));
+    }
+
+    .clinic-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
 
     .toast {
       position: fixed;
@@ -478,6 +522,7 @@
       <button class="nav-btn active" data-tab="scan" id="nav-scan">Сканування</button>
       <button class="nav-btn" data-tab="history" id="nav-history">Історія сканувань</button>
       <button class="nav-btn" data-tab="diagnostics" id="nav-diagnostics">Діагностика судин</button>
+      <button class="nav-btn" data-tab="clinics" id="nav-clinics">Лікарні України</button>
       <button class="nav-btn" data-tab="tasks" id="nav-tasks">Завдання</button>
       <button class="nav-btn" data-tab="habits" id="nav-habits">Трекер звичок</button>
       <button class="nav-btn" data-tab="calendar" id="nav-calendar">Календар</button>
@@ -689,7 +734,68 @@
         </div>
       </section>
 
-      <!-- 4. ЗАВДАННЯ -->
+      <!-- 4. ЛІКАРНІ УКРАЇНИ (ЗА СПЕЦІАЛІЗАЦІЄЮ ТА КРИТЕРІЯМИ) -->
+      <section id="tab-clinics" class="panel" style="display:none;">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 id="clinicsHeading">Медичні заклади України (підбір за спеціалізацією)</h2>
+            <p class="muted" style="margin:0;">Оберіть місто, профіль діагностики та критерії підбору без суб'єктивних рейтингів.</p>
+          </div>
+          <button class="ghost" id="btnCopyReportForClinic">Скопіювати мій звіт для прийому</button>
+        </div>
+
+        <div class="card mt-16">
+          <div class="grid-3">
+            <div>
+              <label style="display:block; font-size:0.86rem;">
+                Місто України:
+                <select id="clinicCitySelect" class="mt-12"></select>
+              </label>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.86rem;">
+                Спеціалізація / профіль:
+                <select id="clinicSpecSelect" class="mt-12">
+                  <option value="all">Усі судинні та кардіо-профілі</option>
+                  <option value="cardiology">Кардіологія та кардіодіагностика</option>
+                  <option value="angiology">Ангіологія та судинна хірургія</option>
+                  <option value="ultrasound">УЗД судин / доплерографія</option>
+                  <option value="capillaroscopy">Мікроциркуляція / капіляроскопія</option>
+                </select>
+              </label>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.86rem;">
+                Сортувати за критерієм:
+                <select id="clinicSortSelect" class="mt-12">
+                  <option value="spec_depth">Широта профільної діагностики</option>
+                  <option value="level">Рівень закладу (центри -> лікарні -> медцентри)</option>
+                  <option value="online">Наявність попереднього / онлайн-запису</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="row mt-12">
+            <label class="row" style="cursor:pointer;">
+              <input type="checkbox" id="chkClinicOnlyPublic" style="width:auto;" />
+              <span>Лише державні / комунальні та профільні інститути</span>
+            </label>
+            <label class="row" style="cursor:pointer;">
+              <input type="checkbox" id="chkClinicOnlineBooking" style="width:auto;" />
+              <span>Лише із попереднім електронним записом</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="clinicsList" class="grid-2 mt-16"></div>
+
+        <div class="disclaimer mt-16">
+          <strong>Довідкова інформація:</strong> Перелік сформовано за медичним профілем, рівнем спеціалізації та доступністю діагностичного обладнання. Довідник допомагає зорієнтуватися у виборі фахівця після превентивного скринінгу й не є рекламою чи медичним призначенням.
+        </div>
+      </section>
+
+      <!-- 5. ЗАВДАННЯ -->
       <section id="tab-tasks" class="panel" style="display:none;">
         <div class="row" style="justify-content:space-between;">
           <div>
@@ -705,7 +811,7 @@
         </div>
       </section>
 
-      <!-- 5. ТРЕКЕР ЗВИЧОК -->
+      <!-- 6. ТРЕКЕР ЗВИЧОК -->
       <section id="tab-habits" class="panel" style="display:none;">
         <h2>Трекер звичок для судинного тонусу</h2>
         <p class="muted">Фіксуйте регулярні корисні дії та налаштуйте спливаюче нагадування про трекінг.</p>
@@ -733,7 +839,7 @@
         <div id="habitsGrid" class="grid-2 mt-16"></div>
       </section>
 
-      <!-- 6. КАЛЕНДАР -->
+      <!-- 7. КАЛЕНДАР -->
       <section id="tab-calendar" class="panel" style="display:none;">
         <div class="row" style="justify-content:space-between;">
           <div>
@@ -750,7 +856,7 @@
         <div id="calendarDayDetails" class="card mt-16">Оберіть день у календарі, щоб побачити деталі.</div>
       </section>
 
-      <!-- 7. АУДІОРЕЛАКС -->
+      <!-- 8. АУДІОРЕЛАКС -->
       <section id="tab-audio" class="panel" style="display:none;">
         <h2>Аудіорелаксація, частоти та звуки природи</h2>
         <p class="muted">Звуковий супровід для розслаблення та зняття напруги.</p>
@@ -805,10 +911,10 @@
         </div>
       </section>
 
-      <!-- 8. КЛІНІЧНИЙ МЕСЕНДЖЕР -->
+      <!-- 9. КЛІНІЧНИЙ МЕСЕНДЖЕР -->
       <section id="tab-messenger" class="panel" style="display:none;">
         <h2 id="messengerHeading">Клінічний месенджер</h2>
-        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Запити на спільний чат та повідомлення передаються через вбудований хмарний канал за індивідуальним кодом.</p>
+        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Запити на спільний чат та повідомлення передаються через вбудований хмарний канал за індивідуальним кодом; непотрібні контакти можна видалити.</p>
 
         <div class="card mt-16">
           <div class="row" style="justify-content:space-between;">
@@ -852,7 +958,10 @@
                 <strong id="activeChatTitle">ШІ-асистент</strong>
                 <div class="muted" id="activeChatStatus" style="font-size:0.8rem;"></div>
               </div>
-              <button class="ghost" id="btnSendSummaryReport" style="padding:6px 12px; font-size:0.84rem;">Сформувати звіт</button>
+              <div class="row">
+                <button class="ghost" id="btnSendSummaryReport" style="padding:6px 12px; font-size:0.84rem;">Сформувати звіт</button>
+                <button class="danger" id="btnDeleteActiveChat" style="padding:6px 12px; font-size:0.84rem; display:none;">Видалити чат</button>
+              </div>
             </div>
             <div class="chat-messages mt-12" id="chatMessages"></div>
             <div class="row mt-12">
@@ -863,7 +972,7 @@
         </div>
       </section>
 
-      <!-- 9. ПРОГРЕС & ЕКО-ВПЛИВ -->
+      <!-- 10. ПРОГРЕС & ЕКО-ВПЛИВ -->
       <section id="tab-progress" class="panel" style="display:none;">
         <h2>Особистий прогрес та екологічний внесок</h2>
         <p class="muted">Оцінка впливу цифрового формату та PLA-адаптера, а також ваші початкові нотатки.</p>
@@ -884,18 +993,22 @@
         </div>
       </section>
 
-      <!-- 10. НАГОРОДИ -->
+      <!-- 11. НАГОРОДИ -->
       <section id="tab-rewards" class="panel" style="display:none;">
         <h2>🏆 Нагороди та серії (Streak)</h2>
-        <p class="muted">Регулярність відкриває нагороди та підтримує вашу серію.</p>
+        <p class="muted">Регулярність відкриває нагороди та наближає до головного призу за 30 днів безперервної серії.</p>
         <div class="grid-2 mt-16">
           <div class="card"><div class="muted">🔥 ПОТОЧНА СЕРІЯ</div><div class="metric-val" id="rewardCurrentStreak">0 днів</div></div>
           <div class="card"><div class="muted">🏅 НАЙКРАЩА СЕРІЯ</div><div class="metric-val" id="rewardBestStreak">0 днів</div></div>
         </div>
+
+        <!-- Картка суперпризу за 30 днів стріку -->
+        <div id="superPrizeBox" class="card superprize-card mt-16"></div>
+
         <div id="rewardsGrid" class="grid-3 mt-16"></div>
       </section>
 
-      <!-- 11. ПРОФІЛЬ ТА НАЛАШТУВАННЯ -->
+      <!-- 12. ПРОФІЛЬ ТА НАЛАШТУВАННЯ -->
       <section id="tab-settings" class="panel" style="display:none;">
         <h2 id="settingsHeading">Профіль та налаштування</h2>
         <p class="muted">Спочатку заповніть і збережіть дані профілю — після цього відкриється ваш персональний код із цифр і літер для зв'язку.</p>
@@ -992,29 +1105,201 @@
   <div id="toastBox" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "capillaryvision_pulse_v5";
+    const STORAGE_KEY = "capillaryvision_pulse_v6";
     const SUPPORT_DISPATCH_TARGET = ["ailusova23", "gmail.com"].join("@");
 
-    // Вбудований хмарний канал за замовчуванням (працює між двома телефонами без реєстрації та ручного введення URL)
+    // Вбудований хмарний канал за замовчуванням
     const BUILTIN_CLOUD_RELAY_BASE = "https://ntfy.sh";
     const CLOUD_TOPIC_PREFIX = "capillaryvision-pulse-v1-";
 
     const I18N = {
-      uk: { nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" }, disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.", scanHeading: "Мікроциркуляторний скринінг", gamesHeading: "Когнітивна пауза (на вибір)", messengerHeading: "Клінічний месенджер", settingsHeading: "Профіль та налаштування", installBtn: "Встановити на пристрій", enterBtn: "Увійти в екосистему" },
-      en: { nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", tasks: "Tasks", habits: "Habit Tracker", calendar: "Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" }, disclaimer: "<strong>Medical Disclaimer:</strong> Scans stay on your device; this tool is not a medical diagnosis.", scanHeading: "Microcirculatory Screening", gamesHeading: "Cognitive Break", messengerHeading: "Clinical Messenger", settingsHeading: "Profile & Settings", installBtn: "Install App", enterBtn: "Enter Ecosystem" },
-      de: { nav: { scan: "Scan", history: "Verlauf", diagnostics: "Gefäßanalyse", tasks: "Aufgaben", habits: "Gewohnheiten", calendar: "Kalender", audio: "Audio Relax", messenger: "Messenger", progress: "Fortschritt & Öko", rewards: "Auszeichnungen", settings: "Profil & Einstellungen" }, disclaimer: "<strong>Hinweis:</strong> Scans bleiben lokal auf dem Gerät; keine medizinische Diagnose.", scanHeading: "Mikrozirkulations-Screening", gamesHeading: "Kognitive Pause", messengerHeading: "Klinischer Messenger", settingsHeading: "Profil & Einstellungen", installBtn: "App installieren", enterBtn: "Starten" },
-      es: { nav: { scan: "Escaneo", history: "Historial", diagnostics: "Diagnóstico", tasks: "Tareas", habits: "Hábitos", calendar: "Calendario", audio: "Audio Relax", messenger: "Mensajería", progress: "Progreso y Eco", rewards: "Logros", settings: "Perfil y Ajustes" }, disclaimer: "<strong>Aviso:</strong> Los escaneos quedan en tu dispositivo; no es diagnóstico médico.", scanHeading: "Cribado de microcirculación", gamesHeading: "Pausa cognitiva", messengerHeading: "Mensajería clínica", settingsHeading: "Perfil y Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
-      fr: { nav: { scan: "Scan", history: "Historique", diagnostics: "Diagnostic", tasks: "Tâches", habits: "Habitudes", calendar: "Calendrier", audio: "Audio Relax", messenger: "Messagerie", progress: "Progrès et Éco", rewards: "Récompenses", settings: "Profil et Paramètres" }, disclaimer: "<strong>Avertissement :</strong> Les scans restent sur l'appareil ; pas un diagnostic médical.", scanHeading: "Dépistage microcirculatoire", gamesHeading: "Pause cognitive", messengerHeading: "Messagerie clinique", settingsHeading: "Profil et Paramètres", installBtn: "Installer l'app", enterBtn: "Entrer" },
-      it: { nav: { scan: "Scansione", history: "Cronologia", diagnostics: "Diagnostica", tasks: "Attività", habits: "Abitudini", calendar: "Calendario", audio: "Audio Relax", messenger: "Messenger", progress: "Progressi ed Eco", rewards: "Premi", settings: "Profilo e Impostazioni" }, disclaimer: "<strong>Avviso:</strong> Scansioni solo sul dispositivo; non è una diagnosi medica.", scanHeading: "Screening microcircolatorio", gamesHeading: "Pausa cognitiva", messengerHeading: "Messenger clinico", settingsHeading: "Profilo e Impostazioni", installBtn: "Installa app", enterBtn: "Entra" },
-      pl: { nav: { scan: "Skanowanie", history: "Historia", diagnostics: "Diagnostyka", tasks: "Zadania", habits: "Nawyki", calendar: "Kalendarz", audio: "Audio Relaks", messenger: "Komunikator", progress: "Postęp i Eko", rewards: "Nagrody", settings: "Profil i Ustawienia" }, disclaimer: "<strong>Zastrzeżenie:</strong> Wyniki skanów pozostają na urządzeniu; to nie diagnoza medyczna.", scanHeading: "Badanie mikrokrążenia", gamesHeading: "Przerwa poznawcza", messengerHeading: "Komunikator kliniczny", settingsHeading: "Profil i Ustawienia", installBtn: "Zainstaluj aplikację", enterBtn: "Wejdź" },
-      pt: { nav: { scan: "Escaneamento", history: "Histórico", diagnostics: "Diagnóstico", tasks: "Tarefas", habits: "Hábitos", calendar: "Calendário", audio: "Áudio Relax", messenger: "Mensagens", progress: "Progresso e Eco", rewards: "Recompensas", settings: "Perfil e Ajustes" }, disclaimer: "<strong>Aviso:</strong> Exames ficam no dispositivo; não é diagnóstico médico.", scanHeading: "Triagem da microcirculação", gamesHeading: "Pausa cognitiva", messengerHeading: "Mensagens clínicas", settingsHeading: "Perfil e Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
-      tr: { nav: { scan: "Tarama", history: "Geçmiş", diagnostics: "Analiz", tasks: "Görevler", habits: "Alışkanlıklar", calendar: "Takvim", audio: "Sesli Rahatlama", messenger: "Mesajlaşma", progress: "İlerleme ve Eko", rewards: "Ödüller", settings: "Profil ve Ayarlar" }, disclaimer: "<strong>Uyarı:</strong> Taramalar cihazda kalır; tıbbi tanı değildir.", scanHeading: "Mikrosirkülasyon taraması", gamesHeading: "Zihinsel mola", messengerHeading: "Klinik mesajlaşma", settingsHeading: "Profil ve Ayarlar", installBtn: "Uygulamayı yükle", enterBtn: "Giriş" },
-      ar: { nav: { scan: "الفحص", history: "السجل", diagnostics: "التشخيص", tasks: "المهام", habits: "العادات", calendar: "التقويم", audio: "استرخاء صوتي", messenger: "المراسلة", progress: "التقدم والبيئة", rewards: "المكافآت", settings: "الملف والإعدادات" }, disclaimer: "<strong>تنويه:</strong> الفحوصات تبقى على جهازك؛ ليست تشخيصاً طبياً.", scanHeading: "فحص الدورة الدقيقة", gamesHeading: "استراحة ذهنية", messengerHeading: "المراسلة السريرية", settingsHeading: "الملف والإعدادات", installBtn: "تثبيت التطبيق", enterBtn: "دخول" },
-      hi: { nav: { scan: "स्कैन", history: "इतिहास", diagnostics: "जांच", tasks: "कार्य", habits: "आदतें", calendar: "कैलेंडर", audio: "ऑडियो रिलैक्स", messenger: "संदेश", progress: "प्रगति और ईको", rewards: "पुरस्कार", settings: "प्रोफ़ाइल और सेटिंग्स" }, disclaimer: "<strong>सूचना:</strong> स्कैन आपके डिवाइस पर रहते हैं; यह चिकित्सा निदान नहीं है।", scanHeading: "माइक्रोसर्कुलेशन स्क्रीनिंग", gamesHeading: "संज्ञानात्मक विराम", messengerHeading: "क्लिनिकल मैसेंजर", settingsHeading: "प्रोफ़ाइल और सेटिंग्स", installBtn: "ऐप इंस्टॉल करें", enterBtn: "प्रवेश करें" },
-      zh: { nav: { scan: "扫描", history: "历史记录", diagnostics: "微循环分析", tasks: "每日任务", habits: "习惯追踪", calendar: "日历", audio: "音频放松", messenger: "临床消息", progress: "进度与环保", rewards: "奖励", settings: "个人资料与设置" }, disclaimer: "<strong>声明：</strong> 扫描数据仅保存在本地设备；不作为医疗诊断。", scanHeading: "微循环筛查", gamesHeading: "认知休息", messengerHeading: "临床消息", settingsHeading: "个人资料与设置", installBtn: "安装应用", enterBtn: "进入系统" },
-      ja: { nav: { scan: "スキャン", history: "履歴", diagnostics: "血管分析", tasks: "タスク", habits: "習慣トラッカー", calendar: "カレンダー", audio: "オーディオリラックス", messenger: "メッセンジャー", progress: "進捗とエコ", rewards: "バッジ", settings: "プロフィールと設定" }, disclaimer: "<strong>注意：</strong> スキャン結果は端末内に保存されます；医療診断ではありません。", scanHeading: "微小循環スクリーニング", gamesHeading: "認知リフレッシュ", messengerHeading: "クリニカルメッセンジャー", settingsHeading: "プロフィールと設定", installBtn: "アプリをインストール", enterBtn: "開始する" },
-      ko: { nav: { scan: "스캔", history: "기록", diagnostics: "혈관 분석", tasks: "할 일", habits: "습관 트래커", calendar: "캘린더", audio: "오디오 릴랙스", messenger: "메신저", progress: "진행 및 에코", rewards: "보상", settings: "프로필 및 설정" }, disclaimer: "<strong>안내:</strong> 스캔 기록은 기기에만 저장되며 의학적 진단이 아닙니다.", scanHeading: "미세순환 스크리닝", gamesHeading: "인지 휴식", messengerHeading: "클리니컬 메신저", settingsHeading: "프로필 및 설정", installBtn: "앱 설치", enterBtn: "시작하기" }
+      uk: { nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", clinics: "Лікарні України", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" }, disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.", scanHeading: "Мікроциркуляторний скринінг", gamesHeading: "Когнітивна пауза (на вибір)", clinicsHeading: "Медичні заклади України (підбір за спеціалізацією)", messengerHeading: "Клінічний месенджер", settingsHeading: "Профіль та налаштування", installBtn: "Встановити на пристрій", enterBtn: "Увійти в екосистему" },
+      en: { nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", clinics: "Clinics in Ukraine", tasks: "Tasks", habits: "Habit Tracker", calendar: "Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" }, disclaimer: "<strong>Medical Disclaimer:</strong> Scans stay on your device; this tool is not a medical diagnosis.", scanHeading: "Microcirculatory Screening", gamesHeading: "Cognitive Break", clinicsHeading: "Medical Centers in Ukraine (by Specialty)", messengerHeading: "Clinical Messenger", settingsHeading: "Profile & Settings", installBtn: "Install App", enterBtn: "Enter Ecosystem" },
+      de: { nav: { scan: "Scan", history: "Verlauf", diagnostics: "Gefäßanalyse", clinics: "Kliniken Ukraine", tasks: "Aufgaben", habits: "Gewohnheiten", calendar: "Kalender", audio: "Audio Relax", messenger: "Messenger", progress: "Fortschritt & Öko", rewards: "Auszeichnungen", settings: "Profil & Einstellungen" }, disclaimer: "<strong>Hinweis:</strong> Scans bleiben lokal auf dem Gerät; keine medizinische Diagnose.", scanHeading: "Mikrozirkulations-Screening", gamesHeading: "Kognitive Pause", clinicsHeading: "Medizinische Zentren (nach Fachgebiet)", messengerHeading: "Klinischer Messenger", settingsHeading: "Profil & Einstellungen", installBtn: "App installieren", enterBtn: "Starten" },
+      es: { nav: { scan: "Escaneo", history: "Historial", diagnostics: "Diagnóstico", clinics: "Clínicas Ucrania", tasks: "Tareas", habits: "Hábitos", calendar: "Calendario", audio: "Audio Relax", messenger: "Mensajería", progress: "Progreso y Eco", rewards: "Logros", settings: "Perfil y Ajustes" }, disclaimer: "<strong>Aviso:</strong> Los escaneos quedan en tu dispositivo; no es diagnóstico médico.", scanHeading: "Cribado de microcirculación", gamesHeading: "Pausa cognitiva", clinicsHeading: "Centros médicos por especialidad", messengerHeading: "Mensajería clínica", settingsHeading: "Perfil y Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
+      fr: { nav: { scan: "Scan", history: "Historique", diagnostics: "Diagnostic", clinics: "Cliniques Ukraine", tasks: "Tâches", habits: "Habitudes", calendar: "Calendrier", audio: "Audio Relax", messenger: "Messagerie", progress: "Progrès et Éco", rewards: "Récompenses", settings: "Profil et Paramètres" }, disclaimer: "<strong>Avertissement :</strong> Les scans restent sur l'appareil ; pas un diagnostic médical.", scanHeading: "Dépistage microcirculatoire", gamesHeading: "Pause cognitive", clinicsHeading: "Centres médicaux par spécialité", messengerHeading: "Messagerie clinique", settingsHeading: "Profil et Paramètres", installBtn: "Installer l'app", enterBtn: "Entrer" },
+      it: { nav: { scan: "Scansione", history: "Cronologia", diagnostics: "Diagnostica", clinics: "Cliniche Ucraina", tasks: "Attività", habits: "Abitudini", calendar: "Calendario", audio: "Audio Relax", messenger: "Messenger", progress: "Progressi ed Eco", rewards: "Premi", settings: "Profilo e Impostazioni" }, disclaimer: "<strong>Avviso:</strong> Scansioni solo sul dispositivo; non è una diagnosi medica.", scanHeading: "Screening microcircolatorio", gamesHeading: "Pausa cognitiva", clinicsHeading: "Centri medici per specializzazione", messengerHeading: "Messenger clinico", settingsHeading: "Profilo e Impostazioni", installBtn: "Installa app", enterBtn: "Entra" },
+      pl: { nav: { scan: "Skanowanie", history: "Historia", diagnostics: "Diagnostyka", clinics: "Placówki Ukraina", tasks: "Zadania", habits: "Nawyki", calendar: "Kalendarz", audio: "Audio Relaks", messenger: "Komunikator", progress: "Postęp i Eko", rewards: "Nagrody", settings: "Profil i Ustawienia" }, disclaimer: "<strong>Zastrzeżenie:</strong> Wyniki skanów pozostają na urządzeniu; to nie diagnoza medyczna.", scanHeading: "Badanie mikrokrążenia", gamesHeading: "Przerwa poznawcza", clinicsHeading: "Placówki medyczne według specjalizacji", messengerHeading: "Komunikator kliniczny", settingsHeading: "Profil i Ustawienia", installBtn: "Zainstaluj aplikację", enterBtn: "Wejdź" },
+      pt: { nav: { scan: "Escaneamento", history: "Histórico", diagnostics: "Diagnóstico", clinics: "Clínicas Ucrânia", tasks: "Tarefas", habits: "Hábitos", calendar: "Calendário", audio: "Áudio Relax", messenger: "Mensagens", progress: "Progresso e Eco", rewards: "Recompensas", settings: "Perfil e Ajustes" }, disclaimer: "<strong>Aviso:</strong> Exames ficam no dispositivo; não é diagnóstico médico.", scanHeading: "Triagem da microcirculação", gamesHeading: "Pausa cognitiva", clinicsHeading: "Centros médicos por especialidade", messengerHeading: "Mensagens clínicas", settingsHeading: "Perfil e Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
+      tr: { nav: { scan: "Tarama", history: "Geçmiş", diagnostics: "Analiz", clinics: "Klinikler Ukrayna", tasks: "Görevler", habits: "Alışkanlıklar", calendar: "Takvim", audio: "Sesli Rahatlama", messenger: "Mesajlaşma", progress: "İlerleme ve Eko", rewards: "Ödüller", settings: "Profil ve Ayarlar" }, disclaimer: "<strong>Uyarı:</strong> Taramalar cihazda kalır; tıbbi tanı değildir.", scanHeading: "Mikrosirkülasyon taraması", gamesHeading: "Zihinsel mola", clinicsHeading: "Uzmanlığa göre tıp merkezleri", messengerHeading: "Klinik mesajlaşma", settingsHeading: "Profil ve Ayarlar", installBtn: "Uygulamayı yükle", enterBtn: "Giriş" },
+      ar: { nav: { scan: "الفحص", history: "السجل", diagnostics: "التشخيص", clinics: "المستشفيات", tasks: "المهام", habits: "العادات", calendar: "التقويم", audio: "استرخاء صوتي", messenger: "المراسلة", progress: "التقدم والبيئة", rewards: "المكافآت", settings: "الملف والإعدادات" }, disclaimer: "<strong>تنويه:</strong> الفحوصات تبقى على جهازك؛ ليست تشخيصاً طبياً.", scanHeading: "فحص الدورة الدقيقة", gamesHeading: "استراحة ذهنية", clinicsHeading: "المراكز الطبية حسب التخصص", messengerHeading: "المراسلة السريرية", settingsHeading: "الملف والإعدادات", installBtn: "تثبيت التطبيق", enterBtn: "دخول" },
+      hi: { nav: { scan: "स्कैन", history: "इतिहास", diagnostics: "जांच", clinics: "अस्पताल", tasks: "कार्य", habits: "आदतें", calendar: "कैलेंडर", audio: "ऑडियो रिलैक्स", messenger: "संदेश", progress: "प्रगति और ईको", rewards: "पुरस्कार", settings: "प्रोफ़ाइल और सेटिंग्स" }, disclaimer: "<strong>सूचना:</strong> स्कैन आपके डिवाइस पर रहते हैं; यह चिकित्सा निदान नहीं है।", scanHeading: "माइक्रोसर्कुलेशन स्क्रीनिंग", gamesHeading: "संज्ञानात्मक विराम", clinicsHeading: "विशेषज्ञता के अनुसार चिकित्सा केंद्र", messengerHeading: "क्लिनिकल मैसेंजर", settingsHeading: "प्रोफ़ाइल और सेटिंग्स", installBtn: "ऐप इंस्टॉल करें", enterBtn: "प्रवेश करें" },
+      zh: { nav: { scan: "扫描", history: "历史记录", diagnostics: "微循环分析", clinics: "乌克兰医院名录", tasks: "每日任务", habits: "习惯追踪", calendar: "日历", audio: "音频放松", messenger: "临床消息", progress: "进度与环保", rewards: "奖励", settings: "个人资料与设置" }, disclaimer: "<strong>声明：</strong> 扫描数据仅保存在本地设备；不作为医疗诊断。", scanHeading: "微循环筛查", gamesHeading: "认知休息", clinicsHeading: "按专科筛选医疗机构", messengerHeading: "临床消息", settingsHeading: "个人资料与设置", installBtn: "安装应用", enterBtn: "进入系统" },
+      ja: { nav: { scan: "スキャン", history: "履歴", diagnostics: "血管分析", clinics: "ウクライナ医療機関", tasks: "タスク", habits: "習慣トラッカー", calendar: "カレンダー", audio: "オーディオリラックス", messenger: "メッセンジャー", progress: "進捗とエコ", rewards: "バッジ", settings: "プロフィールと設定" }, disclaimer: "<strong>注意：</strong> スキャン結果は端末内に保存されます；医療診断ではありません。", scanHeading: "微小循環スクリーニング", gamesHeading: "認知リフレッシュ", clinicsHeading: "専門分野別の医療機関", messengerHeading: "クリニカルメッセンジャー", settingsHeading: "プロフィールと設定", installBtn: "アプリをインストール", enterBtn: "開始する" },
+      ko: { nav: { scan: "스캔", history: "기록", diagnostics: "혈관 분석", clinics: "우크라이나 병원", tasks: "할 일", habits: "습관 트래커", calendar: "캘린더", audio: "오디오 릴랙스", messenger: "메신저", progress: "진행 및 에코", rewards: "보상", settings: "프로필 및 설정" }, disclaimer: "<strong>안내:</strong> 스캔 기록은 기기에만 저장되며 의학적 진단이 아닙니다.", scanHeading: "미세순환 스크리닝", gamesHeading: "인지 휴식", clinicsHeading: "전문 분야별 의료기관", messengerHeading: "클리니컬 메신저", settingsHeading: "프로필 및 설정", installBtn: "앱 설치", enterBtn: "시작하기" }
     };
+
+    // Довідник лікарень України за спеціалізацією, рівнем закладу та критеріями доступності
+    const UKRAINE_CLINICS = [
+      {
+        city: "Харків",
+        name: "ДУ «Національний інститут терапії імені Л.Т. Малої НАМН України»",
+        ownership: "public",
+        levelScore: 3,
+        levelLabel: "Національний науково-клінічний інститут",
+        specs: ["cardiology", "ultrasound", "capillaroscopy"],
+        specLabels: ["Кардіологія", "УЗД судин / доплерографія", "Дослідження мікроциркуляції"],
+        onlineBooking: true,
+        address: "просп. Любові Малої, 2-А, Харків",
+        criteriaNote: "Поглиблена кардіо- та судинна діагностика, консультації профільних фахівців."
+      },
+      {
+        city: "Харків",
+        name: "ДУ «Інститут загальної та невідкладної хірургії ім. В.Т. Зайцева НАМН України»",
+        ownership: "public",
+        levelScore: 3,
+        levelLabel: "Спеціалізований інститут",
+        specs: ["angiology", "ultrasound"],
+        specLabels: ["Ангіологія та судинна хірургія", "Дуплексне сканування судин"],
+        onlineBooking: false,
+        address: "в'їзд Балакірєва, 1, Харків",
+        criteriaNote: "Профільна судинна діагностика та оцінка периферичного кровотоку."
+      },
+      {
+        city: "Харків",
+        name: "КНП ХОР «Обласна клінічна лікарня» (відділення кардіології та функціональної діагностики)",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Обласна багатопрофільна лікарня",
+        specs: ["cardiology", "ultrasound"],
+        specLabels: ["Кардіологія", "Функціональна діагностика та УЗД"],
+        onlineBooking: true,
+        address: "просп. Незалежності, 13, Харків",
+        criteriaNote: "Комплексне обстеження серцево-судинної системи за електронним направленням."
+      },
+      {
+        city: "Харків",
+        name: "Медичний центр «ОН Клінік Харків» (відділення кардіології та УЗД)",
+        ownership: "private",
+        levelScore: 1,
+        levelLabel: "Приватний діагностичний центр",
+        specs: ["cardiology", "ultrasound"],
+        specLabels: ["Кардіологія", "Доплерографія судин"],
+        onlineBooking: true,
+        address: "вул. Ярослава Мудрого / просп. Героїв Харкова, Харків",
+        criteriaNote: "Швидкий попередній запис на ЕКГ, ЕхоКГ та УЗД судин."
+      },
+      {
+        city: "Київ",
+        name: "ДУ «ННЦ Інститут кардіології, клінічної та регенеративної медицини ім. акад. М.Д. Стражеска»",
+        ownership: "public",
+        levelScore: 3,
+        levelLabel: "Національний науковий центр",
+        specs: ["cardiology", "ultrasound", "capillaroscopy"],
+        specLabels: ["Кардіологія", "Судинна діагностика", "Оцінка мікроциркуляції"],
+        onlineBooking: true,
+        address: "вул. Святослава Хороброго, 5, Київ",
+        criteriaNote: "Експертна діагностика гіпертензії, судинного тонусу та мікроциркуляції."
+      },
+      {
+        city: "Київ",
+        name: "Національний інститут хірургії та трансплантології ім. О.О. Шалімова",
+        ownership: "public",
+        levelScore: 3,
+        levelLabel: "Національний спеціалізований інститут",
+        specs: ["angiology", "ultrasound", "capillaroscopy"],
+        specLabels: ["Судинна хірургія та мікрохірургія", "Доплерографія", "Капіляроскопія"],
+        onlineBooking: true,
+        address: "вул. Героїв Севастополя, 30, Київ",
+        criteriaNote: "Спеціалізована оцінка периферичних судин та капілярного русла."
+      },
+      {
+        city: "Київ",
+        name: "КНП «Київський міський центр серця»",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Спеціалізований міський центр",
+        specs: ["cardiology", "ultrasound"],
+        specLabels: ["Кардіологія", "Функціональна діагностика"],
+        onlineBooking: true,
+        address: "вул. Братиславська, 5-А, Київ",
+        criteriaNote: "Амбулаторна та інструментальна кардіодіагностика."
+      },
+      {
+        city: "Львів",
+        name: "Львівський обласний клінічний лікувально-діагностичний кардіологічний центр",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Обласний спеціалізований центр",
+        specs: ["cardiology", "ultrasound"],
+        specLabels: ["Кардіологія", "УЗД судин та серця"],
+        onlineBooking: true,
+        address: "вул. Кульпарківська, 35, Львів",
+        criteriaNote: "Профільний прийом кардіологів та ультразвукова діагностика судин."
+      },
+      {
+        city: "Львів",
+        name: "Перше територіальне медичне об'єднання Львова (відділення судинної хірургії)",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Клінічне медичне об'єднання",
+        specs: ["angiology", "ultrasound", "cardiology"],
+        specLabels: ["Судинна хірургія", "Дуплексне сканування", "Кардіологія"],
+        onlineBooking: true,
+        address: "вул. Івана Миколайчука, 9, Львів",
+        criteriaNote: "Мультидисциплінарна діагностика магістральних та периферичних судин."
+      },
+      {
+        city: "Дніпро",
+        name: "КП «Дніпропетровський обласний клінічний центр діагностики та лікування»",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Обласний діагностичний центр",
+        specs: ["cardiology", "ultrasound", "angiology"],
+        specLabels: ["Кардіологія", "Доплерографія судин", "Ангіологія"],
+        onlineBooking: true,
+        address: "вул. В'ячеслава Липинського, 14, Дніпро",
+        criteriaNote: "Консультації судинного профілю та інструментальні обстеження."
+      },
+      {
+        city: "Одеса",
+        name: "КНП «Одеська обласна клінічна лікарня» (відділення судинної хірургії та кардіології)",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Обласна клінічна лікарня",
+        specs: ["angiology", "cardiology", "ultrasound"],
+        specLabels: ["Судинна хірургія", "Кардіологія", "УЗД судин"],
+        onlineBooking: true,
+        address: "вул. Академіка Заболотного, 26, Одеса",
+        criteriaNote: "Діагностика периферичного кровообігу та серцево-судинних станів."
+      },
+      {
+        city: "Вінниця",
+        name: "КНП «Вінницький регіональний клінічний лікувально-діагностичний центр серцево-судинної патології»",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Регіональний кардіосудинний центр",
+        specs: ["cardiology", "ultrasound", "angiology"],
+        specLabels: ["Кардіологія", "Судинна діагностика", "Ангіологія"],
+        onlineBooking: true,
+        address: "Хмельницьке шосе, 96, Вінниця",
+        criteriaNote: "Спеціалізований центр серцево-судинної діагностики з електронним записом."
+      },
+      {
+        city: "Полтава",
+        name: "КП «Полтавський обласний клінічний медичний кардіоваскулярний центр»",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Обласний кардіоваскулярний центр",
+        specs: ["cardiology", "ultrasound"],
+        specLabels: ["Кардіоваскулярна діагностика", "УЗД судин"],
+        onlineBooking: true,
+        address: "вул. Макаренка, 1-А, Полтава",
+        criteriaNote: "Профільна оцінка судинного тонусу, ЕКГ та ультразвуковий скринінг."
+      },
+      {
+        city: "Запоріжжя",
+        name: "КНП «Запорізька обласна клінічна лікарня» (відділення судинної та ендоваскулярної хірургії)",
+        ownership: "public",
+        levelScore: 2,
+        levelLabel: "Обласна клінічна лікарня",
+        specs: ["angiology", "ultrasound", "cardiology"],
+        specLabels: ["Судинна хірургія", "Доплерографія", "Кардіологія"],
+        onlineBooking: true,
+        address: "Оріхівське шосе, 10, Запоріжжя",
+        criteriaNote: "Комплексна діагностика судин кінцівок та консультація ангіохірурга."
+      }
+    ];
 
     const CLINICAL_FACTS = [
       "Капіляри забезпечують обмін кисню та поживних речовин безпосередньо у тканинах, реагуючи на втому, холод та емоційну напругу.",
@@ -1056,7 +1341,8 @@
           theme: "burgundy",
           lang: "uk",
           trackingReminderEnabled: false,
-          reminderIntervalSec: 3600
+          reminderIntervalSec: 3600,
+          selectedCity: "Харків"
         },
         profile: {
           personalCode: generateSecureCode(),
@@ -1087,7 +1373,8 @@
         supportTickets: [],
         calendarMonthOffset: 0,
         factIndex: 0,
-        oddIndexRound: 0
+        oddIndexRound: 0,
+        demoPreviewBookUnlocked: false
       };
     }
 
@@ -1193,7 +1480,7 @@
       }, sec * 1000);
     }
 
-    // --- ВБУДОВАНИЙ ХМАРНИЙ RELAY ДЛЯ ЗАПИТІВ НА ЧАТ ТА ПОВІДОМЛЕНЬ ---
+    // --- ВБУДОВАНИЙ ХМАРНИЙ RELAY ---
     function getTopicForCode(code) {
       const clean = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
       return `${CLOUD_TOPIC_PREFIX}${clean}`;
@@ -1333,6 +1620,7 @@
       document.getElementById("uiDisclaimerBar").innerHTML = pack.disclaimer;
       document.getElementById("scanHeading").textContent = pack.scanHeading;
       document.getElementById("gamesHeading").textContent = pack.gamesHeading;
+      if (pack.clinicsHeading) document.getElementById("clinicsHeading").textContent = pack.clinicsHeading;
       document.getElementById("messengerHeading").textContent = pack.messengerHeading;
       document.getElementById("settingsHeading").textContent = pack.settingsHeading;
       document.getElementById("btnSplashInstall").textContent = pack.installBtn;
@@ -1420,10 +1708,12 @@
         <div class="row mt-12">
           <button class="ghost" id="btnResultRest">Режим відпочинку</button>
           <button class="ghost" id="btnResultDiag">Діагностика судин</button>
+          <button class="ghost" id="btnResultClinics">Підібрати лікарню</button>
         </div>
       `;
       document.getElementById("btnResultRest").onclick = () => openRestModal(`Тонус ${entry.tone}%, спазм "${entry.spasm}". Рекомендуємо паузу відновлення.`);
       document.getElementById("btnResultDiag").onclick = () => switchTab("diagnostics");
+      document.getElementById("btnResultClinics").onclick = () => switchTab("clinics");
 
       if (entry.tone < 55 || entry.spasm === "Критичний") {
         triggerCriticalAlertToDoctors(entry);
@@ -1597,7 +1887,7 @@
       });
     }
 
-    // --- ДІАГНОСТИКА, ЗАВДАННЯ, ЗВИЧКИ, КАЛЕНДАР ---
+    // --- ДІАГНОСТИКА ---
     function renderDiagnostics() {
       const latest = state.profile.scans[0];
       if (!latest) {
@@ -1611,13 +1901,101 @@
         document.getElementById("diagSpasm").textContent = latest.spasm;
         document.getElementById("diagSummaryText").textContent = latest.tone >= 80
           ? "Показники в комфортному діапазоні. Підтримуйте режим сну, руху та гідратації."
-          : "Показник вказує на напруження — доцільно зробити паузу відновлення та увімкнути релакс.";
+          : "Показник вказує на напруження — доцільно зробити паузу відновлення та звернутися за консультацією у довіднику клінік.";
       }
       const m = Number(document.getElementById("forecastMonths").value);
       document.getElementById("forecastMonthsLabel").textContent = `${m} міс.`;
       document.getElementById("forecastResultText").textContent = `Модель прогнозу за ${m} міс.: орієнтовна зміна біо-віку на ${-(m * 0.35).toFixed(1)} р.`;
     }
 
+    // --- ДОВІДНИК ЛІКАРЕНЬ УКРАЇНИ ---
+    function initClinicCities() {
+      const select = document.getElementById("clinicCitySelect");
+      if (select.options.length > 0) return;
+      const cities = Array.from(new Set(UKRAINE_CLINICS.map(c => c.city)));
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = "Усі доступні міста України";
+      select.appendChild(allOpt);
+
+      cities.forEach(city => {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        select.appendChild(opt);
+      });
+      select.value = state.settings.selectedCity || "Харків";
+    }
+
+    function buildFormattedScanReport() {
+      const prof = state.profile;
+      const last = prof.scans[0];
+      return last
+        ? `CapillaryVision Pulse — локальний звіт самоконтролю (${prof.fullName || "Користувач"}): тонус капілярів ${last.tone}%, судинний біо-вік ${last.bioAge} р., рівень спазму "${last.spasm}", самопочуття "${last.mood}", дата вимірювання ${last.timestamp}.`
+        : `CapillaryVision Pulse — локальний звіт самоконтролю (${prof.fullName || "Користувач"}): вимірювання ще не проводилися.`;
+    }
+
+    function renderClinics() {
+      initClinicCities();
+      const city = document.getElementById("clinicCitySelect").value;
+      const spec = document.getElementById("clinicSpecSelect").value;
+      const sortBy = document.getElementById("clinicSortSelect").value;
+      const onlyPublic = document.getElementById("chkClinicOnlyPublic").checked;
+      const onlyOnline = document.getElementById("chkClinicOnlineBooking").checked;
+
+      let list = UKRAINE_CLINICS.filter(c => {
+        if (city !== "all" && c.city !== city) return false;
+        if (spec !== "all" && !c.specs.includes(spec)) return false;
+        if (onlyPublic && c.ownership !== "public") return false;
+        if (onlyOnline && !c.onlineBooking) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === "level") return b.levelScore - a.levelScore || b.specs.length - a.specs.length;
+        if (sortBy === "online") return Number(b.onlineBooking) - Number(a.onlineBooking) || b.specs.length - a.specs.length;
+        return b.specs.length - a.specs.length || b.levelScore - a.levelScore;
+      });
+
+      const container = document.getElementById("clinicsList");
+      container.innerHTML = "";
+
+      if (!list.length) {
+        container.innerHTML = `<div class="card muted">За обраними критеріями закладів у цьому місті не знайдено — спробуйте змінити спеціалізацію або фільтри.</div>`;
+        return;
+      }
+
+      list.forEach(clinic => {
+        const card = document.createElement("div");
+        card.className = "card clinic-card";
+        const tagsHtml = clinic.specLabels.map(lbl => `<span class="tag-chip">${escapeHtml(lbl)}</span>`).join("");
+        card.innerHTML = `
+          <div>
+            <div class="row" style="justify-content:space-between; align-items:flex-start;">
+              <span class="pill">${escapeHtml(clinic.city)} · ${escapeHtml(clinic.levelLabel)}</span>
+              <span class="pill" style="border-color:${clinic.onlineBooking ? "var(--ok)" : "var(--border)"};">
+                ${clinic.onlineBooking ? "✅ Є попередній запис" : "Запис у реєстратурі"}
+              </span>
+            </div>
+            <strong class="mt-12" style="display:block; font-size:1.02rem;">${escapeHtml(clinic.name)}</strong>
+            <div class="muted mt-12">📍 ${escapeHtml(clinic.address)}</div>
+            <div class="tag-list mt-12">${tagsHtml}</div>
+            <p class="muted mt-12" style="margin-bottom:0;">${escapeHtml(clinic.criteriaNote)}</p>
+          </div>
+          <div class="row mt-12" style="justify-content:space-between;">
+            <button class="ghost btn-copy-clinic" style="padding:7px 12px; font-size:0.84rem;">Підготувати звіт для прийому</button>
+          </div>
+        `;
+        card.querySelector(".btn-copy-clinic").onclick = () => {
+          const text = `${buildFormattedScanReport()} Заклад для консультації: ${clinic.name} (${clinic.address}).`;
+          navigator.clipboard?.writeText(text).catch(() => {});
+          showToast("Звіт зі спеціалізацією закладу скопійовано у буфер обміну.");
+        };
+        container.appendChild(card);
+      });
+    }
+
+    // --- ЗАВДАННЯ, ЗВИЧКИ, КАЛЕНДАР ---
     function renderTasks() {
       const tasks = state.profile.tasks;
       const list = document.getElementById("tasksList");
@@ -1744,7 +2122,7 @@
       tick(); relaxCountdown = setInterval(tick, 1000);
     }
 
-    // --- МЕСЕНДЖЕР ---
+    // --- МЕСЕНДЖЕР + ВИДАЛЕННЯ КОНТАКТІВ/ЧАТІВ ---
     function triggerCriticalAlertToDoctors(entry) {
       const prof = state.profile;
       prof.contacts.filter(c => c.role === "Лікар-кардіолог").forEach(doc => {
@@ -1760,6 +2138,24 @@
           });
         }
       });
+    }
+
+    function deleteContactAndChat(contactId) {
+      if (!contactId || contactId === "c_ai") return;
+      const prof = state.profile;
+      const target = prof.contacts.find(c => c.id === contactId);
+      if (!target) return;
+      if (!confirm(`Видалити контакт «${target.name}» та історію чату з цього пристрою?`)) return;
+
+      prof.contacts = prof.contacts.filter(c => c.id !== contactId);
+      delete prof.chats[contactId];
+      if (prof.activeChatId === contactId) {
+        prof.activeChatId = prof.contacts[0] ? prof.contacts[0].id : "c_ai";
+      }
+      saveState();
+      renderMessenger();
+      renderProgressAndRewards();
+      showToast(`Чат із «${target.name}» видалено.`);
     }
 
     async function sendConnectionByCode() {
@@ -1852,7 +2248,7 @@
         prof.chats[contact.id].push({
           sender: "in",
           text: last
-            ? `Останній локальний показник: тонус ${last.tone}%, спазм "${last.spasm}". За потреби увімкніть режим відпочинку або аудіорелакс.`
+            ? `Останній локальний показник: тонус ${last.tone}%, спазм "${last.spasm}". За потреби увімкніть режим відпочинку, аудіорелакс або перегляньте профільні медичні заклади у вкладці «Лікарні України».`
             : "Зробіть короткий скринінг, щоб я міг спиратися на актуальні локальні дані."
         });
       } else if (contact.code) {
@@ -1901,18 +2297,43 @@
       const wrap = list.querySelector("div");
 
       prof.contacts.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "contact-row";
+
         const btn = document.createElement("button");
         btn.className = `nav-btn ${prof.activeChatId === c.id ? "active" : ""}`;
-        btn.innerHTML = `<span>${escapeHtml(c.name)}</span><small style="opacity:0.8;">${escapeHtml(c.role)}</small>`;
+        btn.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(c.name)}</span><small style="opacity:0.8; flex-shrink:0; margin-left:6px;">${escapeHtml(c.role)}</small>`;
         btn.onclick = () => { prof.activeChatId = c.id; saveState(); renderMessenger(); };
-        wrap.appendChild(btn);
+        row.appendChild(btn);
+
+        if (c.id !== "c_ai") {
+          const delBtn = document.createElement("button");
+          delBtn.className = "danger contact-del-btn";
+          delBtn.title = "Видалити контакт і чат";
+          delBtn.textContent = "✕";
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteContactAndChat(c.id);
+          };
+          row.appendChild(delBtn);
+        }
+
+        wrap.appendChild(row);
       });
 
       const active = prof.contacts.find(c => c.id === prof.activeChatId) || prof.contacts[0];
       document.getElementById("activeChatTitle").textContent = active ? `${active.name} · ${active.role}` : "ШІ-асистент";
       document.getElementById("activeChatStatus").textContent = active && active.code && active.id !== "c_ai"
         ? `Код: ${active.code} · Статус: ${active.status === "pending_approval" ? "Очікує схвалення" : "Активний"}`
-        : "Локальний асистент";
+        : "Базовий локальний асистент";
+
+      const delHeaderBtn = document.getElementById("btnDeleteActiveChat");
+      if (active && active.id !== "c_ai") {
+        delHeaderBtn.style.display = "inline-block";
+        delHeaderBtn.onclick = () => deleteContactAndChat(active.id);
+      } else {
+        delHeaderBtn.style.display = "none";
+      }
 
       const box = document.getElementById("chatMessages");
       box.innerHTML = "";
@@ -1922,7 +2343,7 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // --- ПРОГРЕС, НАГОРОДИ ТА ПРОФІЛЬ ---
+    // --- ПРОГРЕС, НАГОРОДИ ТА СУПЕРПРИЗ ЗА 30 ДНІВ ---
     function computeStreak(prof) {
       const dates = Array.from(new Set(prof.scans.map(s => s.dateISO))).sort();
       if (!dates.length) return { current: 0, best: 0 };
@@ -1943,14 +2364,64 @@
       document.getElementById("baselineNotesInput").value = prof.baselineNotes || "";
 
       const streak = computeStreak(prof);
+      const effectiveBest = state.demoPreviewBookUnlocked ? Math.max(30, streak.best) : streak.best;
       document.getElementById("headerStreakPill").textContent = `🔥 Серія: ${streak.current} дн.`;
       document.getElementById("rewardCurrentStreak").textContent = `${streak.current} дн.`;
-      document.getElementById("rewardBestStreak").textContent = `${streak.best} дн.`;
+      document.getElementById("rewardBestStreak").textContent = `${effectiveBest} дн.`;
+
+      // Блок суперпризу за 30 днів стріку
+      const prizeBox = document.getElementById("superPrizeBox");
+      const unlocked30 = effectiveBest >= 30;
+      const pct = Math.min(100, Math.round((effectiveBest / 30) * 100));
+      const daysLeft = Math.max(0, 30 - effectiveBest);
+
+      if (unlocked30) {
+        prizeBox.innerHTML = `
+          <div class="row" style="justify-content:space-between; align-items:flex-start;">
+            <div>
+              <span class="pill" style="border-color:var(--gold); color:var(--gold);">👑 СУПЕРПРИЗ ЗА 30 ДНІВ СЕРІЇ РОЗБЛОКОВАНО</span>
+              <h3 style="margin:12px 0 6px; font-size:1.25rem;">📖 Авторська книга про здоров'я судин та превентивний самоконтроль</h3>
+              <p class="muted" style="margin:0;">
+                Вітаємо! Ви підтвердили 30 днів регулярної турботи про мікроциркуляцію. Ваша головна нагорода — <strong>авторська книга</strong> з практичними протоколами відновлення, гідратації та профілактики судинного спазму.
+              </p>
+            </div>
+            ${state.demoPreviewBookUnlocked && streak.best < 30 ? `<button class="ghost" id="btnResetBookPreview" style="padding:6px 12px; font-size:0.82rem;">Повернути стан до 30 дн.</button>` : ""}
+          </div>
+        `;
+        const resetBtn = document.getElementById("btnResetBookPreview");
+        if (resetBtn) {
+          resetBtn.onclick = () => {
+            state.demoPreviewBookUnlocked = false;
+            saveState();
+            renderProgressAndRewards();
+          };
+        }
+      } else {
+        prizeBox.innerHTML = `
+          <div class="row" style="justify-content:space-between; align-items:center;">
+            <div>
+              <span class="pill" style="border-color:var(--gold);">🎁 СУПЕРПРИЗ · 30 ДНІВ СТРІКУ</span>
+              <h3 style="margin:10px 0 4px; font-size:1.15rem;">Головна нагорода за 30 днів безперервної серії</h3>
+              <p class="muted" style="margin:0;">Прогрес: <strong>${effectiveBest} / 30 днів</strong> (залишилось ${daysLeft} дн. до відкриття головного призу).</p>
+            </div>
+            <button class="ghost" id="btnPreview30DayPrize" style="padding:7px 12px; font-size:0.82rem;">Перевірити вигляд при 30 дн.</button>
+          </div>
+          <div class="progress-bar mt-12">
+            <div class="progress-fill" style="width:${pct}%; background:var(--gold);"></div>
+          </div>
+        `;
+        document.getElementById("btnPreview30DayPrize").onclick = () => {
+          state.demoPreviewBookUnlocked = true;
+          saveState();
+          renderProgressAndRewards();
+          showToast("Показано розблокований суперприз за 30 днів серії!");
+        };
+      }
 
       const badges = [
         { emoji: "🩺", title: "Перший скринінг", desc: "Виконано 1 сканування", unlocked: count >= 1 },
-        { emoji: "🔥", title: "Серія 3 дні", desc: "3 дні регулярності", unlocked: streak.best >= 3 },
-        { emoji: "🌟", title: "Тиждень турботи", desc: "7 днів самоконтролю", unlocked: streak.best >= 7 },
+        { emoji: "🔥", title: "Серія 3 дні", desc: "3 дні регулярності", unlocked: effectiveBest >= 3 },
+        { emoji: "🌟", title: "Тиждень турботи", desc: "7 днів самоконтролю", unlocked: effectiveBest >= 7 },
         { emoji: "🔑", title: "Захищений зв'язок", desc: "Додано контакт за кодом", unlocked: prof.contacts.length > 1 },
         { emoji: "🌱", title: "Еко-внесок", desc: "5+ цифрових сеансів", unlocked: count >= 5 },
         { emoji: "🧘", title: "Звички в дії", desc: "3+ відмітки у трекері звичок", unlocked: prof.habits.some(h => h.count >= 3) }
@@ -2020,6 +2491,7 @@
       renderOddGame();
       renderHistory();
       renderDiagnostics();
+      renderClinics();
       renderTasks();
       renderHabits();
       renderCalendar();
@@ -2086,6 +2558,20 @@
     document.getElementById("historyFilter").onchange = renderHistory;
     document.getElementById("btnClearHistory").onclick = () => { state.profile.scans = []; saveState(); renderAll(); };
     document.getElementById("forecastMonths").oninput = renderDiagnostics;
+
+    document.getElementById("clinicCitySelect").onchange = e => {
+      state.settings.selectedCity = e.target.value;
+      saveState();
+      renderClinics();
+    };
+    document.getElementById("clinicSpecSelect").onchange = renderClinics;
+    document.getElementById("clinicSortSelect").onchange = renderClinics;
+    document.getElementById("chkClinicOnlyPublic").onchange = renderClinics;
+    document.getElementById("chkClinicOnlineBooking").onchange = renderClinics;
+    document.getElementById("btnCopyReportForClinic").onclick = () => {
+      navigator.clipboard?.writeText(buildFormattedScanReport()).catch(() => {});
+      showToast("Локальний звіт скопійовано для прийому в лікаря.");
+    };
 
     document.getElementById("btnAddTask").onclick = () => {
       const inp = document.getElementById("newTaskInput");
