@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e11d48" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CapillaryPulse" />
+  <link rel="manifest" href="./manifest.json" />
   <title>CapillaryVision Pulse — HealthTech & DeepTech Ecosystem</title>
   <style>
     :root {
@@ -592,6 +597,7 @@
     <div class="topbar-actions">
       <span class="pill" id="headerStreakPill">Серія: 0 дн.</span>
       <span class="pill" id="headerModePill">Режим: Стандарт</span>
+      <button class="ghost" id="btnInstallApp">Встановити на пристрій</button>
       <button class="ghost" id="btnToggleDemoMode">Демо-дані: Вимк.</button>
       <button class="primary" id="btnQuickProfileSwitch">Профілі та QR</button>
     </div>
@@ -696,7 +702,7 @@
             </div>
 
             <div id="game-reaction" class="mt-12" style="display:none;">
-              <p class="muted" style="margin:0 0 10px;">Натискайте «Спіймати пульс» лише коли індикатор стає активним (зелена/акцентна фаза).</p>
+              <p class="muted" style="margin:0 0 10px;">Натискайте «Спіймати пульс» лише коли індикатор стає активним.</p>
               <div class="card" style="text-align:center; padding:24px;">
                 <div id="reactionSignalLabel" style="font-size:1.15rem; font-weight:700;">Очікування сигналу...</div>
                 <div id="reactionScore" class="muted mt-12">Влучень: 0 | Помилок: 0</div>
@@ -1175,6 +1181,7 @@
     let natureSource = null;
     let natureGain = null;
     let relaxCountdown = null;
+    let deferredInstallPrompt = null;
 
     function loadState() {
       try {
@@ -1965,7 +1972,6 @@
       const offset = 12;
       ctx.fillStyle = "#111827";
 
-      // Finder squares
       const drawFinder = (gx, gy) => {
         ctx.fillRect(offset + gx * cellSize, offset + gy * cellSize, cellSize * 5, cellSize * 5);
         ctx.fillStyle = "#ffffff";
@@ -2369,6 +2375,50 @@
       renderSettings();
       showToast("Звернення зафіксовано для команди підтримки.");
     };
+
+    // Встановлення PWA / на екран телефону
+    const btnInstallApp = document.getElementById("btnInstallApp");
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    btnInstallApp.onclick = async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (outcome === "accepted") {
+          showToast("Додаток додається на пристрій.");
+        }
+        return;
+      }
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        showToast("На iPhone/iPad: натисніть «Поділитися» -> «На екран «Додому».");
+      } else {
+        showToast("У меню браузера натисніть «Встановити додаток» або «Додати на головний екран».");
+      }
+    };
+
+    window.addEventListener("appinstalled", () => {
+      showToast("CapillaryVision Pulse встановлено на пристрій.");
+    });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      const swCode = `
+        const CACHE_NAME = "capillaryvision-pulse-cache-v1";
+        self.addEventListener("install", () => self.skipWaiting());
+        self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
+        self.addEventListener("fetch", event => {
+          if (event.request.method !== "GET") return;
+          event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
 
     // Ініціалізація
     if (state.gdprAccepted) {
