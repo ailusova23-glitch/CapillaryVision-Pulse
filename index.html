@@ -71,10 +71,7 @@
       line-height: 1.5;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: var(--text-main);
-    }
+    button, input, select, textarea { font-family: inherit; color: var(--text-main); }
 
     button {
       cursor: pointer;
@@ -87,16 +84,8 @@
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    button:hover:not(:disabled) {
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
+    button:hover:not(:disabled) { background: var(--bg-card-hover); transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.primary { background: var(--accent); color: #ffffff; }
     button.primary:hover:not(:disabled) { background: var(--accent-hover); }
     button.ghost { background: transparent; border-color: var(--border); }
@@ -116,10 +105,7 @@
       font-size: 0.94rem;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
     .overlay {
       position: fixed;
@@ -209,7 +195,6 @@
     .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); animation: pulseBeat 2.4s infinite; }
     .brand-title { font-weight: 800; font-size: 1.15rem; }
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
-
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .pill {
@@ -271,7 +256,6 @@
     }
 
     .nav-btn.active { background: var(--accent); color: #ffffff; font-weight: 700; }
-
     .main-content { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 
     .disclaimer {
@@ -281,6 +265,17 @@
       padding: 12px 16px;
       font-size: 0.88rem;
     }
+
+    .popup-banner {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .popup-banner.show { display: block; }
 
     .panel {
       background: var(--bg-panel);
@@ -343,11 +338,7 @@
       transition: transform 0.14s ease, background 0.14s ease;
     }
 
-    .rhythm-orb.beat-active {
-      transform: scale(1.16);
-      background: var(--accent);
-      color: #ffffff;
-    }
+    .rhythm-orb.beat-active { transform: scale(1.16); background: var(--accent); color: #ffffff; }
 
     .mood-card-btn {
       flex: 1 1 140px;
@@ -430,10 +421,10 @@
       </div>
       <h1 id="splashTitle" style="margin:0 0 8px; text-align:center; font-size:1.6rem;">CapillaryVision Pulse</h1>
       <p id="splashDesc" class="muted" style="text-align:center; margin:0 0 18px;">
-        Інтелектуальна DeepTech-екосистема превентивного самоконтролю мікроциркуляції та відновлення.
+        Інтелектуальна DeepTech-екосистема превентивного самоконтролю мікроциркуляції та відновлення. Сканування зберігаються лише на вашому пристрої, а хмара використовується лише для чатів і запитів на зв'язок.
       </p>
       <div id="splashDisclaimer" class="disclaimer" style="margin-bottom:16px;">
-        <strong>GDPR та медичне застереження:</strong> Платформа створена для превентивного самоконтролю та велнесу й не є остаточним діагнозом. Дані зберігаються у вашому браузері; ви можете експортувати їх у JSON або видалити.
+        <strong>GDPR та медичне застереження:</strong> Платформа створена для превентивного самоконтролю та велнесу й не є остаточним діагнозом. Дані сканувань зберігаються локально на пристрої; ви можете експортувати їх у JSON або видалити.
       </div>
       <label class="row" style="margin-bottom:16px; cursor:pointer;">
         <input type="checkbox" id="gdprAgreeCheckbox" style="width:auto;" />
@@ -477,6 +468,7 @@
     </div>
     <div class="topbar-actions">
       <span class="pill" id="headerStreakPill">🔥 Серія: 0 дн.</span>
+      <button class="ghost" id="btnEnableNotifications">🔔 Сповіщення</button>
       <button class="primary" id="btnQuickProfile">Профіль</button>
     </div>
   </header>
@@ -497,8 +489,21 @@
     </aside>
 
     <main class="main-content">
+      <!-- Спливаючий банер сповіщень (запит на чат, повідомлення, нагадування про трекінг) -->
+      <div id="popupBanner" class="popup-banner">
+        <div class="row" style="justify-content:space-between; align-items:flex-start;">
+          <div style="flex:1;">
+            <strong id="popupBannerTitle">Сповіщення</strong>
+            <div id="popupBannerText" class="muted mt-12" style="margin-top:4px;"></div>
+          </div>
+          <div class="row" id="popupBannerActions">
+            <button class="ghost" id="btnDismissPopup" style="padding:6px 10px; font-size:0.82rem;">Закрити</button>
+          </div>
+        </div>
+      </div>
+
       <div class="disclaimer" id="uiDisclaimerBar">
-        <strong>Медичне застереження:</strong> Платформа розроблена для превентивного самоконтролю тонусу мікроциркуляції та велнесу. Результати не є остаточним медичним діагнозом.
+        <strong>Медичне застереження:</strong> Платформа розроблена для превентивного самоконтролю тонусу мікроциркуляції та велнесу. Сканування зберігаються лише локально на пристрої; результати не є остаточним медичним діагнозом.
       </div>
 
       <!-- 1. СКАНУВАННЯ -->
@@ -506,7 +511,7 @@
         <div class="row" style="justify-content:space-between;">
           <div>
             <h2 id="scanHeading">Мікроциркуляторний скринінг</h2>
-            <p class="muted" style="margin:0;" id="scanSubheading">Аналіз доступний після підтвердження обох умов зйомки.</p>
+            <p class="muted" style="margin:0;">Аналіз доступний після підтвердження обох умов зйомки.</p>
           </div>
           <button class="ghost" id="btnOpenRestManual">Режим відпочинку</button>
         </div>
@@ -639,7 +644,7 @@
         <div class="row" style="justify-content:space-between;">
           <div>
             <h2>Історія сканувань та вимірювань</h2>
-            <p class="muted" style="margin:0;">Графік із підписами осей та журнал сеансів профілю.</p>
+            <p class="muted" style="margin:0;">Зберігається лише на цьому пристрої.</p>
           </div>
           <div class="row">
             <select id="historyFilter" style="width:auto;">
@@ -663,7 +668,7 @@
       <!-- 3. ДІАГНОСТИКА СУДИН -->
       <section id="tab-diagnostics" class="panel" style="display:none;">
         <h2>Морфологічний та функціональний аналіз капілярів</h2>
-        <p class="muted">Показники оновлюються після кожного сканування.</p>
+        <p class="muted">Показники формуються локально після кожного сканування.</p>
 
         <div class="grid-3 mt-16">
           <div class="card"><div class="muted">СУДИННИЙ БІО-ВІК</div><div class="metric-val" id="diagBioAge">--</div></div>
@@ -705,7 +710,24 @@
       <!-- 5. ТРЕКЕР ЗВИЧОК -->
       <section id="tab-habits" class="panel" style="display:none;">
         <h2>Трекер звичок для судинного тонусу</h2>
-        <p class="muted">Фіксуйте регулярні корисні дії у реальному часі.</p>
+        <p class="muted">Фіксуйте регулярні корисні дії та налаштуйте спливаюче нагадування про трекінг.</p>
+
+        <div class="card mt-16">
+          <strong>Нагадування про щоденний трекінг</strong>
+          <div class="row mt-12">
+            <label class="row" style="cursor:pointer;">
+              <input type="checkbox" id="chkTrackingReminder" style="width:auto;" />
+              <span>Увімкнути нагадування про трекінг</span>
+            </label>
+            <select id="reminderIntervalSec" style="width:auto;">
+              <option value="30">Кожні 30 сек (швидка перевірка для показу)</option>
+              <option value="1800">Кожні 30 хв</option>
+              <option value="3600" selected>Щогодини</option>
+            </select>
+            <button class="ghost" id="btnTestReminderNow">Перевірити спливаюче нагадування зараз</button>
+          </div>
+        </div>
+
         <div class="row mt-16">
           <input type="text" id="newHabitInput" placeholder="Нова звичка (наприклад: Сон до 23:00)..." style="flex:1;" />
           <button class="primary" id="btnAddHabit">Додати звичку</button>
@@ -788,14 +810,17 @@
       <!-- 8. КЛІНІЧНИЙ МЕСЕНДЖЕР -->
       <section id="tab-messenger" class="panel" style="display:none;">
         <h2 id="messengerHeading">Клінічний месенджер</h2>
-        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Введіть індивідуальний код людини (з цифр і літер), щоб надіслати запит на зв'язок і обрати підпис.</p>
+        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Запити на спільний чат та повідомлення передаються через хмарну чергу за індивідуальним кодом (сканування залишаються лише на телефоні).</p>
 
         <div class="card mt-16">
-          <strong>Підключення за індивідуальним кодом</strong>
+          <div class="row" style="justify-content:space-between;">
+            <strong>Підключення за індивідуальним кодом</strong>
+            <span class="pill" id="cloudSyncStatusPill">Хмара: локальний буфер</span>
+          </div>
           <div class="grid-2 mt-12">
             <div>
               <label style="display:block; font-size:0.86rem;">
-                Індивідуальний код контакту (літери та цифри):
+                Індивідуальний код людини (з цифр і літер):
                 <input type="text" id="contactCodeInput" class="mt-12" placeholder="Наприклад: CV-8K4M-92PL" style="text-transform:uppercase;" />
               </label>
               <label class="mt-12" style="display:block; font-size:0.86rem;">
@@ -809,21 +834,27 @@
 
             <div>
               <label style="display:block; font-size:0.86rem;">
-                Як підписати контакт (можна змінити самостійно або залишити ім'я з профілю):
+                Як підписати контакт (можна змінити самостійно або залишити ім'я за замовчуванням):
                 <input type="text" id="codeContactAlias" class="mt-12" placeholder="Наприклад: Мама або залишити за замовчуванням" />
               </label>
               <div class="row mt-16">
-                <button class="primary" id="btnSendConnectionRequest">Надіслати запит та додати</button>
+                <button class="primary" id="btnSendConnectionRequest">Надіслати запит на чат</button>
               </div>
             </div>
           </div>
+
+          <!-- Вхідні запити на схвалення спільного чату -->
+          <div id="incomingRequestsBox" class="mt-16"></div>
         </div>
 
         <div class="chat-layout mt-16">
           <div class="card" id="chatContactsList"></div>
           <div class="card">
             <div class="row" style="justify-content:space-between;">
-              <strong id="activeChatTitle">ШІ-асистент</strong>
+              <div>
+                <strong id="activeChatTitle">ШІ-асистент</strong>
+                <div class="muted" id="activeChatStatus" style="font-size:0.8rem;"></div>
+              </div>
               <button class="ghost" id="btnSendSummaryReport" style="padding:6px 12px; font-size:0.84rem;">Сформувати звіт</button>
             </div>
             <div class="chat-messages mt-12" id="chatMessages"></div>
@@ -870,7 +901,7 @@
       <!-- 11. ПРОФІЛЬ ТА НАЛАШТУВАННЯ -->
       <section id="tab-settings" class="panel" style="display:none;">
         <h2 id="settingsHeading">Профіль та налаштування</h2>
-        <p class="muted" id="settingsSubheading">Спочатку заповніть і збережіть дані профілю — після цього відкриється ваш персональний код із цифр і літер для безпечного зв'язку.</p>
+        <p class="muted">Спочатку заповніть і збережіть дані профілю — після цього відкриється ваш персональний код із цифр і літер для зв'язку.</p>
 
         <div class="grid-2 mt-16">
           <div class="card">
@@ -906,8 +937,14 @@
 
         <div class="grid-2 mt-16">
           <div class="card">
-            <strong>Тема, 14 мов світу та керування даними</strong>
+            <strong>Тема, 14 мов світу, хмара чатів та керування даними</strong>
             <label class="mt-12" style="display:block; font-size:0.88rem;">
+              URL хмарної бази для повідомлень (наприклад, Firebase Realtime DB):
+              <input type="url" id="cloudDbUrlInput" class="mt-12" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+            </label>
+            <button class="ghost mt-12" id="btnSaveCloudUrl">Зберегти адресу хмари чатів</button>
+
+            <label class="mt-16" style="display:block; font-size:0.88rem;">
               Тема оформлення
               <select id="themeSelect" class="mt-12">
                 <option value="burgundy">Бордова (CapillaryVision Pulse)</option>
@@ -964,150 +1001,24 @@
   <div id="toastBox" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "capillaryvision_pulse_v3";
+    const STORAGE_KEY = "capillaryvision_pulse_v4";
     const SUPPORT_DISPATCH_TARGET = ["ailusova23", "gmail.com"].join("@");
 
     const I18N = {
-      uk: {
-        nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" },
-        disclaimer: "<strong>Медичне застереження:</strong> Платформа розроблена для превентивного самоконтролю тонусу мікроциркуляції та велнесу. Результати не є остаточним медичним діагнозом.",
-        scanHeading: "Мікроциркуляторний скринінг",
-        gamesHeading: "Когнітивна пауза (на вибір)",
-        messengerHeading: "Клінічний месенджер",
-        settingsHeading: "Профіль та налаштування",
-        installBtn: "Встановити на пристрій",
-        enterBtn: "Увійти в екосистему"
-      },
-      en: {
-        nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", tasks: "Tasks", habits: "Habit Tracker", calendar: "Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" },
-        disclaimer: "<strong>Medical Disclaimer:</strong> Designed for preventive microcirculation self-monitoring and wellness. Results are not a final medical diagnosis.",
-        scanHeading: "Microcirculatory Screening",
-        gamesHeading: "Cognitive Break",
-        messengerHeading: "Clinical Messenger",
-        settingsHeading: "Profile & Settings",
-        installBtn: "Install App",
-        enterBtn: "Enter Ecosystem"
-      },
-      de: {
-        nav: { scan: "Scan", history: "Verlauf", diagnostics: "Gefäßanalyse", tasks: "Aufgaben", habits: "Gewohnheiten", calendar: "Kalender", audio: "Audio Relax", messenger: "Messenger", progress: "Fortschritt & Öko", rewards: "Auszeichnungen", settings: "Profil & Einstellungen" },
-        disclaimer: "<strong>Hinweis:</strong> Für präventive Selbstkontrolle und Wellness entwickelt; keine medizinische Diagnose.",
-        scanHeading: "Mikrozirkulations-Screening",
-        gamesHeading: "Kognitive Pause",
-        messengerHeading: "Klinischer Messenger",
-        settingsHeading: "Profil & Einstellungen",
-        installBtn: "App installieren",
-        enterBtn: "Starten"
-      },
-      es: {
-        nav: { scan: "Escaneo", history: "Historial", diagnostics: "Diagnóstico", tasks: "Tareas", habits: "Hábitos", calendar: "Calendario", audio: "Audio Relax", messenger: "Mensajería", progress: "Progreso y Eco", rewards: "Logros", settings: "Perfil y Ajustes" },
-        disclaimer: "<strong>Aviso:</strong> Orientado al autocontrol preventivo y bienestar; no es un diagnóstico médico.",
-        scanHeading: "Cribado de microcirculación",
-        gamesHeading: "Pausa cognitiva",
-        messengerHeading: "Mensajería clínica",
-        settingsHeading: "Perfil y Ajustes",
-        installBtn: "Instalar app",
-        enterBtn: "Entrar"
-      },
-      fr: {
-        nav: { scan: "Scan", history: "Historique", diagnostics: "Diagnostic", tasks: "Tâches", habits: "Habitudes", calendar: "Calendrier", audio: "Audio Relax", messenger: "Messagerie", progress: "Progrès et Éco", rewards: "Récompenses", settings: "Profil et Paramètres" },
-        disclaimer: "<strong>Avertissement :</strong> Outil préventif de bien-être, pas un diagnostic médical.",
-        scanHeading: "Dépistage microcirculatoire",
-        gamesHeading: "Pause cognitive",
-        messengerHeading: "Messagerie clinique",
-        settingsHeading: "Profil et Paramètres",
-        installBtn: "Installer l'app",
-        enterBtn: "Entrer"
-      },
-      it: {
-        nav: { scan: "Scansione", history: "Cronologia", diagnostics: "Diagnostica", tasks: "Attività", habits: "Abitudini", calendar: "Calendario", audio: "Audio Relax", messenger: "Messenger", progress: "Progressi ed Eco", rewards: "Premi", settings: "Profilo e Impostazioni" },
-        disclaimer: "<strong>Avviso:</strong> Strumento preventivo di benessere, non una diagnosi medica.",
-        scanHeading: "Screening microcircolatorio",
-        gamesHeading: "Pausa cognitiva",
-        messengerHeading: "Messenger clinico",
-        settingsHeading: "Profilo e Impostazioni",
-        installBtn: "Installa app",
-        enterBtn: "Entra"
-      },
-      pl: {
-        nav: { scan: "Skanowanie", history: "Historia", diagnostics: "Diagnostyka", tasks: "Zadania", habits: "Nawyki", calendar: "Kalendarz", audio: "Audio Relaks", messenger: "Komunikator", progress: "Postęp i Eko", rewards: "Nagrody", settings: "Profil i Ustawienia" },
-        disclaimer: "<strong>Zastrzeżenie:</strong> Wsparcie profilaktyki i dobrostanu, nie diagnoza medyczna.",
-        scanHeading: "Badanie mikrokrążenia",
-        gamesHeading: "Przerwa poznawcza",
-        messengerHeading: "Komunikator kliniczny",
-        settingsHeading: "Profil i Ustawienia",
-        installBtn: "Zainstaluj aplikację",
-        enterBtn: "Wejdź"
-      },
-      pt: {
-        nav: { scan: "Escaneamento", history: "Histórico", diagnostics: "Diagnóstico", tasks: "Tarefas", habits: "Hábitos", calendar: "Calendário", audio: "Áudio Relax", messenger: "Mensagens", progress: "Progresso e Eco", rewards: "Recompensas", settings: "Perfil e Ajustes" },
-        disclaimer: "<strong>Aviso:</strong> Autocontrole preventivo e bem-estar; não substitui diagnóstico médico.",
-        scanHeading: "Triagem da microcirculação",
-        gamesHeading: "Pausa cognitiva",
-        messengerHeading: "Mensagens clínicas",
-        settingsHeading: "Perfil e Ajustes",
-        installBtn: "Instalar app",
-        enterBtn: "Entrar"
-      },
-      tr: {
-        nav: { scan: "Tarama", history: "Geçmiş", diagnostics: "Analiz", tasks: "Görevler", habits: "Alışkanlıklar", calendar: "Takvim", audio: "Sesli Rahatlama", messenger: "Mesajlaşma", progress: "İlerleme ve Eko", rewards: "Ödüller", settings: "Profil ve Ayarlar" },
-        disclaimer: "<strong>Uyarı:</strong> Önleyici öz kontrol ve iyi yaşam içindir; tıbbi tanı değildir.",
-        scanHeading: "Mikrosirkülasyon taraması",
-        gamesHeading: "Zihinsel mola",
-        messengerHeading: "Klinik mesajlaşma",
-        settingsHeading: "Profil ve Ayarlar",
-        installBtn: "Uygulamayı yükle",
-        enterBtn: "Giriş"
-      },
-      ar: {
-        nav: { scan: "الفحص", history: "السجل", diagnostics: "التشخيص", tasks: "المهام", habits: "العادات", calendar: "التقويم", audio: "استرخاء صوتي", messenger: "المراسلة", progress: "التقدم والبيئة", rewards: "المكافآت", settings: "الملف والإعدادات" },
-        disclaimer: "<strong>تنويه:</strong> أداة وقائية للمتابعة الذاتية وليست تشخيصاً طبياً نهائياً.",
-        scanHeading: "فحص الدورة الدقيقة",
-        gamesHeading: "استراحة ذهنية",
-        messengerHeading: "المراسلة السريرية",
-        settingsHeading: "الملف والإعدادات",
-        installBtn: "تثبيت التطبيق",
-        enterBtn: "دخول"
-      },
-      hi: {
-        nav: { scan: "स्कैन", history: "इतिहास", diagnostics: "जांच", tasks: "कार्य", habits: "आदतें", calendar: "कैलेंडर", audio: "ऑडियो रिलैक्स", messenger: "संदेश", progress: "प्रगति और ईको", rewards: "पुरस्कार", settings: "प्रोफ़ाइल और सेटिंग्स" },
-        disclaimer: "<strong>सूचना:</strong> यह निवारक आत्म-निगरानी के लिए है, अंतिम चिकित्सा निदान नहीं।",
-        scanHeading: "माइक्रोसर्कुलेशन स्क्रीनिंग",
-        gamesHeading: "संज्ञानात्मक विराम",
-        messengerHeading: "क्लिनिकल मैसेंजर",
-        settingsHeading: "प्रोफ़ाइल और सेटिंग्स",
-        installBtn: "ऐप इंस्टॉल करें",
-        enterBtn: "प्रवेश करें"
-      },
-      zh: {
-        nav: { scan: "扫描", history: "历史记录", diagnostics: "微循环分析", tasks: "每日任务", habits: "习惯追踪", calendar: "日历", audio: "音频放松", messenger: "临床消息", progress: "进度与环保", rewards: "奖励", settings: "个人资料与设置" },
-        disclaimer: "<strong>声明：</strong> 用于预防性自我监测与健康管理，不作为最终医疗诊断。",
-        scanHeading: "微循环筛查",
-        gamesHeading: "认知休息",
-        messengerHeading: "临床消息",
-        settingsHeading: "个人资料与设置",
-        installBtn: "安装应用",
-        enterBtn: "进入系统"
-      },
-      ja: {
-        nav: { scan: "スキャン", history: "履歴", diagnostics: "血管分析", tasks: "タスク", habits: "習慣トラッカー", calendar: "カレンダー", audio: "オーディオリラックス", messenger: "メッセンジャー", progress: "進捗とエコ", rewards: "バッジ", settings: "プロフィールと設定" },
-        disclaimer: "<strong>注意：</strong> 予防的セルフチェックとウェルネス向けであり、医療診断ではありません。",
-        scanHeading: "微小循環スクリーニング",
-        gamesHeading: "認知リフレッシュ",
-        messengerHeading: "クリニカルメッセンジャー",
-        settingsHeading: "プロフィールと設定",
-        installBtn: "アプリをインストール",
-        enterBtn: "開始する"
-      },
-      ko: {
-        nav: { scan: "스캔", history: "기록", diagnostics: "혈관 분석", tasks: "할 일", habits: "습관 트래커", calendar: "캘린더", audio: "오디오 릴랙스", messenger: "메신저", progress: "진행 및 에코", rewards: "보상", settings: "프로필 및 설정" },
-        disclaimer: "<strong>안내:</strong> 예방적 자가 모니터링 및 웰니스 목적이며 의학적 진단이 아닙니다.",
-        scanHeading: "미세순환 스크리닝",
-        gamesHeading: "인지 휴식",
-        messengerHeading: "클리니컬 메신저",
-        settingsHeading: "프로필 및 설정",
-        installBtn: "앱 설치",
-        enterBtn: "시작하기"
-      }
+      uk: { nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" }, disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.", scanHeading: "Мікроциркуляторний скринінг", gamesHeading: "Когнітивна пауза (на вибір)", messengerHeading: "Клінічний месенджер", settingsHeading: "Профіль та налаштування", installBtn: "Встановити на пристрій", enterBtn: "Увійти в екосистему" },
+      en: { nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", tasks: "Tasks", habits: "Habit Tracker", calendar: "Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" }, disclaimer: "<strong>Medical Disclaimer:</strong> Scans stay on your device; this tool is not a medical diagnosis.", scanHeading: "Microcirculatory Screening", gamesHeading: "Cognitive Break", messengerHeading: "Clinical Messenger", settingsHeading: "Profile & Settings", installBtn: "Install App", enterBtn: "Enter Ecosystem" },
+      de: { nav: { scan: "Scan", history: "Verlauf", diagnostics: "Gefäßanalyse", tasks: "Aufgaben", habits: "Gewohnheiten", calendar: "Kalender", audio: "Audio Relax", messenger: "Messenger", progress: "Fortschritt & Öko", rewards: "Auszeichnungen", settings: "Profil & Einstellungen" }, disclaimer: "<strong>Hinweis:</strong> Scans bleiben lokal auf dem Gerät; keine medizinische Diagnose.", scanHeading: "Mikrozirkulations-Screening", gamesHeading: "Kognitive Pause", messengerHeading: "Klinischer Messenger", settingsHeading: "Profil & Einstellungen", installBtn: "App installieren", enterBtn: "Starten" },
+      es: { nav: { scan: "Escaneo", history: "Historial", diagnostics: "Diagnóstico", tasks: "Tareas", habits: "Hábitos", calendar: "Calendario", audio: "Audio Relax", messenger: "Mensajería", progress: "Progreso y Eco", rewards: "Logros", settings: "Perfil y Ajustes" }, disclaimer: "<strong>Aviso:</strong> Los escaneos quedan en tu dispositivo; no es diagnóstico médico.", scanHeading: "Cribado de microcirculación", gamesHeading: "Pausa cognitiva", messengerHeading: "Mensajería clínica", settingsHeading: "Perfil y Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
+      fr: { nav: { scan: "Scan", history: "Historique", diagnostics: "Diagnostic", tasks: "Tâches", habits: "Habitudes", calendar: "Calendrier", audio: "Audio Relax", messenger: "Messagerie", progress: "Progrès et Éco", rewards: "Récompenses", settings: "Profil et Paramètres" }, disclaimer: "<strong>Avertissement :</strong> Les scans restent sur l'appareil ; pas un diagnostic médical.", scanHeading: "Dépistage microcirculatoire", gamesHeading: "Pause cognitive", messengerHeading: "Messagerie clinique", settingsHeading: "Profil et Paramètres", installBtn: "Installer l'app", enterBtn: "Entrer" },
+      it: { nav: { scan: "Scansione", history: "Cronologia", diagnostics: "Diagnostica", tasks: "Attività", habits: "Abitudini", calendar: "Calendario", audio: "Audio Relax", messenger: "Messenger", progress: "Progressi ed Eco", rewards: "Premi", settings: "Profilo e Impostazioni" }, disclaimer: "<strong>Avviso:</strong> Scansioni solo sul dispositivo; non è una diagnosi medica.", scanHeading: "Screening microcircolatorio", gamesHeading: "Pausa cognitiva", messengerHeading: "Messenger clinico", settingsHeading: "Profilo e Impostazioni", installBtn: "Installa app", enterBtn: "Entra" },
+      pl: { nav: { scan: "Skanowanie", history: "Historia", diagnostics: "Diagnostyka", tasks: "Zadania", habits: "Nawyki", calendar: "Kalendarz", audio: "Audio Relaks", messenger: "Komunikator", progress: "Postęp i Eko", rewards: "Nagrody", settings: "Profil i Ustawienia" }, disclaimer: "<strong>Zastrzeżenie:</strong> Wyniki skanów pozostają na urządzeniu; to nie diagnoza medyczna.", scanHeading: "Badanie mikrokrążenia", gamesHeading: "Przerwa poznawcza", messengerHeading: "Komunikator kliniczny", settingsHeading: "Profil i Ustawienia", installBtn: "Zainstaluj aplikację", enterBtn: "Wejdź" },
+      pt: { nav: { scan: "Escaneamento", history: "Histórico", diagnostics: "Diagnóstico", tasks: "Tarefas", habits: "Hábitos", calendar: "Calendário", audio: "Áudio Relax", messenger: "Mensagens", progress: "Progresso e Eco", rewards: "Recompensas", settings: "Perfil e Ajustes" }, disclaimer: "<strong>Aviso:</strong> Exames ficam no dispositivo; não é diagnóstico médico.", scanHeading: "Triagem da microcirculação", gamesHeading: "Pausa cognitiva", messengerHeading: "Mensagens clínicas", settingsHeading: "Perfil e Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
+      tr: { nav: { scan: "Tarama", history: "Geçmiş", diagnostics: "Analiz", tasks: "Görevler", habits: "Alışkanlıklar", calendar: "Takvim", audio: "Sesli Rahatlama", messenger: "Mesajlaşma", progress: "İlerleme ve Eko", rewards: "Ödüller", settings: "Profil ve Ayarlar" }, disclaimer: "<strong>Uyarı:</strong> Taramalar cihazda kalır; tıbbi tanı değildir.", scanHeading: "Mikrosirkülasyon taraması", gamesHeading: "Zihinsel mola", messengerHeading: "Klinik mesajlaşma", settingsHeading: "Profil ve Ayarlar", installBtn: "Uygulamayı yükle", enterBtn: "Giriş" },
+      ar: { nav: { scan: "الفحص", history: "السجل", diagnostics: "التشخيص", tasks: "المهام", habits: "العادات", calendar: "التقويم", audio: "استرخاء صوتي", messenger: "المراسلة", progress: "التقدم والبيئة", rewards: "المكافآت", settings: "الملف والإعدادات" }, disclaimer: "<strong>تنويه:</strong> الفحوصات تبقى على جهازك؛ ليست تشخيصاً طبياً.", scanHeading: "فحص الدورة الدقيقة", gamesHeading: "استراحة ذهنية", messengerHeading: "المراسلة السريرية", settingsHeading: "الملف والإعدادات", installBtn: "تثبيت التطبيق", enterBtn: "دخول" },
+      hi: { nav: { scan: "स्कैन", history: "इतिहास", diagnostics: "जांच", tasks: "कार्य", habits: "आदतें", calendar: "कैलेंडर", audio: "ऑडियो रिलैक्स", messenger: "संदेश", progress: "प्रगति और ईको", rewards: "पुरस्कार", settings: "प्रोफ़ाइल और सेटिंग्स" }, disclaimer: "<strong>सूचना:</strong> स्कैन आपके डिवाइस पर रहते हैं; यह चिकित्सा निदान नहीं है।", scanHeading: "माइक्रोसर्कुलेशन स्क्रीनिंग", gamesHeading: "संज्ञानात्मक विराम", messengerHeading: "क्लिनिकल मैसेंजर", settingsHeading: "प्रोफ़ाइल और सेटिंग्स", installBtn: "ऐप इंस्टॉल करें", enterBtn: "प्रवेश करें" },
+      zh: { nav: { scan: "扫描", history: "历史记录", diagnostics: "微循环分析", tasks: "每日任务", habits: "习惯追踪", calendar: "日历", audio: "音频放松", messenger: "临床消息", progress: "进度与环保", rewards: "奖励", settings: "个人资料与设置" }, disclaimer: "<strong>声明：</strong> 扫描数据仅保存在本地设备；不作为医疗诊断。", scanHeading: "微循环筛查", gamesHeading: "认知休息", messengerHeading: "临床消息", settingsHeading: "个人资料与设置", installBtn: "安装应用", enterBtn: "进入系统" },
+      ja: { nav: { scan: "スキャン", history: "履歴", diagnostics: "血管分析", tasks: "タスク", habits: "習慣トラッカー", calendar: "カレンダー", audio: "オーディオリラックス", messenger: "メッセンジャー", progress: "進捗とエコ", rewards: "バッジ", settings: "プロフィールと設定" }, disclaimer: "<strong>注意：</strong> スキャン結果は端末内に保存されます；医療診断ではありません。", scanHeading: "微小循環スクリーニング", gamesHeading: "認知リフレッシュ", messengerHeading: "クリニカルメッセンジャー", settingsHeading: "プロフィールと設定", installBtn: "アプリをインストール", enterBtn: "開始する" },
+      ko: { nav: { scan: "스캔", history: "기록", diagnostics: "혈관 분석", tasks: "할 일", habits: "습관 트래커", calendar: "캘린더", audio: "오디오 릴랙스", messenger: "메신저", progress: "진행 및 에코", rewards: "보상", settings: "프로필 및 설정" }, disclaimer: "<strong>안내:</strong> 스캔 기록은 기기에만 저장되며 의학적 진단이 아닙니다.", scanHeading: "미세순환 스크리닝", gamesHeading: "인지 휴식", messengerHeading: "클리니컬 메신저", settingsHeading: "프로필 및 설정", installBtn: "앱 설치", enterBtn: "시작하기" }
     };
 
     const CLINICAL_FACTS = [
@@ -1118,18 +1029,8 @@
     ];
 
     const ODD_ROUNDS = [
-      {
-        prompt: "Який елемент зайвий серед факторів відновлення?",
-        options: ["💧 Вода", "🌿 Дихальна пауза", "🛌 Сон", "⚡ Перевтома без сну"],
-        oddIndex: 3,
-        explain: "Перевтома без сну виснажує організм, тоді як вода, дихання та сон підтримують відновлення."
-      },
-      {
-        prompt: "Що не належить до м'якого розвантаження під час роботи?",
-        options: ["🚶 Коротка прогулянка", "🎧 Звуки природи", "☕ 5-та чашка кави поспіль", "🧘 Розминка шиї"],
-        oddIndex: 2,
-        explain: "Надлишок кофеїну може посилювати нервову напругу, на відміну від руху та релаксації."
-      }
+      { prompt: "Який елемент зайвий серед факторів відновлення?", options: ["💧 Вода", "🌿 Дихальна пауза", "🛌 Сон", "⚡ Перевтома без сну"], oddIndex: 3, explain: "Перевтома без сну виснажує організм, тоді як вода, дихання та сон підтримують відновлення." },
+      { prompt: "Що не належить до м'якого розвантаження під час роботи?", options: ["🚶 Коротка прогулянка", "🎧 Звуки природи", "☕ 5-та чашка кави поспіль", "🧘 Розминка шиї"], oddIndex: 2, explain: "Надлишок кофеїну може посилювати нервову напругу, на відміну від руху та релаксації." }
     ];
 
     const DEFAULT_TASKS = [
@@ -1146,17 +1047,23 @@
 
     function generateSecureCode() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let part1 = "", part2 = "";
-      for (let i = 0; i < 4; i++) part1 += chars[Math.floor(Math.random() * chars.length)];
-      for (let i = 0; i < 4; i++) part2 += chars[Math.floor(Math.random() * chars.length)];
-      return `CV-${part1}-${part2}`;
+      let p1 = "", p2 = "";
+      for (let i = 0; i < 4; i++) p1 += chars[Math.floor(Math.random() * chars.length)];
+      for (let i = 0; i < 4; i++) p2 += chars[Math.floor(Math.random() * chars.length)];
+      return `CV-${p1}-${p2}`;
     }
 
     function createDefaultState() {
       return {
         gdprAccepted: false,
         activeTab: "scan",
-        settings: { theme: "burgundy", lang: "uk" },
+        settings: {
+          theme: "burgundy",
+          lang: "uk",
+          cloudChatDbUrl: "",
+          trackingReminderEnabled: false,
+          reminderIntervalSec: 3600
+        },
         profile: {
           personalCode: generateSecureCode(),
           completed: false,
@@ -1173,8 +1080,9 @@
           tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
           habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)),
           contacts: [
-            { id: "c_ai", name: "ШІ-асистент", role: "Базовий ШІ-помічник", code: "AI-CORE", shareAlerts: false }
+            { id: "c_ai", name: "ШІ-асистент", role: "Базовий ШІ-помічник", code: "AI-CORE", status: "accepted" }
           ],
+          incomingRequests: [],
           activeChatId: "c_ai",
           chats: {
             c_ai: [
@@ -1192,12 +1100,12 @@
     let state = loadState();
     let cameraStream = null;
     let scanInterval = null;
-    let rhythmTimer = null;
-    let rhythmBeatCount = 0;
-    let rhythmHits = 0;
-    let rhythmCanTap = false;
+    let rhythmTimer = null, rhythmBeatCount = 0, rhythmHits = 0, rhythmCanTap = false;
     let toneCtx = null, toneOsc = null, toneGain = null, natureSource = null, natureGain = null, relaxCountdown = null;
     let deferredInstallPrompt = null;
+    let reminderTimer = null;
+    let cloudPollTimer = null;
+    let seenCloudMessageKeys = new Set();
 
     function loadState() {
       try {
@@ -1228,10 +1136,178 @@
       box._t = setTimeout(() => box.classList.remove("show"), 3500);
     }
 
+    // --- СПЛИВАЮЧІ СПОВІЩЕННЯ (БАНЕР + СИСТЕМНІ СПОВІЩЕННЯ) ---
+    function showPopupNotification(title, text, actionLabel, onAction) {
+      const banner = document.getElementById("popupBanner");
+      document.getElementById("popupBannerTitle").textContent = title;
+      document.getElementById("popupBannerText").textContent = text;
+      const actions = document.getElementById("popupBannerActions");
+      actions.innerHTML = "";
+
+      if (actionLabel && typeof onAction === "function") {
+        const actBtn = document.createElement("button");
+        actBtn.className = "primary";
+        actBtn.style.padding = "6px 12px";
+        actBtn.style.fontSize = "0.82rem";
+        actBtn.textContent = actionLabel;
+        actBtn.onclick = () => {
+          onAction();
+          banner.classList.remove("show");
+        };
+        actions.appendChild(actBtn);
+      }
+
+      const closeBtn = document.createElement("button");
+      closeBtn.className = "ghost";
+      closeBtn.style.padding = "6px 10px";
+      closeBtn.style.fontSize = "0.82rem";
+      closeBtn.textContent = "Закрити";
+      closeBtn.onclick = () => banner.classList.remove("show");
+      actions.appendChild(closeBtn);
+
+      banner.classList.add("show");
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification(title, { body: text }); } catch {}
+      }
+    }
+
+    async function requestNotificationPermission() {
+      if (!("Notification" in window)) {
+        showToast("Браузер не підтримує системні сповіщення — спливаючі банери всередині додатку активні.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "Спливаючі сповіщення увімкнено!" : "Дозвіл на системні сповіщення не надано — працюватимуть банери всередині додатку.");
+    }
+
+    function setupTrackingReminderTimer() {
+      clearInterval(reminderTimer);
+      if (!state.settings.trackingReminderEnabled) return;
+      const sec = Math.max(15, Number(state.settings.reminderIntervalSec) || 3600);
+      reminderTimer = setInterval(() => {
+        showPopupNotification(
+          "⏰ Нагадування про трекінг",
+          "Час перевірити звички, виконати завдання або зробити короткий скринінг мікроциркуляції.",
+          "Відкрити звички",
+          () => switchTab("habits")
+        );
+      }, sec * 1000);
+    }
+
+    // --- ХМАРНИЙ ОБМІН ЗАПИТАМИ ТА ПОВІДОМЛЕННЯМИ ---
+    function getCloudBaseUrl() {
+      return (state.settings.cloudChatDbUrl || "").trim().replace(/\/+$/, "");
+    }
+
+    function makeThreadKey(codeA, codeB) {
+      return [String(codeA || "").toUpperCase(), String(codeB || "").toUpperCase()].sort().join("__");
+    }
+
+    async function pushCloudEvent(targetCode, payload) {
+      const base = getCloudBaseUrl();
+      if (!base) return false;
+      const cleanCode = String(targetCode || "").toUpperCase();
+      try {
+        await fetch(`${base}/inbox/${encodeURIComponent(cleanCode)}.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...payload, ts: Date.now() })
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function pollCloudInbox() {
+      const base = getCloudBaseUrl();
+      const myCode = (state.profile.personalCode || "").toUpperCase();
+      if (!base || !myCode) {
+        document.getElementById("cloudSyncStatusPill").textContent = base ? "Хмара: задайте код профілю" : "Хмара: локальний буфер";
+        return;
+      }
+      document.getElementById("cloudSyncStatusPill").textContent = "Хмара: підключено";
+      try {
+        const res = await fetch(`${base}/inbox/${encodeURIComponent(myCode)}.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+
+        let changed = false;
+        Object.entries(data).forEach(([key, item]) => {
+          if (seenCloudMessageKeys.has(key) || !item) return;
+          seenCloudMessageKeys.add(key);
+
+          if (item.type === "chat_request") {
+            const exists = state.profile.incomingRequests.some(r => r.fromCode === item.fromCode && r.status === "pending");
+            if (!exists) {
+              state.profile.incomingRequests.push({
+                id: "req_" + key,
+                fromCode: item.fromCode,
+                fromName: item.fromName || item.fromCode,
+                role: item.role || "Рідні",
+                status: "pending"
+              });
+              changed = true;
+              showPopupNotification(
+                "💬 Запит на спільний чат",
+                `Користувач ${item.fromName || item.fromCode} (${item.fromCode}) хоче розпочати спільний чат.`,
+                "Переглянути",
+                () => switchTab("messenger")
+              );
+            }
+          } else if (item.type === "chat_message") {
+            const contact = state.profile.contacts.find(c => c.code === item.fromCode);
+            if (contact) {
+              if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
+              state.profile.chats[contact.id].push({ sender: "in", text: item.text });
+              changed = true;
+              showPopupNotification(
+                `📩 Нове повідомлення від ${contact.name}`,
+                item.text,
+                "Відкрити чат",
+                () => {
+                  state.profile.activeChatId = contact.id;
+                  switchTab("messenger");
+                }
+              );
+            }
+          } else if (item.type === "request_accepted") {
+            const contact = state.profile.contacts.find(c => c.code === item.fromCode);
+            if (contact && contact.status !== "accepted") {
+              contact.status = "accepted";
+              if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
+              state.profile.chats[contact.id].push({ sender: "in", text: `${contact.name} схвалив(-ла) спільний чат.` });
+              changed = true;
+              showPopupNotification("✅ Чат схвалено", `${contact.name} прийняв(-ла) запит на спілкування.`);
+            }
+          }
+        });
+
+        if (changed) {
+          saveState();
+          renderMessenger();
+        }
+      } catch {
+        // Тихо ігноруємо мережеві збої опитування
+      }
+    }
+
+    function startCloudPolling() {
+      clearInterval(cloudPollTimer);
+      pollCloudInbox();
+      cloudPollTimer = setInterval(pollCloudInbox, 5000);
+    }
+
+    // --- МОВА ТА ТЕМА ---
     function applyLanguageAndTheme() {
       document.body.setAttribute("data-theme", state.settings.theme || "burgundy");
       document.getElementById("themeSelect").value = state.settings.theme;
       document.getElementById("langSelect").value = state.settings.lang;
+      document.getElementById("cloudDbUrlInput").value = state.settings.cloudChatDbUrl || "";
+      document.getElementById("chkTrackingReminder").checked = !!state.settings.trackingReminderEnabled;
+      document.getElementById("reminderIntervalSec").value = String(state.settings.reminderIntervalSec || 3600);
 
       const pack = I18N[state.settings.lang] || I18N.uk;
       Object.keys(pack.nav).forEach(k => {
@@ -1300,6 +1376,10 @@
       }
     }
 
+    function nowStamp() {
+      return new Date().toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
     function evaluateScanMetrics(forcedScenario) {
       if (forcedScenario === "elevated") return { id: "sc_" + Date.now(), dateISO: new Date().toISOString().slice(0, 10), timestamp: nowStamp(), tone: 64, bioAge: 34, spasm: "Підвищений", mood: state.profile.mood || "Не вказано" };
       if (forcedScenario === "critical") return { id: "sc_" + Date.now(), dateISO: new Date().toISOString().slice(0, 10), timestamp: nowStamp(), tone: 48, bioAge: 41, spasm: "Критичний", mood: state.profile.mood || "Не вказано" };
@@ -1312,10 +1392,6 @@
         spasm: "Низький",
         mood: state.profile.mood || "Не вказано"
       };
-    }
-
-    function nowStamp() {
-      return new Date().toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
     }
 
     function recordScan(entry) {
@@ -1373,7 +1449,7 @@
       document.getElementById("restOverlay").classList.remove("hidden");
     }
 
-    // --- ІГРИ: СУДОКУ, ВИДІЛИ ЗАЙВЕ, ВЛОВИ РИТМ ---
+    // --- ІГРИ ---
     const SUDOKU_PUZZLE = [[1,0,3,0],[0,4,0,2],[2,0,4,0],[0,3,0,1]];
     const SUDOKU_SOLUTION = [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
 
@@ -1411,8 +1487,7 @@
       exp.textContent = "";
       round.options.forEach((label, idx) => {
         const btn = document.createElement("button");
-        btn.className = "ghost";
-        btn.textContent = label;
+        btn.className = "ghost"; btn.textContent = label;
         btn.onclick = () => {
           exp.innerHTML = idx === round.oddIndex
             ? `✅ <strong>Правильно!</strong> ${escapeHtml(round.explain)}`
@@ -1424,22 +1499,17 @@
 
     function startRhythmGame() {
       clearInterval(rhythmTimer);
-      rhythmBeatCount = 0;
-      rhythmHits = 0;
-      rhythmCanTap = false;
+      rhythmBeatCount = 0; rhythmHits = 0; rhythmCanTap = false;
       document.getElementById("btnTapRhythm").disabled = false;
       document.getElementById("rhythmScoreText").textContent = "Влучень: 0 / 8";
       document.getElementById("rhythmStatusText").textContent = "Слухайте пульсацію...";
       const orb = document.getElementById("rhythmOrb");
-
       rhythmTimer = setInterval(() => {
         rhythmBeatCount += 1;
-        orb.classList.add("beat-active");
-        rhythmCanTap = true;
+        orb.classList.add("beat-active"); rhythmCanTap = true;
         setTimeout(() => { orb.classList.remove("beat-active"); rhythmCanTap = false; }, 380);
         if (rhythmBeatCount >= 8) {
-          clearInterval(rhythmTimer);
-          rhythmTimer = null;
+          clearInterval(rhythmTimer); rhythmTimer = null;
           document.getElementById("btnTapRhythm").disabled = true;
           document.getElementById("rhythmStatusText").textContent = `Раунд завершено! Точність: ${rhythmHits} з 8 тактів.`;
         }
@@ -1447,12 +1517,8 @@
     }
 
     function tapRhythmBeat() {
-      if (!rhythmCanTap) {
-        document.getElementById("rhythmStatusText").textContent = "Трохи повз такт — натисніть саме під час пульсації кола.";
-        return;
-      }
-      rhythmCanTap = false;
-      rhythmHits += 1;
+      if (!rhythmCanTap) { document.getElementById("rhythmStatusText").textContent = "Трохи повз такт — натисніть саме під час пульсації кола."; return; }
+      rhythmCanTap = false; rhythmHits += 1;
       document.getElementById("rhythmScoreText").textContent = `Влучень: ${rhythmHits} / 8`;
       document.getElementById("rhythmStatusText").textContent = "У ритмі!";
     }
@@ -1463,20 +1529,13 @@
       const filtered = state.profile.scans.filter(s => filter === "normal" ? s.tone >= 75 : filter === "elevated" ? s.tone < 75 : true);
       const list = document.getElementById("historyList");
       list.innerHTML = "";
-      if (!filtered.length) {
-        list.innerHTML = `<div class="card muted">Сеансів поки немає.</div>`;
-      } else {
+      if (!filtered.length) { list.innerHTML = `<div class="card muted">Сеансів поки немає.</div>`; }
+      else {
         filtered.forEach(s => {
-          const el = document.createElement("div");
-          el.className = "card row";
-          el.style.justifyContent = "space-between";
+          const el = document.createElement("div"); el.className = "card row"; el.style.justifyContent = "space-between";
           el.innerHTML = `
             <div><strong>${s.timestamp}</strong><div class="muted">Стан: ${escapeHtml(s.mood)}</div></div>
-            <div class="row">
-              <span class="pill">Тонус: ${s.tone}%</span>
-              <span class="pill">Біо-вік: ${s.bioAge} р.</span>
-              <span class="pill">Спазм: ${s.spasm}</span>
-            </div>
+            <div class="row"><span class="pill">Тонус: ${s.tone}%</span><span class="pill">Біо-вік: ${s.bioAge} р.</span><span class="pill">Спазм: ${s.spasm}</span></div>
           `;
           list.appendChild(el);
         });
@@ -1550,8 +1609,7 @@
       let done = 0;
       tasks.forEach(t => {
         if (t.done) done++;
-        const row = document.createElement("div");
-        row.className = "card row"; row.style.justifyContent = "space-between";
+        const row = document.createElement("div"); row.className = "card row"; row.style.justifyContent = "space-between";
         row.innerHTML = `
           <label class="row" style="cursor:pointer; flex:1;">
             <input type="checkbox" ${t.done ? "checked" : ""} style="width:auto;" />
@@ -1572,8 +1630,7 @@
       grid.innerHTML = "";
       if (!habits.length) { grid.innerHTML = `<div class="card muted">Додайте нову звичку вище.</div>`; return; }
       habits.forEach(h => {
-        const card = document.createElement("div");
-        card.className = "card";
+        const card = document.createElement("div"); card.className = "card";
         card.innerHTML = `
           <strong>${escapeHtml(h.title)}</strong>
           <div class="metric-val">${h.count}</div>
@@ -1597,7 +1654,6 @@
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
-
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         const dayScans = prof.scans.filter(s => s.dateISO === iso);
@@ -1609,8 +1665,7 @@
         } else if (prof.tasks.some(t => t.done) && d === now.getDate() && month === now.getMonth()) {
           cls = "st-info";
         }
-        const btn = document.createElement("button");
-        btn.className = `cal-day ${cls}`; btn.textContent = d;
+        const btn = document.createElement("button"); btn.className = `cal-day ${cls}`; btn.textContent = d;
         btn.onclick = () => {
           document.getElementById("calendarDayDetails").innerHTML = dayScans.length
             ? `<strong>${iso}:</strong> Сканувань: ${dayScans.length}. Останній тонус: <strong>${dayScans[0].tone}%</strong>, спазм: <strong>${dayScans[0].spasm}</strong>.`
@@ -1670,11 +1725,10 @@
         if (left <= 0) { clearInterval(relaxCountdown); stopAllAudio(); showToast("Сеанс релаксації завершено."); }
         left -= 1;
       };
-      tick();
-      relaxCountdown = setInterval(tick, 1000);
+      tick(); relaxCountdown = setInterval(tick, 1000);
     }
 
-    // --- МЕСЕНДЖЕР ТА ІНДИВІДУАЛЬНИЙ КОД ---
+    // --- МЕСЕНДЖЕР, ЗАПИТИ НА ЧАТ ТА ХМАРНА ДОСТАВКА ---
     function triggerCriticalAlertToDoctors(entry) {
       const prof = state.profile;
       prof.contacts.filter(c => c.role === "Лікар-кардіолог").forEach(doc => {
@@ -1683,7 +1737,7 @@
       });
     }
 
-    function sendConnectionByCode() {
+    async function sendConnectionByCode() {
       const rawCode = document.getElementById("contactCodeInput").value.trim().toUpperCase();
       if (!/^[A-Z0-9-]{4,24}$/.test(rawCode)) {
         showToast("Введіть коректний код із літер і цифр (наприклад: CV-8K4M-92PL).");
@@ -1695,23 +1749,131 @@
 
       const prof = state.profile;
       const id = "code_" + Date.now();
-      prof.contacts.push({ id, name: displayName, role, code: rawCode, shareAlerts: role === "Лікар-кардіолог" });
+      const sentToCloud = await pushCloudEvent(rawCode, {
+        type: "chat_request",
+        fromCode: prof.personalCode,
+        fromName: prof.fullName || prof.personalCode,
+        role
+      });
+
+      prof.contacts.push({
+        id,
+        name: displayName,
+        role,
+        code: rawCode,
+        status: sentToCloud ? "pending_approval" : "accepted"
+      });
       prof.chats[id] = [
-        { sender: "out", text: `Запит на встановлення зв'язку надіслано за кодом ${rawCode} від користувача ${prof.fullName || prof.personalCode}.` },
-        { sender: "in", text: `Запит зафіксовано. Контакт "${displayName}" (${role}) доступний у списку чатів.` }
+        {
+          sender: "out",
+          text: sentToCloud
+            ? `Запит на спільний чат надіслано у хмару для коду ${rawCode}. Очікуємо схвалення.`
+            : `Запит на чат створено для коду ${rawCode} (вкажіть URL хмарної бази у налаштуваннях для передачі між іншими телефонами).`
+        }
       ];
       prof.activeChatId = id;
-
       document.getElementById("contactCodeInput").value = "";
       document.getElementById("codeContactAlias").value = "";
       saveState();
       renderMessenger();
       renderProgressAndRewards();
-      showToast(`Запит надіслано, контакт "${displayName}" додано.`);
+      showToast(sentToCloud ? `Запит надіслано для ${displayName}` : `Контакт "${displayName}" додано до списку`);
+    }
+
+    async function handleIncomingRequestDecision(reqId, accept) {
+      const prof = state.profile;
+      const req = prof.incomingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = accept ? "accepted" : "declined";
+
+      if (accept) {
+        const contactId = "acc_" + Date.now();
+        prof.contacts.push({
+          id: contactId,
+          name: req.fromName,
+          role: req.role,
+          code: req.fromCode,
+          status: "accepted"
+        });
+        prof.chats[contactId] = [{ sender: "in", text: `Спільний чат із користувачем ${req.fromName} схвалено.` }];
+        prof.activeChatId = contactId;
+        await pushCloudEvent(req.fromCode, {
+          type: "request_accepted",
+          fromCode: prof.personalCode,
+          fromName: prof.fullName || prof.personalCode
+        });
+        showToast(`Запит від ${req.fromName} схвалено!`);
+      } else {
+        showToast(`Запит від ${req.fromName} відхилено.`);
+      }
+
+      saveState();
+      renderMessenger();
+    }
+
+    async function sendChatMessage() {
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const prof = state.profile;
+      const cid = prof.activeChatId;
+      const contact = prof.contacts.find(c => c.id === cid) || prof.contacts[0];
+      if (!prof.chats[contact.id]) prof.chats[contact.id] = [];
+      prof.chats[contact.id].push({ sender: "out", text });
+
+      if (contact.id === "c_ai") {
+        const last = prof.scans[0];
+        prof.chats[contact.id].push({
+          sender: "in",
+          text: last
+            ? `Останній локальний показник: тонус ${last.tone}%, спазм "${last.spasm}". За потреби увімкніть режим відпочинку або аудіорелакс.`
+            : "Зробіть короткий скринінг, щоб я міг спиратися на актуальні локальні дані."
+        });
+      } else if (contact.code) {
+        const delivered = await pushCloudEvent(contact.code, {
+          type: "chat_message",
+          fromCode: prof.personalCode,
+          fromName: prof.fullName || prof.personalCode,
+          text
+        });
+        if (!delivered && !getCloudBaseUrl()) {
+          prof.chats[contact.id].push({
+            sender: "in",
+            text: "Повідомлення збережено у локальному журналі. Щоб воно доходило на інший телефон через хмару, додайте адресу хмарної бази у розділі «Профіль та налаштування»."
+          });
+        }
+      }
+
+      inp.value = "";
+      saveState();
+      renderMessenger();
     }
 
     function renderMessenger() {
       const prof = state.profile;
+      const reqBox = document.getElementById("incomingRequestsBox");
+      const pending = (prof.incomingRequests || []).filter(r => r.status === "pending");
+      reqBox.innerHTML = "";
+      if (pending.length) {
+        reqBox.innerHTML = "<strong>Вхідні запити на спільний чат</strong>";
+        pending.forEach(r => {
+          const row = document.createElement("div");
+          row.className = "card row mt-12";
+          row.style.justifyContent = "space-between";
+          row.innerHTML = `
+            <div><strong>${escapeHtml(r.fromName)}</strong> <span class="muted">(${escapeHtml(r.fromCode)} · ${escapeHtml(r.role)})</span></div>
+            <div class="row">
+              <button class="primary btn-acc" style="padding:6px 12px;">Прийняти</button>
+              <button class="danger btn-dec" style="padding:6px 12px;">Відхилити</button>
+            </div>
+          `;
+          row.querySelector(".btn-acc").onclick = () => handleIncomingRequestDecision(r.id, true);
+          row.querySelector(".btn-dec").onclick = () => handleIncomingRequestDecision(r.id, false);
+          reqBox.appendChild(row);
+        });
+      }
+
       const list = document.getElementById("chatContactsList");
       list.innerHTML = "<strong>Контакти</strong><div class='mt-12' style='display:flex; flex-direction:column; gap:6px;'></div>";
       const wrap = list.querySelector("div");
@@ -1726,6 +1888,10 @@
 
       const active = prof.contacts.find(c => c.id === prof.activeChatId) || prof.contacts[0];
       document.getElementById("activeChatTitle").textContent = active ? `${active.name} · ${active.role}` : "ШІ-асистент";
+      document.getElementById("activeChatStatus").textContent = active && active.code && active.id !== "c_ai"
+        ? `Код: ${active.code} · Статус: ${active.status === "pending_approval" ? "Очікує схвалення" : "Активний"}`
+        : "Локальний асистент";
+
       const box = document.getElementById("chatMessages");
       box.innerHTML = "";
       ((active && prof.chats[active.id]) || []).forEach(m => {
@@ -1771,8 +1937,7 @@
       const grid = document.getElementById("rewardsGrid");
       grid.innerHTML = "";
       badges.forEach(b => {
-        const card = document.createElement("div");
-        card.className = `card badge ${b.unlocked ? "" : "locked"}`;
+        const card = document.createElement("div"); card.className = `card badge ${b.unlocked ? "" : "locked"}`;
         card.innerHTML = `
           <div style="font-size:1.5rem;">${b.emoji}</div>
           <strong class="mt-12" style="display:block;">${escapeHtml(b.title)}</strong>
@@ -1806,8 +1971,7 @@
       const logBox = document.getElementById("supportLogBox");
       logBox.innerHTML = "";
       state.supportTickets.forEach((t, idx) => {
-        const div = document.createElement("div");
-        div.className = "card row"; div.style.justifyContent = "space-between"; div.style.padding = "10px";
+        const div = document.createElement("div"); div.className = "card row"; div.style.justifyContent = "space-between"; div.style.padding = "10px";
         div.innerHTML = `
           <div style="flex:1; min-width:180px;">
             <strong>${escapeHtml(t.topic)}</strong> <span class="muted">(${t.time})</span>
@@ -1817,10 +1981,7 @@
           <button class="danger btn-del-ticket" style="padding:6px 10px;">Видалити</button>
         `;
         div.querySelector(".btn-del-ticket").onclick = () => {
-          state.supportTickets.splice(idx, 1);
-          saveState();
-          renderSettings();
-          showToast("Звернення видалено.");
+          state.supportTickets.splice(idx, 1); saveState(); renderSettings(); showToast("Звернення видалено.");
         };
         logBox.appendChild(div);
       });
@@ -1851,20 +2012,16 @@
 
     // --- ПОДІЇ ---
     document.getElementById("gdprAgreeCheckbox").onchange = e => { document.getElementById("btnEnterApp").disabled = !e.target.checked; };
-    document.getElementById("btnEnterApp").onclick = () => {
-      state.gdprAccepted = true;
-      saveState();
-      document.getElementById("splashOverlay").classList.add("hidden");
-    };
+    document.getElementById("btnEnterApp").onclick = () => { state.gdprAccepted = true; saveState(); document.getElementById("splashOverlay").classList.add("hidden"); };
 
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
-    const triggerInstall = async () => {
+    document.getElementById("btnSplashInstall").onclick = async () => {
       if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; return; }
       const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
       showToast(isIos ? "На iPhone/iPad: Поділитися -> На екран «Додому»." : "У меню браузера натисніть «Встановити додаток» або «Додати на головний екран».");
     };
-    document.getElementById("btnSplashInstall").onclick = triggerInstall;
 
+    document.getElementById("btnEnableNotifications").onclick = requestNotificationPermission;
     document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
     document.getElementById("btnQuickProfile").onclick = () => switchTab("settings");
     document.getElementById("btnOpenRestManual").onclick = () => openRestModal("Ручна пауза відновлення для зняття напруги.");
@@ -1918,6 +2075,24 @@
       inp.value = ""; saveState(); renderHabits();
     };
 
+    document.getElementById("chkTrackingReminder").onchange = e => {
+      state.settings.trackingReminderEnabled = e.target.checked;
+      saveState(); setupTrackingReminderTimer();
+      showToast(e.target.checked ? "Нагадування про трекінг увімкнено." : "Нагадування про трекінг вимкнено.");
+    };
+    document.getElementById("reminderIntervalSec").onchange = e => {
+      state.settings.reminderIntervalSec = Number(e.target.value);
+      saveState(); setupTrackingReminderTimer();
+    };
+    document.getElementById("btnTestReminderNow").onclick = () => {
+      showPopupNotification(
+        "⏰ Нагадування про трекінг",
+        "Перевірте свої щоденні звички та завдання для підтримки тонусу.",
+        "Відкрити звички",
+        () => switchTab("habits")
+      );
+    };
+
     document.getElementById("btnPrevMonth").onclick = () => { state.calendarMonthOffset -= 1; saveState(); renderCalendar(); };
     document.getElementById("btnNextMonth").onclick = () => { state.calendarMonthOffset += 1; saveState(); renderCalendar(); };
 
@@ -1935,31 +2110,25 @@
     document.getElementById("btnStopAllAudio").onclick = stopAllAudio;
 
     document.getElementById("btnSendConnectionRequest").onclick = sendConnectionByCode;
+    document.getElementById("btnSendChat").onclick = sendChatMessage;
 
-    document.getElementById("btnSendChat").onclick = () => {
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim(); if (!text) return;
-      const prof = state.profile, cid = prof.activeChatId;
-      if (!prof.chats[cid]) prof.chats[cid] = [];
-      prof.chats[cid].push({ sender: "out", text });
-      if (cid === "c_ai") {
-        const last = prof.scans[0];
-        prof.chats[cid].push({
-          sender: "in",
-          text: last ? `Останній показник: тонус ${last.tone}%, спазм "${last.spasm}". За потреби увімкніть режим відпочинку або аудіорелакс.` : "Зробіть короткий скринінг, щоб я міг спиратися на актуальні дані."
-        });
-      }
-      inp.value = ""; saveState(); renderMessenger();
-    };
-
-    document.getElementById("btnSendSummaryReport").onclick = () => {
+    document.getElementById("btnSendSummaryReport").onclick = async () => {
       const prof = state.profile, cid = prof.activeChatId, last = prof.scans[0];
+      const contact = prof.contacts.find(c => c.id === cid);
       const msg = last
         ? `Звіт (${prof.fullName || "Профіль"}): тонус ${last.tone}%, біо-вік ${last.bioAge} р., спазм "${last.spasm}", стан "${last.mood}".`
         : `Звіт (${prof.fullName || "Профіль"}): сканувань ще немає.`;
       if (!prof.chats[cid]) prof.chats[cid] = [];
       prof.chats[cid].push({ sender: "out", text: msg });
-      saveState(); renderMessenger(); showToast("Звіт додано у чат.");
+      if (contact && contact.code && contact.id !== "c_ai") {
+        await pushCloudEvent(contact.code, {
+          type: "chat_message",
+          fromCode: prof.personalCode,
+          fromName: prof.fullName || prof.personalCode,
+          text: msg
+        });
+      }
+      saveState(); renderMessenger(); showToast("Звіт сформовано та надіслано.");
     };
 
     document.getElementById("btnSaveBaseline").onclick = () => {
@@ -1984,13 +2153,18 @@
         if (!prof.personalCode) prof.personalCode = generateSecureCode();
         showToast("Профіль збережено — персональний код активовано.");
       }
-      saveState();
-      renderSettings();
+      saveState(); renderSettings(); startCloudPolling();
     };
 
     document.getElementById("btnCopyPersonalCode").onclick = () => {
       navigator.clipboard?.writeText(state.profile.personalCode).catch(() => {});
       showToast("Персональний код скопійовано.");
+    };
+
+    document.getElementById("btnSaveCloudUrl").onclick = () => {
+      state.settings.cloudChatDbUrl = document.getElementById("cloudDbUrlInput").value.trim();
+      saveState(); startCloudPolling();
+      showToast("Адресу хмари чатів збережено.");
     };
 
     document.getElementById("themeSelect").onchange = e => { state.settings.theme = e.target.value; saveState(); renderAll(); };
@@ -2043,6 +2217,8 @@
     if (state.gdprAccepted) document.getElementById("splashOverlay").classList.add("hidden");
     renderSudoku();
     updateGatekeeper();
+    setupTrackingReminderTimer();
+    startCloudPolling();
     renderAll();
   </script>
 </body>
