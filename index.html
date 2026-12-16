@@ -268,7 +268,7 @@
 
     .popup-banner {
       background: var(--bg-panel);
-      border: 1px solid var(--accent);
+      border: 2px solid var(--accent);
       border-radius: var(--radius);
       padding: 14px 18px;
       box-shadow: var(--shadow);
@@ -421,7 +421,7 @@
       </div>
       <h1 id="splashTitle" style="margin:0 0 8px; text-align:center; font-size:1.6rem;">CapillaryVision Pulse</h1>
       <p id="splashDesc" class="muted" style="text-align:center; margin:0 0 18px;">
-        Інтелектуальна DeepTech-екосистема превентивного самоконтролю мікроциркуляції та відновлення. Сканування зберігаються лише на вашому пристрої, а хмара використовується лише для чатів і запитів на зв'язок.
+        Інтелектуальна DeepTech-екосистема превентивного самоконтролю мікроциркуляції та відновлення. Сканування зберігаються лише на вашому пристрої, а хмарний канал автоматично забезпечує зв'язок за індивідуальним кодом.
       </p>
       <div id="splashDisclaimer" class="disclaimer" style="margin-bottom:16px;">
         <strong>GDPR та медичне застереження:</strong> Платформа створена для превентивного самоконтролю та велнесу й не є остаточним діагнозом. Дані сканувань зберігаються локально на пристрої; ви можете експортувати їх у JSON або видалити.
@@ -489,16 +489,14 @@
     </aside>
 
     <main class="main-content">
-      <!-- Спливаючий банер сповіщень (запит на чат, повідомлення, нагадування про трекінг) -->
+      <!-- Спливаючий банер сповіщень -->
       <div id="popupBanner" class="popup-banner">
         <div class="row" style="justify-content:space-between; align-items:flex-start;">
           <div style="flex:1;">
             <strong id="popupBannerTitle">Сповіщення</strong>
             <div id="popupBannerText" class="muted mt-12" style="margin-top:4px;"></div>
           </div>
-          <div class="row" id="popupBannerActions">
-            <button class="ghost" id="btnDismissPopup" style="padding:6px 10px; font-size:0.82rem;">Закрити</button>
-          </div>
+          <div class="row" id="popupBannerActions"></div>
         </div>
       </div>
 
@@ -720,11 +718,11 @@
               <span>Увімкнути нагадування про трекінг</span>
             </label>
             <select id="reminderIntervalSec" style="width:auto;">
-              <option value="30">Кожні 30 сек (швидка перевірка для показу)</option>
+              <option value="30">Кожні 30 сек (швидка перевірка)</option>
               <option value="1800">Кожні 30 хв</option>
               <option value="3600" selected>Щогодини</option>
             </select>
-            <button class="ghost" id="btnTestReminderNow">Перевірити спливаюче нагадування зараз</button>
+            <button class="ghost" id="btnTestReminderNow">Перевірити сповіщення зараз</button>
           </div>
         </div>
 
@@ -810,12 +808,12 @@
       <!-- 8. КЛІНІЧНИЙ МЕСЕНДЖЕР -->
       <section id="tab-messenger" class="panel" style="display:none;">
         <h2 id="messengerHeading">Клінічний месенджер</h2>
-        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Запити на спільний чат та повідомлення передаються через хмарну чергу за індивідуальним кодом (сканування залишаються лише на телефоні).</p>
+        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Запити на спільний чат та повідомлення передаються через вбудований хмарний канал за індивідуальним кодом.</p>
 
         <div class="card mt-16">
           <div class="row" style="justify-content:space-between;">
             <strong>Підключення за індивідуальним кодом</strong>
-            <span class="pill" id="cloudSyncStatusPill">Хмара: локальний буфер</span>
+            <span class="pill" id="cloudSyncStatusPill">Вбудована хмара: активна</span>
           </div>
           <div class="grid-2 mt-12">
             <div>
@@ -843,7 +841,6 @@
             </div>
           </div>
 
-          <!-- Вхідні запити на схвалення спільного чату -->
           <div id="incomingRequestsBox" class="mt-16"></div>
         </div>
 
@@ -937,14 +934,8 @@
 
         <div class="grid-2 mt-16">
           <div class="card">
-            <strong>Тема, 14 мов світу, хмара чатів та керування даними</strong>
+            <strong>Тема, 14 мов світу та керування даними</strong>
             <label class="mt-12" style="display:block; font-size:0.88rem;">
-              URL хмарної бази для повідомлень (наприклад, Firebase Realtime DB):
-              <input type="url" id="cloudDbUrlInput" class="mt-12" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-            </label>
-            <button class="ghost mt-12" id="btnSaveCloudUrl">Зберегти адресу хмари чатів</button>
-
-            <label class="mt-16" style="display:block; font-size:0.88rem;">
               Тема оформлення
               <select id="themeSelect" class="mt-12">
                 <option value="burgundy">Бордова (CapillaryVision Pulse)</option>
@@ -1001,8 +992,12 @@
   <div id="toastBox" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "capillaryvision_pulse_v4";
+    const STORAGE_KEY = "capillaryvision_pulse_v5";
     const SUPPORT_DISPATCH_TARGET = ["ailusova23", "gmail.com"].join("@");
+
+    // Вбудований хмарний канал за замовчуванням (працює між двома телефонами без реєстрації та ручного введення URL)
+    const BUILTIN_CLOUD_RELAY_BASE = "https://ntfy.sh";
+    const CLOUD_TOPIC_PREFIX = "capillaryvision-pulse-v1-";
 
     const I18N = {
       uk: { nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" }, disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.", scanHeading: "Мікроциркуляторний скринінг", gamesHeading: "Когнітивна пауза (на вибір)", messengerHeading: "Клінічний месенджер", settingsHeading: "Профіль та налаштування", installBtn: "Встановити на пристрій", enterBtn: "Увійти в екосистему" },
@@ -1060,7 +1055,6 @@
         settings: {
           theme: "burgundy",
           lang: "uk",
-          cloudChatDbUrl: "",
           trackingReminderEnabled: false,
           reminderIntervalSec: 3600
         },
@@ -1105,7 +1099,8 @@
     let deferredInstallPrompt = null;
     let reminderTimer = null;
     let cloudPollTimer = null;
-    let seenCloudMessageKeys = new Set();
+    let lastRelayTimestamp = Math.floor(Date.now() / 1000) - 300;
+    let seenRelayIds = new Set();
 
     function loadState() {
       try {
@@ -1136,7 +1131,7 @@
       box._t = setTimeout(() => box.classList.remove("show"), 3500);
     }
 
-    // --- СПЛИВАЮЧІ СПОВІЩЕННЯ (БАНЕР + СИСТЕМНІ СПОВІЩЕННЯ) ---
+    // --- СПЛИВАЮЧІ СПОВІЩЕННЯ ---
     function showPopupNotification(title, text, actionLabel, onAction) {
       const banner = document.getElementById("popupBanner");
       document.getElementById("popupBannerTitle").textContent = title;
@@ -1173,12 +1168,15 @@
     }
 
     async function requestNotificationPermission() {
+      startBuiltinCloudListener();
       if (!("Notification" in window)) {
-        showToast("Браузер не підтримує системні сповіщення — спливаючі банери всередині додатку активні.");
+        showToast("Хмарний канал месенджера та спливаючі банери активні!");
         return;
       }
       const perm = await Notification.requestPermission();
-      showToast(perm === "granted" ? "Спливаючі сповіщення увімкнено!" : "Дозвіл на системні сповіщення не надано — працюватимуть банери всередині додатку.");
+      showToast(perm === "granted"
+        ? "Сповіщення увімкнено — вбудований хмарний канал приймає запити та повідомлення!"
+        : "Спливаючі банери та хмарний канал активні всередині додатку!");
     }
 
     function setupTrackingReminderTimer() {
@@ -1195,109 +1193,128 @@
       }, sec * 1000);
     }
 
-    // --- ХМАРНИЙ ОБМІН ЗАПИТАМИ ТА ПОВІДОМЛЕННЯМИ ---
-    function getCloudBaseUrl() {
-      return (state.settings.cloudChatDbUrl || "").trim().replace(/\/+$/, "");
+    // --- ВБУДОВАНИЙ ХМАРНИЙ RELAY ДЛЯ ЗАПИТІВ НА ЧАТ ТА ПОВІДОМЛЕНЬ ---
+    function getTopicForCode(code) {
+      const clean = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+      return `${CLOUD_TOPIC_PREFIX}${clean}`;
     }
 
-    function makeThreadKey(codeA, codeB) {
-      return [String(codeA || "").toUpperCase(), String(codeB || "").toUpperCase()].sort().join("__");
-    }
-
-    async function pushCloudEvent(targetCode, payload) {
-      const base = getCloudBaseUrl();
-      if (!base) return false;
-      const cleanCode = String(targetCode || "").toUpperCase();
+    async function sendCloudPacket(targetCode, payload) {
+      const topic = getTopicForCode(targetCode);
+      if (!topic) return false;
       try {
-        await fetch(`${base}/inbox/${encodeURIComponent(cleanCode)}.json`, {
+        const res = await fetch(`${BUILTIN_CLOUD_RELAY_BASE}/${encodeURIComponent(topic)}`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...payload, ts: Date.now() })
         });
-        return true;
+        return res.ok;
       } catch {
         return false;
       }
     }
 
-    async function pollCloudInbox() {
-      const base = getCloudBaseUrl();
-      const myCode = (state.profile.personalCode || "").toUpperCase();
-      if (!base || !myCode) {
-        document.getElementById("cloudSyncStatusPill").textContent = base ? "Хмара: задайте код профілю" : "Хмара: локальний буфер";
-        return;
-      }
-      document.getElementById("cloudSyncStatusPill").textContent = "Хмара: підключено";
+    async function pollBuiltinCloudInbox() {
+      const myCode = (state.profile.personalCode || "").trim().toUpperCase();
+      if (!myCode) return;
+      const topic = getTopicForCode(myCode);
+
       try {
-        const res = await fetch(`${base}/inbox/${encodeURIComponent(myCode)}.json`);
+        const url = `${BUILTIN_CLOUD_RELAY_BASE}/${encodeURIComponent(topic)}/json?poll=1&since=${lastRelayTimestamp}`;
+        const res = await fetch(url);
         if (!res.ok) return;
-        const data = await res.json();
-        if (!data || typeof data !== "object") return;
+
+        document.getElementById("cloudSyncStatusPill").textContent = "Вбудована хмара: підключено";
+        const rawText = await res.text();
+        if (!rawText.trim()) return;
 
         let changed = false;
-        Object.entries(data).forEach(([key, item]) => {
-          if (seenCloudMessageKeys.has(key) || !item) return;
-          seenCloudMessageKeys.add(key);
+        const lines = rawText.trim().split("\n");
+        for (const line of lines) {
+          let wrapper;
+          try { wrapper = JSON.parse(line); } catch { continue; }
+          if (!wrapper || !wrapper.id || seenRelayIds.has(wrapper.id)) continue;
+          seenRelayIds.add(wrapper.id);
+          if (wrapper.time && wrapper.time > lastRelayTimestamp) lastRelayTimestamp = wrapper.time;
+          if (wrapper.event !== "message" || !wrapper.message) continue;
 
-          if (item.type === "chat_request") {
-            const exists = state.profile.incomingRequests.some(r => r.fromCode === item.fromCode && r.status === "pending");
+          let packet;
+          try { packet = JSON.parse(wrapper.message); } catch { continue; }
+          if (!packet || packet.fromCode === myCode) continue;
+
+          if (packet.type === "chat_request") {
+            const exists = (state.profile.incomingRequests || []).some(
+              r => r.fromCode === packet.fromCode && r.status === "pending"
+            );
             if (!exists) {
               state.profile.incomingRequests.push({
-                id: "req_" + key,
-                fromCode: item.fromCode,
-                fromName: item.fromName || item.fromCode,
-                role: item.role || "Рідні",
+                id: "req_" + wrapper.id,
+                fromCode: packet.fromCode,
+                fromName: packet.fromName || packet.fromCode,
+                role: packet.role || "Рідні",
                 status: "pending"
               });
               changed = true;
               showPopupNotification(
                 "💬 Запит на спільний чат",
-                `Користувач ${item.fromName || item.fromCode} (${item.fromCode}) хоче розпочати спільний чат.`,
-                "Переглянути",
+                `Користувач ${packet.fromName || packet.fromCode} (${packet.fromCode}) надіслав запит на спільний чат.`,
+                "Прийняти / Відкрити",
                 () => switchTab("messenger")
               );
             }
-          } else if (item.type === "chat_message") {
-            const contact = state.profile.contacts.find(c => c.code === item.fromCode);
-            if (contact) {
-              if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
-              state.profile.chats[contact.id].push({ sender: "in", text: item.text });
-              changed = true;
-              showPopupNotification(
-                `📩 Нове повідомлення від ${contact.name}`,
-                item.text,
-                "Відкрити чат",
-                () => {
-                  state.profile.activeChatId = contact.id;
-                  switchTab("messenger");
-                }
-              );
-            }
-          } else if (item.type === "request_accepted") {
-            const contact = state.profile.contacts.find(c => c.code === item.fromCode);
+          } else if (packet.type === "request_accepted") {
+            const contact = state.profile.contacts.find(c => c.code === packet.fromCode);
             if (contact && contact.status !== "accepted") {
               contact.status = "accepted";
               if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
-              state.profile.chats[contact.id].push({ sender: "in", text: `${contact.name} схвалив(-ла) спільний чат.` });
+              state.profile.chats[contact.id].push({
+                sender: "in",
+                text: `${contact.name} схвалив(-ла) спільний чат.`
+              });
               changed = true;
-              showPopupNotification("✅ Чат схвалено", `${contact.name} прийняв(-ла) запит на спілкування.`);
+              showPopupNotification("✅ Чат схвалено", `${contact.name} підтвердив(-ла) спільний чат!`);
             }
+          } else if (packet.type === "chat_message") {
+            let contact = state.profile.contacts.find(c => c.code === packet.fromCode);
+            if (!contact) {
+              const autoId = "auto_" + Date.now();
+              contact = {
+                id: autoId,
+                name: packet.fromName || packet.fromCode,
+                role: "Рідні",
+                code: packet.fromCode,
+                status: "accepted"
+              };
+              state.profile.contacts.push(contact);
+              state.profile.chats[autoId] = [];
+            }
+            if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
+            state.profile.chats[contact.id].push({ sender: "in", text: packet.text });
+            changed = true;
+            showPopupNotification(
+              `📩 Повідомлення від ${contact.name}`,
+              packet.text,
+              "Відкрити чат",
+              () => {
+                state.profile.activeChatId = contact.id;
+                switchTab("messenger");
+              }
+            );
           }
-        });
+        }
 
         if (changed) {
           saveState();
           renderMessenger();
         }
       } catch {
-        // Тихо ігноруємо мережеві збої опитування
+        document.getElementById("cloudSyncStatusPill").textContent = "Вбудована хмара: перепідключення...";
       }
     }
 
-    function startCloudPolling() {
+    function startBuiltinCloudListener() {
       clearInterval(cloudPollTimer);
-      pollCloudInbox();
-      cloudPollTimer = setInterval(pollCloudInbox, 5000);
+      pollBuiltinCloudInbox();
+      cloudPollTimer = setInterval(pollBuiltinCloudInbox, 3500);
     }
 
     // --- МОВА ТА ТЕМА ---
@@ -1305,7 +1322,6 @@
       document.body.setAttribute("data-theme", state.settings.theme || "burgundy");
       document.getElementById("themeSelect").value = state.settings.theme;
       document.getElementById("langSelect").value = state.settings.lang;
-      document.getElementById("cloudDbUrlInput").value = state.settings.cloudChatDbUrl || "";
       document.getElementById("chkTrackingReminder").checked = !!state.settings.trackingReminderEnabled;
       document.getElementById("reminderIntervalSec").value = String(state.settings.reminderIntervalSec || 3600);
 
@@ -1728,12 +1744,21 @@
       tick(); relaxCountdown = setInterval(tick, 1000);
     }
 
-    // --- МЕСЕНДЖЕР, ЗАПИТИ НА ЧАТ ТА ХМАРНА ДОСТАВКА ---
+    // --- МЕСЕНДЖЕР ---
     function triggerCriticalAlertToDoctors(entry) {
       const prof = state.profile;
       prof.contacts.filter(c => c.role === "Лікар-кардіолог").forEach(doc => {
         if (!prof.chats[doc.id]) prof.chats[doc.id] = [];
-        prof.chats[doc.id].push({ sender: "alert", text: `АВТО-АЛЕРТ (${entry.timestamp}): критичний показник — тонус ${entry.tone}%, спазм "${entry.spasm}". Пацієнт: ${prof.fullName || "Користувач"}.` });
+        const alertText = `АВТО-АЛЕРТ (${entry.timestamp}): критичний показник — тонус ${entry.tone}%, спазм "${entry.spasm}". Пацієнт: ${prof.fullName || prof.personalCode}.`;
+        prof.chats[doc.id].push({ sender: "alert", text: alertText });
+        if (doc.code) {
+          sendCloudPacket(doc.code, {
+            type: "chat_message",
+            fromCode: prof.personalCode,
+            fromName: prof.fullName || prof.personalCode,
+            text: alertText
+          });
+        }
       });
     }
 
@@ -1749,7 +1774,7 @@
 
       const prof = state.profile;
       const id = "code_" + Date.now();
-      const sentToCloud = await pushCloudEvent(rawCode, {
+      const sent = await sendCloudPacket(rawCode, {
         type: "chat_request",
         fromCode: prof.personalCode,
         fromName: prof.fullName || prof.personalCode,
@@ -1761,14 +1786,14 @@
         name: displayName,
         role,
         code: rawCode,
-        status: sentToCloud ? "pending_approval" : "accepted"
+        status: sent ? "pending_approval" : "accepted"
       });
       prof.chats[id] = [
         {
           sender: "out",
-          text: sentToCloud
-            ? `Запит на спільний чат надіслано у хмару для коду ${rawCode}. Очікуємо схвалення.`
-            : `Запит на чат створено для коду ${rawCode} (вкажіть URL хмарної бази у налаштуваннях для передачі між іншими телефонами).`
+          text: sent
+            ? `Запит на спільний чат надіслано для коду ${rawCode}. Очікуємо схвалення на другому пристрої.`
+            : `Запит створено для коду ${rawCode}. Перевірте інтернет-з'єднання для доставки.`
         }
       ];
       prof.activeChatId = id;
@@ -1777,7 +1802,7 @@
       saveState();
       renderMessenger();
       renderProgressAndRewards();
-      showToast(sentToCloud ? `Запит надіслано для ${displayName}` : `Контакт "${displayName}" додано до списку`);
+      showToast(sent ? `Запит надіслано для ${displayName}` : `Контакт "${displayName}" додано`);
     }
 
     async function handleIncomingRequestDecision(reqId, accept) {
@@ -1797,7 +1822,7 @@
         });
         prof.chats[contactId] = [{ sender: "in", text: `Спільний чат із користувачем ${req.fromName} схвалено.` }];
         prof.activeChatId = contactId;
-        await pushCloudEvent(req.fromCode, {
+        await sendCloudPacket(req.fromCode, {
           type: "request_accepted",
           fromCode: prof.personalCode,
           fromName: prof.fullName || prof.personalCode
@@ -1831,17 +1856,14 @@
             : "Зробіть короткий скринінг, щоб я міг спиратися на актуальні локальні дані."
         });
       } else if (contact.code) {
-        const delivered = await pushCloudEvent(contact.code, {
+        const ok = await sendCloudPacket(contact.code, {
           type: "chat_message",
           fromCode: prof.personalCode,
           fromName: prof.fullName || prof.personalCode,
           text
         });
-        if (!delivered && !getCloudBaseUrl()) {
-          prof.chats[contact.id].push({
-            sender: "in",
-            text: "Повідомлення збережено у локальному журналі. Щоб воно доходило на інший телефон через хмару, додайте адресу хмарної бази у розділі «Профіль та налаштування»."
-          });
+        if (!ok) {
+          showToast("Не вдалося доставити повідомлення — перевірте підключення до інтернету.");
         }
       }
 
@@ -2012,7 +2034,12 @@
 
     // --- ПОДІЇ ---
     document.getElementById("gdprAgreeCheckbox").onchange = e => { document.getElementById("btnEnterApp").disabled = !e.target.checked; };
-    document.getElementById("btnEnterApp").onclick = () => { state.gdprAccepted = true; saveState(); document.getElementById("splashOverlay").classList.add("hidden"); };
+    document.getElementById("btnEnterApp").onclick = () => {
+      state.gdprAccepted = true;
+      saveState();
+      document.getElementById("splashOverlay").classList.add("hidden");
+      startBuiltinCloudListener();
+    };
 
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
     document.getElementById("btnSplashInstall").onclick = async () => {
@@ -2121,7 +2148,7 @@
       if (!prof.chats[cid]) prof.chats[cid] = [];
       prof.chats[cid].push({ sender: "out", text: msg });
       if (contact && contact.code && contact.id !== "c_ai") {
-        await pushCloudEvent(contact.code, {
+        await sendCloudPacket(contact.code, {
           type: "chat_message",
           fromCode: prof.personalCode,
           fromName: prof.fullName || prof.personalCode,
@@ -2153,18 +2180,12 @@
         if (!prof.personalCode) prof.personalCode = generateSecureCode();
         showToast("Профіль збережено — персональний код активовано.");
       }
-      saveState(); renderSettings(); startCloudPolling();
+      saveState(); renderSettings(); startBuiltinCloudListener();
     };
 
     document.getElementById("btnCopyPersonalCode").onclick = () => {
       navigator.clipboard?.writeText(state.profile.personalCode).catch(() => {});
       showToast("Персональний код скопійовано.");
-    };
-
-    document.getElementById("btnSaveCloudUrl").onclick = () => {
-      state.settings.cloudChatDbUrl = document.getElementById("cloudDbUrlInput").value.trim();
-      saveState(); startCloudPolling();
-      showToast("Адресу хмари чатів збережено.");
     };
 
     document.getElementById("themeSelect").onchange = e => { state.settings.theme = e.target.value; saveState(); renderAll(); };
@@ -2218,7 +2239,7 @@
     renderSudoku();
     updateGatekeeper();
     setupTrackingReminderTimer();
-    startCloudPolling();
+    startBuiltinCloudListener();
     renderAll();
   </script>
 </body>
