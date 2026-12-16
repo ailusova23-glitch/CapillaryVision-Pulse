@@ -1,0 +1,9 @@
+{
+  "name": "CapillaryVision Pulse",
+  "short_name": "CapillaryPulse",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#240912",
+  "theme_color": "#e11d48",
+  "description": "Превентивна DeepTech-екосистема самоконтролю мікроциркуляції, відновлення та профілактики."
+}
