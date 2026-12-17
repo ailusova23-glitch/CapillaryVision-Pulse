@@ -106,7 +106,22 @@
       font-size: 0.94rem;
     }
 
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    input:focus, select:focus, textarea:focus, button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .overlay {
       position: fixed;
@@ -126,7 +141,9 @@
 
     .splash-box, .modal-box {
       width: 100%;
-      max-width: 580px;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -154,8 +171,8 @@
 
     .wow-core {
       position: relative;
-      width: 86px;
-      height: 86px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       background: linear-gradient(145deg, #ff4d6d, #9f1239);
       box-shadow: 0 0 28px rgba(225, 29, 72, 0.65);
@@ -193,10 +210,32 @@
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); animation: pulseBeat 2.4s infinite; }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulseBeat 1.8s infinite;
+      flex-shrink: 0;
+    }
     .brand-title { font-weight: 800; font-size: 1.15rem; }
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .notif-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
 
     .pill {
       display: inline-flex;
@@ -278,6 +317,30 @@
 
     .popup-banner.show { display: block; }
 
+    .notif-inbox-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .notif-inbox-card.show { display: block; }
+
+    .notif-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
     .panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -353,30 +416,35 @@
     }
 
     .mood-card-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Насичені та контрастні кольори календаря самоконтролю */
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-    .cal-day { padding: 12px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-card); text-align: center; font-weight: 700; }
-    .cal-day.st-ok { background: rgba(16, 185, 129, 0.24); border-color: rgba(16, 185, 129, 0.7); }
-    .cal-day.st-warn { background: rgba(245, 158, 11, 0.25); border-color: rgba(245, 158, 11, 0.75); }
-    .cal-day.st-crit { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.75); }
-    .cal-day.st-info { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.7); }
+    .cal-day {
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      text-align: center;
+      font-weight: 800;
+    }
+    .cal-day.st-ok { background: #10b981; border-color: #047857; color: #ffffff; }
+    .cal-day.st-warn { background: #f59e0b; border-color: #b45309; color: #111827; }
+    .cal-day.st-crit { background: #ef4444; border-color: #991b1b; color: #ffffff; }
+    .cal-day.st-info { background: #0ea5e9; border-color: #0369a1; color: #ffffff; }
+
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
 
     .chat-layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
-    .contact-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .contact-row .nav-btn {
-      margin-bottom: 0;
-      flex: 1;
-      min-width: 0;
-    }
-    .contact-del-btn {
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      line-height: 1;
-      flex-shrink: 0;
-    }
+    .contact-row { display: flex; align-items: center; gap: 6px; }
+    .contact-row .nav-btn { margin-bottom: 0; flex: 1; min-width: 0; }
+    .contact-del-btn { padding: 8px 10px; font-size: 0.82rem; line-height: 1; flex-shrink: 0; }
     .chat-messages {
       min-height: 210px;
       max-height: 310px;
@@ -402,19 +470,8 @@
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), var(--bg-card));
     }
 
-    .clinic-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .clinic-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag-chip {
       font-size: 0.78rem;
       padding: 4px 10px;
@@ -422,6 +479,14 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       color: var(--text-muted);
+    }
+
+    .rest-diagram-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
     }
 
     .toast {
@@ -449,23 +514,31 @@
 </head>
 <body data-theme="burgundy">
 
-  <!-- Стартове вікно опису, застереження, GDPR та встановлення -->
-  <div id="splashOverlay" class="overlay">
+  <!-- Живий регіон для скрінрідерів -->
+  <div id="ariaLivePolite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="ariaLiveAssertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Стартове вікно з іконкою нігтя та капілярів -->
+  <div id="splashOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
     <div class="splash-box">
       <div class="wow-hero">
         <div class="wow-halo"></div>
-        <div class="wow-core">
-          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 34 C18 34, 22 22, 34 22 C44 22, 48 14, 56 12" />
-            <path d="M34 22 C44 22, 48 30, 58 32" stroke-width="2.5" />
-            <path d="M24 30 C34 30, 40 44, 52 46" stroke-width="2.8" />
-            <circle cx="8" cy="34" r="3" fill="#ffd6e0" stroke="none" />
+        <div class="wow-core" role="img" aria-label="Контур нігтя з капілярною сіткою">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 14 C18 7, 46 7, 46 14 L49 38 C50 49, 42 56, 32 56 C22 56, 14 49, 15 38 Z" stroke-width="3" fill="rgba(255,255,255,0.12)" />
+            <path d="M22 49 C26 44, 38 44, 42 49" stroke-width="2" opacity="0.85" />
+            <path d="M32 52 L32 34" stroke-width="2.2" />
+            <path d="M32 40 C26 38, 23 32, 24 25" stroke-width="2" />
+            <path d="M32 37 C38 35, 41 29, 40 22" stroke-width="2" />
+            <path d="M24 25 C25 20, 29 18, 31 21" stroke-width="1.8" />
+            <path d="M40 22 C39 17, 35 16, 33 19" stroke-width="1.8" />
+            <circle cx="32" cy="34" r="2.2" fill="#ffd6e0" stroke="none" />
           </svg>
         </div>
       </div>
       <h1 id="splashTitle" style="margin:0 0 8px; text-align:center; font-size:1.6rem;">CapillaryVision Pulse</h1>
       <p id="splashDesc" class="muted" style="text-align:center; margin:0 0 18px;">
-        Інтелектуальна DeepTech-екосистема превентивного самоконтролю мікроциркуляції та відновлення. Сканування зберігаються лише на вашому пристрої, а хмарний канал автоматично забезпечує зв'язок за індивідуальним кодом.
+        Інтелектуальна DeepTech-екосистема превентивного самоконтролю мікроциркуляції та відновлення. Сканування зберігаються лише на вашому пристрої, а хмарний канал забезпечує зв'язок за індивідуальним кодом.
       </p>
       <div id="splashDisclaimer" class="disclaimer" style="margin-bottom:16px;">
         <strong>GDPR та медичне застереження:</strong> Платформа створена для превентивного самоконтролю та велнесу й не є остаточним діагнозом. Дані сканувань зберігаються локально на пристрої; ви можете експортувати їх у JSON або видалити.
@@ -481,15 +554,39 @@
     </div>
   </div>
 
-  <!-- Модальне вікно відновлення -->
-  <div id="restOverlay" class="overlay hidden">
+  <!-- Модальне вікно відновлення з візуальною схемою розслаблення -->
+  <div id="restOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="restModalTitle">
     <div class="modal-box">
-      <h2 style="margin:0 0 8px;">🌿 Режим дбайливого відновлення</h2>
+      <h2 id="restModalTitle" style="margin:0 0 8px;">🌿 Режим дбайливого відновлення</h2>
       <p id="restReasonText" class="muted"></p>
       <div class="card mt-12">
-        <strong>Протокол відновлення (2–3 хв):</strong>
+        <strong>1. Схема зняття напруги з плечей, шиї та кистей:</strong>
+        <div class="rest-diagram-box" role="img" aria-label="Схема розслаблення: опустити плечі вниз, м'яко потягнути шию та розкрити кисті рук">
+          <svg width="100%" height="120" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="408" height="108" rx="12" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 4" />
+            <!-- Шия та плечі -->
+            <circle cx="85" cy="36" r="13" stroke="#ff8fa3" stroke-width="2.5" />
+            <path d="M52 76 C58 56, 112 56, 118 76" stroke="#ff8fa3" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M52 82 L52 98 M118 82 L118 98" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M47 93 L52 99 L57 93 M113 93 L118 99 L123 93" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="85" y="108" text-anchor="middle" fill="currentColor" font-size="11">Плечі вниз</text>
+
+            <!-- Рух шиї -->
+            <path d="M185 38 C196 26, 214 26, 225 38" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M182 32 L185 39 L192 37 M218 37 L225 39 L228 32" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="176" y="54" width="58" height="34" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.6" />
+            <text x="205" y="75" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Шия 4-6с</text>
+            <text x="205" y="108" text-anchor="middle" fill="currentColor" font-size="11">Плавний нахил</text>
+
+            <!-- Кисті та пальці -->
+            <path d="M300 72 C300 52, 340 52, 340 72 L336 90 L304 90 Z" stroke="#fbbf24" stroke-width="2.2" fill="rgba(251,191,36,0.12)" />
+            <path d="M292 54 L298 60 M348 54 L342 60 M320 44 L320 52" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+            <text x="320" y="108" text-anchor="middle" fill="currentColor" font-size="11">Розкрити кисті</text>
+          </svg>
+        </div>
+        <strong class="mt-12" style="display:block;">Протокол відновлення (2–3 хв):</strong>
         <ul style="margin:8px 0 0; padding-left:20px; font-size:0.92rem;">
-          <li>Зніміть напругу з плечей, шиї та пальців, відведіть погляд від екрана.</li>
+          <li>Зніміть напругу з плечей, шиї та кистей, відведіть погляд від екрана.</li>
           <li>Зробіть 4 повільні цикли дихання: вдих на 4 сек, спокійний видих на 6 сек.</li>
           <li>Випийте склянку води та увімкніть частоту або звук природи в Аудіорелаксі.</li>
         </ul>
@@ -501,10 +598,10 @@
     </div>
   </div>
 
-  <!-- Верхня панель -->
+  <!-- Верхня панель з пульсуючою точкою, голосом та лічильником сповіщень -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-dot"></div>
+      <div class="brand-dot" aria-hidden="true"></div>
       <div>
         <div class="brand-title">CapillaryVision <span style="color:var(--accent);">Pulse</span></div>
         <div class="brand-sub" id="activeProfileBanner">Профіль</div>
@@ -512,20 +609,23 @@
     </div>
     <div class="topbar-actions">
       <span class="pill" id="headerStreakPill">🔥 Серія: 0 дн.</span>
-      <button class="ghost" id="btnEnableNotifications">🔔 Сповіщення</button>
+      <button class="ghost" id="btnToggleVoice" aria-pressed="true" aria-label="Голосовий супровід увімкнено">🔊 Голос: УВІМК</button>
+      <button class="ghost" id="btnEnableNotifications" aria-label="Сповіщення та запити на чат">
+        🔔 Сповіщення <span class="notif-counter-badge" id="notifBadgeCount">0</span>
+      </button>
       <button class="primary" id="btnQuickProfile">Профіль</button>
     </div>
   </header>
 
   <div class="app-layout">
-    <aside class="sidebar" id="sidebarNav">
+    <aside class="sidebar" id="sidebarNav" aria-label="Основна навігація">
       <button class="nav-btn active" data-tab="scan" id="nav-scan">Сканування</button>
       <button class="nav-btn" data-tab="history" id="nav-history">Історія сканувань</button>
       <button class="nav-btn" data-tab="diagnostics" id="nav-diagnostics">Діагностика судин</button>
       <button class="nav-btn" data-tab="clinics" id="nav-clinics">Лікарні України</button>
       <button class="nav-btn" data-tab="tasks" id="nav-tasks">Завдання</button>
       <button class="nav-btn" data-tab="habits" id="nav-habits">Трекер звичок</button>
-      <button class="nav-btn" data-tab="calendar" id="nav-calendar">Календар</button>
+      <button class="nav-btn" data-tab="calendar" id="nav-calendar">Календар самоконтролю</button>
       <button class="nav-btn" data-tab="audio" id="nav-audio">Аудіорелакс</button>
       <button class="nav-btn" data-tab="messenger" id="nav-messenger">Клінічний месенджер</button>
       <button class="nav-btn" data-tab="progress" id="nav-progress">Прогрес & Еко-вплив</button>
@@ -533,9 +633,21 @@
       <button class="nav-btn" data-tab="settings" id="nav-settings">Профіль та налаштування</button>
     </aside>
 
-    <main class="main-content">
+    <main class="main-content" id="mainContent">
+      <!-- Список зібраних сповіщень після натискання на кнопку -->
+      <div id="notifInboxCard" class="notif-inbox-card" role="region" aria-label="Зібрані сповіщення">
+        <div class="row" style="justify-content:space-between;">
+          <strong>📥 Зібрані сповіщення та запити на чат</strong>
+          <div class="row">
+            <button class="ghost" id="btnMarkAllNotifsRead" style="padding:5px 10px; font-size:0.8rem;">Очистити лічильник</button>
+            <button class="ghost" id="btnCloseNotifInbox" style="padding:5px 10px; font-size:0.8rem;">Згорнути</button>
+          </div>
+        </div>
+        <div id="notifInboxList"></div>
+      </div>
+
       <!-- Спливаючий банер сповіщень -->
-      <div id="popupBanner" class="popup-banner">
+      <div id="popupBanner" class="popup-banner" role="alert">
         <div class="row" style="justify-content:space-between; align-items:flex-start;">
           <div style="flex:1;">
             <strong id="popupBannerTitle">Сповіщення</strong>
@@ -607,37 +719,42 @@
           <div class="card">
             <div class="row" style="justify-content:space-between;">
               <strong id="gamesHeading">Когнітивна пауза (на вибір)</strong>
-              <select id="gameSelector" style="width:auto;">
-                <option value="sudoku">Міні-Судоку (4x4)</option>
+              <select id="gameSelector" aria-label="Вибір гри когнітивної паузи" style="width:auto;">
+                <option value="sudoku">Серія Судоку (4x4, 3 рівні)</option>
                 <option value="odd">Виділи зайве (з поясненням)</option>
                 <option value="rhythm">Влови ритм</option>
               </select>
             </div>
 
             <div id="game-sudoku" class="mt-12">
-              <p class="muted" style="margin:0 0 8px;">Заповніть рядки й стовпці цифрами 1–4 без повторів:</p>
-              <div class="sudoku-grid" id="sudokuBoard"></div>
+              <div class="row" style="justify-content:space-between; align-items:center;">
+                <span class="pill" id="sudokuLevelBadge">Рівень 1 / 3</span>
+                <span class="muted" id="sudokuCompletedSummary" style="font-size:0.82rem;">Пройдено: 0 / 3</span>
+              </div>
+              <p class="muted mt-12" style="margin:8px 0;">Заповніть рядки й стовпці цифрами 1–4 без повторів:</p>
+              <div class="sudoku-grid" id="sudokuBoard" role="grid" aria-label="Дошка Міні-Судоку 4 на 4"></div>
               <div class="row">
                 <button class="primary" id="btnCheckSudoku">Перевірити судоку</button>
                 <button class="ghost" id="btnResetSudoku">Очистити</button>
+                <button class="ghost" id="btnSwitchSudokuLevel">Наступна дошка</button>
               </div>
-              <div id="sudokuFeedback" class="muted mt-12"></div>
+              <div id="sudokuFeedback" class="muted mt-12" aria-live="polite"></div>
             </div>
 
             <div id="game-odd" class="mt-12" style="display:none;">
               <p class="muted" style="margin:0 0 10px;" id="oddPromptText"></p>
               <div class="row" id="oddOptionsRow"></div>
-              <div id="oddExplanationBox" class="muted mt-12"></div>
+              <div id="oddExplanationBox" class="muted mt-12" aria-live="polite"></div>
               <button class="ghost mt-12" id="btnNextOddRound">Наступне завдання</button>
             </div>
 
             <div id="game-rhythm" class="mt-12" style="display:none;">
-              <p class="muted" style="margin:0 0 8px;">Натискайте «У ритм!» кожного разу, коли коло пульсує (8 тактів):</p>
+              <p class="muted" style="margin:0 0 8px;">Натискайте «У ритм!» кожного разу, коли чуєте або бачите пульсацію (8 тактів):</p>
               <div class="row">
-                <div class="rhythm-orb" id="rhythmOrb">♪</div>
+                <div class="rhythm-orb" id="rhythmOrb" aria-hidden="true">♪</div>
                 <div>
                   <div id="rhythmScoreText" style="font-weight:700;">Влучень: 0 / 8</div>
-                  <div class="muted" id="rhythmStatusText">Натисніть «Старт ритму», щоб почати.</div>
+                  <div class="muted" id="rhythmStatusText" aria-live="polite">Натисніть «Старт ритму», щоб почати.</div>
                 </div>
               </div>
               <div class="row mt-12">
@@ -653,23 +770,23 @@
             <strong>Як ви почуваєтеся зараз?</strong>
             <div class="row mt-12" id="moodGrid">
               <button type="button" class="mood-card-btn" data-mood="Спокійно" data-desc="Рівний стан, комфортна напруга.">
-                <span style="font-size:1.45rem;">😌</span>
+                <span style="font-size:1.45rem;" aria-hidden="true">😌</span>
                 <span>Спокійно</span>
               </button>
               <button type="button" class="mood-card-btn" data-mood="Енергійно" data-desc="Бадьорість і готовність до дій.">
-                <span style="font-size:1.45rem;">⚡</span>
+                <span style="font-size:1.45rem;" aria-hidden="true">⚡</span>
                 <span>Енергійно</span>
               </button>
               <button type="button" class="mood-card-btn" data-mood="Напружено" data-desc="Відчуття стресу або навантаження.">
-                <span style="font-size:1.45rem;">🌪️</span>
+                <span style="font-size:1.45rem;" aria-hidden="true">🌪️</span>
                 <span>Напружено</span>
               </button>
               <button type="button" class="mood-card-btn" data-mood="Втома / спазм" data-desc="Потрібна пауза та відновлення.">
-                <span style="font-size:1.45rem;">🌧️</span>
+                <span style="font-size:1.45rem;" aria-hidden="true">🌧️</span>
                 <span>Втома / спазм</span>
               </button>
             </div>
-            <div id="moodExplanationText" class="muted mt-12">Оберіть смайлик, щоб побачити пояснення стану.</div>
+            <div id="moodExplanationText" class="muted mt-12" aria-live="polite">Оберіть стан, щоб побачити пояснення.</div>
           </div>
 
           <div class="card">
@@ -677,7 +794,7 @@
               <strong>Клінічний факт дня</strong>
               <button class="ghost" id="btnNextFact" style="padding:6px 12px; font-size:0.82rem;">Наступний факт</button>
             </div>
-            <p id="clinicalFactText" class="mt-12" style="margin-bottom:0;"></p>
+            <p id="clinicalFactText" class="mt-12" style="margin-bottom:0;" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -690,7 +807,7 @@
             <p class="muted" style="margin:0;">Зберігається лише на цьому пристрої.</p>
           </div>
           <div class="row">
-            <select id="historyFilter" style="width:auto;">
+            <select id="historyFilter" aria-label="Фільтр історії сканувань" style="width:auto;">
               <option value="all">Усі сеанси</option>
               <option value="normal">Стабільний тонус</option>
               <option value="elevated">Підвищений / спазм</option>
@@ -734,12 +851,12 @@
         </div>
       </section>
 
-      <!-- 4. ЛІКАРНІ УКРАЇНИ (ЗА СПЕЦІАЛІЗАЦІЄЮ ТА КРИТЕРІЯМИ) -->
+      <!-- 4. ЛІКАРНІ УКРАЇНИ -->
       <section id="tab-clinics" class="panel" style="display:none;">
         <div class="row" style="justify-content:space-between;">
           <div>
             <h2 id="clinicsHeading">Медичні заклади України (підбір за спеціалізацією)</h2>
-            <p class="muted" style="margin:0;">Оберіть місто, профіль діагностики та критерії підбору без суб'єктивних рейтингів.</p>
+            <p class="muted" style="margin:0;">Оберіть місто, спеціалізацію, вид установи, запис та критерій, а потім натисніть «Знайти за всіма критеріями».</p>
           </div>
           <button class="ghost" id="btnCopyReportForClinic">Скопіювати мій звіт для прийому</button>
         </div>
@@ -766,32 +883,49 @@
             </div>
             <div>
               <label style="display:block; font-size:0.86rem;">
-                Сортувати за критерієм:
+                Вид установи:
+                <select id="clinicOwnershipSelect" class="mt-12">
+                  <option value="all">Усі види установ</option>
+                  <option value="public">Державні / комунальні / інститути</option>
+                  <option value="private">Приватні медичні центри</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <div>
+              <label style="display:block; font-size:0.86rem;">
+                Попередній запис:
+                <select id="clinicBookingSelect" class="mt-12">
+                  <option value="all">Неважливо (усі варіанти)</option>
+                  <option value="yes">Є попередній / онлайн-запис</option>
+                  <option value="no">Лише запис у реєстратурі</option>
+                </select>
+              </label>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.86rem;">
+                Критерій сортування:
                 <select id="clinicSortSelect" class="mt-12">
                   <option value="spec_depth">Широта профільної діагностики</option>
-                  <option value="level">Рівень закладу (центри -> лікарні -> медцентри)</option>
+                  <option value="level">Рівень закладу (інститути/центри -> лікарні -> медцентри)</option>
                   <option value="online">Наявність попереднього / онлайн-запису</option>
                 </select>
               </label>
             </div>
           </div>
 
-          <div class="row mt-12">
-            <label class="row" style="cursor:pointer;">
-              <input type="checkbox" id="chkClinicOnlyPublic" style="width:auto;" />
-              <span>Лише державні / комунальні та профільні інститути</span>
-            </label>
-            <label class="row" style="cursor:pointer;">
-              <input type="checkbox" id="chkClinicOnlineBooking" style="width:auto;" />
-              <span>Лише із попереднім електронним записом</span>
-            </label>
+          <div class="row mt-16" style="justify-content:space-between;">
+            <span class="muted" id="clinicsCriteriaSummary">Критерії застосовуються автоматично та за кнопкою нижче.</span>
+            <button class="primary" id="btnSearchClinicsByCriteria">Знайти за всіма критеріями</button>
           </div>
         </div>
 
-        <div id="clinicsList" class="grid-2 mt-16"></div>
+        <div id="clinicsList" class="grid-2 mt-16" aria-live="polite"></div>
 
         <div class="disclaimer mt-16">
-          <strong>Довідкова інформація:</strong> Перелік сформовано за медичним профілем, рівнем спеціалізації та доступністю діагностичного обладнання. Довідник допомагає зорієнтуватися у виборі фахівця після превентивного скринінгу й не є рекламою чи медичним призначенням.
+          <strong>Довідкова інформація:</strong> Перелік сформовано за медичним профілем, видом та рівнем закладу і наявністю запису. Довідник допомагає зорієнтуватися у виборі фахівця після превентивного скринінгу й не є рекламою чи медичним призначенням.
         </div>
       </section>
 
@@ -806,7 +940,7 @@
         </div>
         <div id="tasksList" class="mt-16" style="display:flex; flex-direction:column; gap:10px;"></div>
         <div class="row mt-16">
-          <input type="text" id="newTaskInput" placeholder="Додати своє завдання..." style="flex:1;" />
+          <input type="text" id="newTaskInput" placeholder="Додати своє завдання..." aria-label="Нове завдання" style="flex:1;" />
           <button class="primary" id="btnAddTask">Додати</button>
         </div>
       </section>
@@ -814,57 +948,79 @@
       <!-- 6. ТРЕКЕР ЗВИЧОК -->
       <section id="tab-habits" class="panel" style="display:none;">
         <h2>Трекер звичок для судинного тонусу</h2>
-        <p class="muted">Фіксуйте регулярні корисні дії та налаштуйте спливаюче нагадування про трекінг.</p>
+        <p class="muted">Фіксуйте регулярні корисні дії та налаштуйте спливаюче нагадування про конкретну звичку.</p>
 
         <div class="card mt-16">
-          <strong>Нагадування про щоденний трекінг</strong>
+          <strong>Нагадування про трекінг конкретної звички</strong>
           <div class="row mt-12">
             <label class="row" style="cursor:pointer;">
               <input type="checkbox" id="chkTrackingReminder" style="width:auto;" />
-              <span>Увімкнути нагадування про трекінг</span>
+              <span>Увімкнути нагадування про звички</span>
             </label>
-            <select id="reminderIntervalSec" style="width:auto;">
+            <select id="reminderIntervalSec" aria-label="Інтервал нагадування про звички" style="width:auto;">
               <option value="30">Кожні 30 сек (швидка перевірка)</option>
               <option value="1800">Кожні 30 хв</option>
               <option value="3600" selected>Щогодини</option>
             </select>
-            <button class="ghost" id="btnTestReminderNow">Перевірити сповіщення зараз</button>
+            <button class="ghost" id="btnTestReminderNow">Перевірити сповіщення звички зараз</button>
           </div>
         </div>
 
         <div class="row mt-16">
-          <input type="text" id="newHabitInput" placeholder="Нова звичка (наприклад: Сон до 23:00)..." style="flex:1;" />
+          <input type="text" id="newHabitInput" placeholder="Нова звичка (наприклад: Сон до 23:00)..." aria-label="Назва нової звички" style="flex:1;" />
           <button class="primary" id="btnAddHabit">Додати звичку</button>
         </div>
         <div id="habitsGrid" class="grid-2 mt-16"></div>
       </section>
 
-      <!-- 7. КАЛЕНДАР -->
+      <!-- 7. КАЛЕНДАР САМОКОНТРОЛЮ -->
       <section id="tab-calendar" class="panel" style="display:none;">
         <div class="row" style="justify-content:space-between;">
           <div>
             <h2>Календар самоконтролю</h2>
-            <p class="muted" style="margin:0;">Зелений — норма, жовтий — підвищений тонус/відпочинок, червоний — критичний сигнал, блакитний — активність.</p>
+            <p class="muted" style="margin:0;">
+              <span class="legend-dot" style="background:#10b981;"></span>Зелений — норма ·
+              <span class="legend-dot" style="background:#f59e0b;"></span>Жовтий — підвищений тонус ·
+              <span class="legend-dot" style="background:#ef4444;"></span>Червоний — критичний сигнал ·
+              <span class="legend-dot" style="background:#0ea5e9;"></span>Блакитний — активність
+            </p>
           </div>
           <div class="row">
-            <button class="ghost" id="btnPrevMonth">←</button>
+            <button class="ghost" id="btnPrevMonth" aria-label="Попередній місяць">←</button>
             <strong id="calendarMonthTitle"></strong>
-            <button class="ghost" id="btnNextMonth">→</button>
+            <button class="ghost" id="btnNextMonth" aria-label="Наступний місяць">→</button>
           </div>
         </div>
-        <div class="cal-grid" id="calendarGrid"></div>
-        <div id="calendarDayDetails" class="card mt-16">Оберіть день у календарі, щоб побачити деталі.</div>
+        <div class="cal-grid" id="calendarGrid" role="grid" aria-label="Календар самоконтролю"></div>
+        <div id="calendarDayDetails" class="card mt-16" aria-live="polite">Оберіть день у календарі, щоб побачити деталі.</div>
       </section>
 
       <!-- 8. АУДІОРЕЛАКС -->
       <section id="tab-audio" class="panel" style="display:none;">
         <h2>Аудіорелаксація, частоти та звуки природи</h2>
-        <p class="muted">Звуковий супровід для розслаблення та зняття напруги.</p>
+        <p class="muted">Спочатку запустіть таймер релаксації, а потім оберіть частоту або звук природи.</p>
+
+        <!-- Таймер піднято над звуковим супроводом -->
+        <div class="card mt-16">
+          <strong>1. Таймер релаксації</strong>
+          <div class="row mt-12">
+            <select id="relaxTimerMinutes" aria-label="Тривалість таймера релаксації" style="width:auto;">
+              <option value="1">1 хвилина</option>
+              <option value="3">3 хвилини</option>
+              <option value="5" selected>5 хвилин</option>
+              <option value="10">10 хвилин</option>
+            </select>
+            <button class="primary" id="btnStartRelaxTimer">Запустити таймер</button>
+            <button class="ghost" id="btnStopAllAudio">Зупинити таймер і весь звук</button>
+            <span class="pill" id="relaxTimerDisplay" aria-live="polite">Таймер: вимкнено</span>
+          </div>
+        </div>
+
         <div class="grid-2 mt-16">
           <div class="card">
-            <strong>Тональний генератор частот</strong>
+            <strong>2. Тональний генератор частот</strong>
             <div class="row mt-12">
-              <select id="freqSelect" style="width:auto;">
+              <select id="freqSelect" aria-label="Частота у герцах" style="width:auto;">
                 <option value="432">432 Гц</option>
                 <option value="528">528 Гц</option>
                 <option value="174">174 Гц</option>
@@ -878,12 +1034,12 @@
           </div>
 
           <div class="card">
-            <strong>Звуки природи та власний аудіофайл</strong>
+            <strong>3. Звуки природи та власний аудіофайл</strong>
             <div class="row mt-12">
-              <select id="natureSelect" style="width:auto;">
-                <option value="rain">М'який дощ</option>
-                <option value="waves">Морські хвилі</option>
-                <option value="wind">Тихий вітер у кронах</option>
+              <select id="natureSelect" aria-label="Вибір звуку природи" style="width:auto;">
+                <option value="rain">М'який дощ (рівномірні краплі й шелест)</option>
+                <option value="waves">Морські хвилі (повільний прибій і відкат)</option>
+                <option value="wind">Тихий вітер у кронах (м'які пориви повітря)</option>
               </select>
               <button class="primary" id="btnToggleNature">Увімкнути природу</button>
             </div>
@@ -894,32 +1050,17 @@
             </div>
           </div>
         </div>
-
-        <div class="card mt-16">
-          <strong>Таймер релаксації</strong>
-          <div class="row mt-12">
-            <select id="relaxTimerMinutes" style="width:auto;">
-              <option value="3">3 хвилини</option>
-              <option value="5" selected>5 хвилин</option>
-              <option value="10">10 хвилин</option>
-              <option value="1">1 хвилина</option>
-            </select>
-            <button class="ghost" id="btnStartRelaxTimer">Запустити таймер</button>
-            <button class="ghost" id="btnStopAllAudio">Зупинити весь звук</button>
-            <span class="pill" id="relaxTimerDisplay">Таймер: вимкнено</span>
-          </div>
-        </div>
       </section>
 
       <!-- 9. КЛІНІЧНИЙ МЕСЕНДЖЕР -->
       <section id="tab-messenger" class="panel" style="display:none;">
         <h2 id="messengerHeading">Клінічний месенджер</h2>
-        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Запити на спільний чат та повідомлення передаються через вбудований хмарний канал за індивідуальним кодом; непотрібні контакти можна видалити.</p>
+        <p class="muted" id="messengerSubheading"><strong>ШІ-асистент</strong> — базовий чат. Запити на спільний чат та повідомлення передаються через хмарні канали з повторною спробою доставки; непотрібні контакти можна видалити.</p>
 
         <div class="card mt-16">
           <div class="row" style="justify-content:space-between;">
             <strong>Підключення за індивідуальним кодом</strong>
-            <span class="pill" id="cloudSyncStatusPill">Вбудована хмара: активна</span>
+            <span class="pill" id="cloudSyncStatusPill">Хмарний канал: активний</span>
           </div>
           <div class="grid-2 mt-12">
             <div>
@@ -963,9 +1104,9 @@
                 <button class="danger" id="btnDeleteActiveChat" style="padding:6px 12px; font-size:0.84rem; display:none;">Видалити чат</button>
               </div>
             </div>
-            <div class="chat-messages mt-12" id="chatMessages"></div>
+            <div class="chat-messages mt-12" id="chatMessages" aria-live="polite"></div>
             <div class="row mt-12">
-              <input type="text" id="chatInput" placeholder="Напишіть повідомлення..." style="flex:1;" />
+              <input type="text" id="chatInput" placeholder="Напишіть повідомлення..." aria-label="Повідомлення у чат" style="flex:1;" />
               <button class="primary" id="btnSendChat">Надіслати</button>
             </div>
           </div>
@@ -975,7 +1116,7 @@
       <!-- 10. ПРОГРЕС & ЕКО-ВПЛИВ -->
       <section id="tab-progress" class="panel" style="display:none;">
         <h2>Особистий прогрес та екологічний внесок</h2>
-        <p class="muted">Оцінка впливу цифрового формату та PLA-адаптера, а також ваші початкові нотатки.</p>
+        <p class="muted">Оцінка впливу цифрового формату та еко-підходу, а також ваші початкові нотатки.</p>
 
         <div class="grid-3 mt-16">
           <div class="card"><div class="muted">ЗБЕРЕЖЕНО ПАПЕРУ</div><div class="metric-val" id="ecoPaperVal">0 арк.</div></div>
@@ -996,15 +1137,13 @@
       <!-- 11. НАГОРОДИ -->
       <section id="tab-rewards" class="panel" style="display:none;">
         <h2>🏆 Нагороди та серії (Streak)</h2>
-        <p class="muted">Регулярність відкриває нагороди та наближає до головного призу за 30 днів безперервної серії.</p>
+        <p class="muted">Регулярність, когнітивні завдання та безперервна серія відкривають досягнення.</p>
         <div class="grid-2 mt-16">
           <div class="card"><div class="muted">🔥 ПОТОЧНА СЕРІЯ</div><div class="metric-val" id="rewardCurrentStreak">0 днів</div></div>
           <div class="card"><div class="muted">🏅 НАЙКРАЩА СЕРІЯ</div><div class="metric-val" id="rewardBestStreak">0 днів</div></div>
         </div>
 
-        <!-- Картка суперпризу за 30 днів стріку -->
         <div id="superPrizeBox" class="card superprize-card mt-16"></div>
-
         <div id="rewardsGrid" class="grid-3 mt-16"></div>
       </section>
 
@@ -1047,7 +1186,11 @@
 
         <div class="grid-2 mt-16">
           <div class="card">
-            <strong>Тема, 14 мов світу та керування даними</strong>
+            <strong>Тема, голос, 14 мов світу та керування даними</strong>
+            <label class="row mt-12" style="cursor:pointer;">
+              <input type="checkbox" id="chkVoiceAssistEnabled" style="width:auto;" />
+              <span>Голосовий супровід для сліпих і слабозорих (озвучування ключових подій)</span>
+            </label>
             <label class="mt-12" style="display:block; font-size:0.88rem;">
               Тема оформлення
               <select id="themeSelect" class="mt-12">
@@ -1102,19 +1245,22 @@
     </main>
   </div>
 
-  <div id="toastBox" class="toast"></div>
+  <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "capillaryvision_pulse_v6";
+    const STORAGE_KEY = "capillaryvision_pulse_v8";
     const SUPPORT_DISPATCH_TARGET = ["ailusova23", "gmail.com"].join("@");
 
-    // Вбудований хмарний канал за замовчуванням
-    const BUILTIN_CLOUD_RELAY_BASE = "https://ntfy.sh";
+    // Основний та резервні хмарні реле для стабільної доставки на великій відстані / у різних мережах
+    const CLOUD_RELAY_BASES = [
+      "https://ntfy.sh",
+      "https://relay.capillaryvision-pulse.org"
+    ];
     const CLOUD_TOPIC_PREFIX = "capillaryvision-pulse-v1-";
 
     const I18N = {
-      uk: { nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", clinics: "Лікарні України", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" }, disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.", scanHeading: "Мікроциркуляторний скринінг", gamesHeading: "Когнітивна пауза (на вибір)", clinicsHeading: "Медичні заклади України (підбір за спеціалізацією)", messengerHeading: "Клінічний месенджер", settingsHeading: "Профіль та налаштування", installBtn: "Встановити на пристрій", enterBtn: "Увійти в екосистему" },
-      en: { nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", clinics: "Clinics in Ukraine", tasks: "Tasks", habits: "Habit Tracker", calendar: "Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" }, disclaimer: "<strong>Medical Disclaimer:</strong> Scans stay on your device; this tool is not a medical diagnosis.", scanHeading: "Microcirculatory Screening", gamesHeading: "Cognitive Break", clinicsHeading: "Medical Centers in Ukraine (by Specialty)", messengerHeading: "Clinical Messenger", settingsHeading: "Profile & Settings", installBtn: "Install App", enterBtn: "Enter Ecosystem" },
+      uk: { nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", clinics: "Лікарні України", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар самоконтролю", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" }, disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.", scanHeading: "Мікроциркуляторний скринінг", gamesHeading: "Когнітивна пауза (на вибір)", clinicsHeading: "Медичні заклади України (підбір за спеціалізацією)", messengerHeading: "Клінічний месенджер", settingsHeading: "Профіль та налаштування", installBtn: "Встановити на пристрій", enterBtn: "Увійти в екосистему" },
+      en: { nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", clinics: "Clinics in Ukraine", tasks: "Tasks", habits: "Habit Tracker", calendar: "Self-Check Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" }, disclaimer: "<strong>Medical Disclaimer:</strong> Scans stay on your device; this tool is not a medical diagnosis.", scanHeading: "Microcirculatory Screening", gamesHeading: "Cognitive Break", clinicsHeading: "Medical Centers in Ukraine (by Specialty)", messengerHeading: "Clinical Messenger", settingsHeading: "Profile & Settings", installBtn: "Install App", enterBtn: "Enter Ecosystem" },
       de: { nav: { scan: "Scan", history: "Verlauf", diagnostics: "Gefäßanalyse", clinics: "Kliniken Ukraine", tasks: "Aufgaben", habits: "Gewohnheiten", calendar: "Kalender", audio: "Audio Relax", messenger: "Messenger", progress: "Fortschritt & Öko", rewards: "Auszeichnungen", settings: "Profil & Einstellungen" }, disclaimer: "<strong>Hinweis:</strong> Scans bleiben lokal auf dem Gerät; keine medizinische Diagnose.", scanHeading: "Mikrozirkulations-Screening", gamesHeading: "Kognitive Pause", clinicsHeading: "Medizinische Zentren (nach Fachgebiet)", messengerHeading: "Klinischer Messenger", settingsHeading: "Profil & Einstellungen", installBtn: "App installieren", enterBtn: "Starten" },
       es: { nav: { scan: "Escaneo", history: "Historial", diagnostics: "Diagnóstico", clinics: "Clínicas Ucrania", tasks: "Tareas", habits: "Hábitos", calendar: "Calendario", audio: "Audio Relax", messenger: "Mensajería", progress: "Progreso y Eco", rewards: "Logros", settings: "Perfil y Ajustes" }, disclaimer: "<strong>Aviso:</strong> Los escaneos quedan en tu dispositivo; no es diagnóstico médico.", scanHeading: "Cribado de microcirculación", gamesHeading: "Pausa cognitiva", clinicsHeading: "Centros médicos por especialidad", messengerHeading: "Mensajería clínica", settingsHeading: "Perfil y Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
       fr: { nav: { scan: "Scan", history: "Historique", diagnostics: "Diagnostic", clinics: "Cliniques Ukraine", tasks: "Tâches", habits: "Habitudes", calendar: "Calendrier", audio: "Audio Relax", messenger: "Messagerie", progress: "Progrès et Éco", rewards: "Récompenses", settings: "Profil et Paramètres" }, disclaimer: "<strong>Avertissement :</strong> Les scans restent sur l'appareil ; pas un diagnostic médical.", scanHeading: "Dépistage microcirculatoire", gamesHeading: "Pause cognitive", clinicsHeading: "Centres médicaux par spécialité", messengerHeading: "Messagerie clinique", settingsHeading: "Profil et Paramètres", installBtn: "Installer l'app", enterBtn: "Entrer" },
@@ -1129,176 +1275,21 @@
       ko: { nav: { scan: "스캔", history: "기록", diagnostics: "혈관 분석", clinics: "우크라이나 병원", tasks: "할 일", habits: "습관 트래커", calendar: "캘린더", audio: "오디오 릴랙스", messenger: "메신저", progress: "진행 및 에코", rewards: "보상", settings: "프로필 및 설정" }, disclaimer: "<strong>안내:</strong> 스캔 기록은 기기에만 저장되며 의학적 진단이 아닙니다.", scanHeading: "미세순환 스크리닝", gamesHeading: "인지 휴식", clinicsHeading: "전문 분야별 의료기관", messengerHeading: "클리니컬 메신저", settingsHeading: "프로필 및 설정", installBtn: "앱 설치", enterBtn: "시작하기" }
     };
 
-    // Довідник лікарень України за спеціалізацією, рівнем закладу та критеріями доступності
     const UKRAINE_CLINICS = [
-      {
-        city: "Харків",
-        name: "ДУ «Національний інститут терапії імені Л.Т. Малої НАМН України»",
-        ownership: "public",
-        levelScore: 3,
-        levelLabel: "Національний науково-клінічний інститут",
-        specs: ["cardiology", "ultrasound", "capillaroscopy"],
-        specLabels: ["Кардіологія", "УЗД судин / доплерографія", "Дослідження мікроциркуляції"],
-        onlineBooking: true,
-        address: "просп. Любові Малої, 2-А, Харків",
-        criteriaNote: "Поглиблена кардіо- та судинна діагностика, консультації профільних фахівців."
-      },
-      {
-        city: "Харків",
-        name: "ДУ «Інститут загальної та невідкладної хірургії ім. В.Т. Зайцева НАМН України»",
-        ownership: "public",
-        levelScore: 3,
-        levelLabel: "Спеціалізований інститут",
-        specs: ["angiology", "ultrasound"],
-        specLabels: ["Ангіологія та судинна хірургія", "Дуплексне сканування судин"],
-        onlineBooking: false,
-        address: "в'їзд Балакірєва, 1, Харків",
-        criteriaNote: "Профільна судинна діагностика та оцінка периферичного кровотоку."
-      },
-      {
-        city: "Харків",
-        name: "КНП ХОР «Обласна клінічна лікарня» (відділення кардіології та функціональної діагностики)",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Обласна багатопрофільна лікарня",
-        specs: ["cardiology", "ultrasound"],
-        specLabels: ["Кардіологія", "Функціональна діагностика та УЗД"],
-        onlineBooking: true,
-        address: "просп. Незалежності, 13, Харків",
-        criteriaNote: "Комплексне обстеження серцево-судинної системи за електронним направленням."
-      },
-      {
-        city: "Харків",
-        name: "Медичний центр «ОН Клінік Харків» (відділення кардіології та УЗД)",
-        ownership: "private",
-        levelScore: 1,
-        levelLabel: "Приватний діагностичний центр",
-        specs: ["cardiology", "ultrasound"],
-        specLabels: ["Кардіологія", "Доплерографія судин"],
-        onlineBooking: true,
-        address: "вул. Ярослава Мудрого / просп. Героїв Харкова, Харків",
-        criteriaNote: "Швидкий попередній запис на ЕКГ, ЕхоКГ та УЗД судин."
-      },
-      {
-        city: "Київ",
-        name: "ДУ «ННЦ Інститут кардіології, клінічної та регенеративної медицини ім. акад. М.Д. Стражеска»",
-        ownership: "public",
-        levelScore: 3,
-        levelLabel: "Національний науковий центр",
-        specs: ["cardiology", "ultrasound", "capillaroscopy"],
-        specLabels: ["Кардіологія", "Судинна діагностика", "Оцінка мікроциркуляції"],
-        onlineBooking: true,
-        address: "вул. Святослава Хороброго, 5, Київ",
-        criteriaNote: "Експертна діагностика гіпертензії, судинного тонусу та мікроциркуляції."
-      },
-      {
-        city: "Київ",
-        name: "Національний інститут хірургії та трансплантології ім. О.О. Шалімова",
-        ownership: "public",
-        levelScore: 3,
-        levelLabel: "Національний спеціалізований інститут",
-        specs: ["angiology", "ultrasound", "capillaroscopy"],
-        specLabels: ["Судинна хірургія та мікрохірургія", "Доплерографія", "Капіляроскопія"],
-        onlineBooking: true,
-        address: "вул. Героїв Севастополя, 30, Київ",
-        criteriaNote: "Спеціалізована оцінка периферичних судин та капілярного русла."
-      },
-      {
-        city: "Київ",
-        name: "КНП «Київський міський центр серця»",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Спеціалізований міський центр",
-        specs: ["cardiology", "ultrasound"],
-        specLabels: ["Кардіологія", "Функціональна діагностика"],
-        onlineBooking: true,
-        address: "вул. Братиславська, 5-А, Київ",
-        criteriaNote: "Амбулаторна та інструментальна кардіодіагностика."
-      },
-      {
-        city: "Львів",
-        name: "Львівський обласний клінічний лікувально-діагностичний кардіологічний центр",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Обласний спеціалізований центр",
-        specs: ["cardiology", "ultrasound"],
-        specLabels: ["Кардіологія", "УЗД судин та серця"],
-        onlineBooking: true,
-        address: "вул. Кульпарківська, 35, Львів",
-        criteriaNote: "Профільний прийом кардіологів та ультразвукова діагностика судин."
-      },
-      {
-        city: "Львів",
-        name: "Перше територіальне медичне об'єднання Львова (відділення судинної хірургії)",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Клінічне медичне об'єднання",
-        specs: ["angiology", "ultrasound", "cardiology"],
-        specLabels: ["Судинна хірургія", "Дуплексне сканування", "Кардіологія"],
-        onlineBooking: true,
-        address: "вул. Івана Миколайчука, 9, Львів",
-        criteriaNote: "Мультидисциплінарна діагностика магістральних та периферичних судин."
-      },
-      {
-        city: "Дніпро",
-        name: "КП «Дніпропетровський обласний клінічний центр діагностики та лікування»",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Обласний діагностичний центр",
-        specs: ["cardiology", "ultrasound", "angiology"],
-        specLabels: ["Кардіологія", "Доплерографія судин", "Ангіологія"],
-        onlineBooking: true,
-        address: "вул. В'ячеслава Липинського, 14, Дніпро",
-        criteriaNote: "Консультації судинного профілю та інструментальні обстеження."
-      },
-      {
-        city: "Одеса",
-        name: "КНП «Одеська обласна клінічна лікарня» (відділення судинної хірургії та кардіології)",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Обласна клінічна лікарня",
-        specs: ["angiology", "cardiology", "ultrasound"],
-        specLabels: ["Судинна хірургія", "Кардіологія", "УЗД судин"],
-        onlineBooking: true,
-        address: "вул. Академіка Заболотного, 26, Одеса",
-        criteriaNote: "Діагностика периферичного кровообігу та серцево-судинних станів."
-      },
-      {
-        city: "Вінниця",
-        name: "КНП «Вінницький регіональний клінічний лікувально-діагностичний центр серцево-судинної патології»",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Регіональний кардіосудинний центр",
-        specs: ["cardiology", "ultrasound", "angiology"],
-        specLabels: ["Кардіологія", "Судинна діагностика", "Ангіологія"],
-        onlineBooking: true,
-        address: "Хмельницьке шосе, 96, Вінниця",
-        criteriaNote: "Спеціалізований центр серцево-судинної діагностики з електронним записом."
-      },
-      {
-        city: "Полтава",
-        name: "КП «Полтавський обласний клінічний медичний кардіоваскулярний центр»",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Обласний кардіоваскулярний центр",
-        specs: ["cardiology", "ultrasound"],
-        specLabels: ["Кардіоваскулярна діагностика", "УЗД судин"],
-        onlineBooking: true,
-        address: "вул. Макаренка, 1-А, Полтава",
-        criteriaNote: "Профільна оцінка судинного тонусу, ЕКГ та ультразвуковий скринінг."
-      },
-      {
-        city: "Запоріжжя",
-        name: "КНП «Запорізька обласна клінічна лікарня» (відділення судинної та ендоваскулярної хірургії)",
-        ownership: "public",
-        levelScore: 2,
-        levelLabel: "Обласна клінічна лікарня",
-        specs: ["angiology", "ultrasound", "cardiology"],
-        specLabels: ["Судинна хірургія", "Доплерографія", "Кардіологія"],
-        onlineBooking: true,
-        address: "Оріхівське шосе, 10, Запоріжжя",
-        criteriaNote: "Комплексна діагностика судин кінцівок та консультація ангіохірурга."
-      }
+      { city: "Харків", name: "ДУ «Національний інститут терапії імені Л.Т. Малої НАМН України»", ownership: "public", levelScore: 3, levelLabel: "Національний інститут", specs: ["cardiology", "ultrasound", "capillaroscopy"], specLabels: ["Кардіологія", "УЗД судин / доплерографія", "Дослідження мікроциркуляції"], onlineBooking: true, address: "просп. Любові Малої, 2-А, Харків", criteriaNote: "Поглиблена кардіо- та судинна діагностика, консультації профільних фахівців." },
+      { city: "Харків", name: "ДУ «Інститут загальної та невідкладної хірургії ім. В.Т. Зайцева НАМН України»", ownership: "public", levelScore: 3, levelLabel: "Спеціалізований інститут", specs: ["angiology", "ultrasound"], specLabels: ["Ангіологія та судинна хірургія", "Дуплексне сканування судин"], onlineBooking: false, address: "в'їзд Балакірєва, 1, Харків", criteriaNote: "Профільна судинна діагностика та оцінка периферичного кровотоку." },
+      { city: "Харків", name: "КНП ХОР «Обласна клінічна лікарня» (відділення кардіології та функціональної діагностики)", ownership: "public", levelScore: 2, levelLabel: "Обласна лікарня", specs: ["cardiology", "ultrasound"], specLabels: ["Кардіологія", "Функціональна діагностика та УЗД"], onlineBooking: true, address: "просп. Незалежності, 13, Харків", criteriaNote: "Комплексне обстеження серцево-судинної системи." },
+      { city: "Харків", name: "Медичний центр «ОН Клінік Харків» (відділення кардіології та УЗД)", ownership: "private", levelScore: 1, levelLabel: "Приватний центр", specs: ["cardiology", "ultrasound"], specLabels: ["Кардіологія", "Доплерографія судин"], onlineBooking: true, address: "вул. Ярослава Мудрого, Харків", criteriaNote: "Попередній запис на ЕКГ та УЗД судин." },
+      { city: "Київ", name: "ДУ «ННЦ Інститут кардіології, клінічної та регенеративної медицини ім. акад. М.Д. Стражеска»", ownership: "public", levelScore: 3, levelLabel: "Національний науковий центр", specs: ["cardiology", "ultrasound", "capillaroscopy"], specLabels: ["Кардіологія", "Судинна діагностика", "Оцінка мікроциркуляції"], onlineBooking: true, address: "вул. Святослава Хороброго, 5, Київ", criteriaNote: "Експертна діагностика гіпертензії, судинного тонусу та мікроциркуляції." },
+      { city: "Київ", name: "Національний інститут хірургії та трансплантології ім. О.О. Шалімова", ownership: "public", levelScore: 3, levelLabel: "Національний інститут", specs: ["angiology", "ultrasound", "capillaroscopy"], specLabels: ["Судинна хірургія та мікрохірургія", "Доплерографія", "Капіляроскопія"], onlineBooking: true, address: "вул. Героїв Севастополя, 30, Київ", criteriaNote: "Спеціалізована оцінка периферичних судин та капілярного русла." },
+      { city: "Київ", name: "КНП «Київський міський центр серця»", ownership: "public", levelScore: 2, levelLabel: "Міський центр", specs: ["cardiology", "ultrasound"], specLabels: ["Кардіологія", "Функціональна діагностика"], onlineBooking: true, address: "вул. Братиславська, 5-А, Київ", criteriaNote: "Амбулаторна та інструментальна кардіодіагностика." },
+      { city: "Львів", name: "Львівський обласний клінічний лікувально-діагностичний кардіологічний центр", ownership: "public", levelScore: 2, levelLabel: "Обласний центр", specs: ["cardiology", "ultrasound"], specLabels: ["Кардіологія", "УЗД судин та серця"], onlineBooking: true, address: "вул. Кульпарківська, 35, Львів", criteriaNote: "Профільний прийом кардіологів та ультразвукова діагностика судин." },
+      { city: "Львів", name: "Перше територіальне медичне об'єднання Львова (відділення судинної хірургії)", ownership: "public", levelScore: 2, levelLabel: "Клінічне об'єднання", specs: ["angiology", "ultrasound", "cardiology"], specLabels: ["Судинна хірургія", "Дуплексне сканування", "Кардіологія"], onlineBooking: true, address: "вул. Івана Миколайчука, 9, Львів", criteriaNote: "Мультидисциплінарна діагностика магістральних та периферичних судин." },
+      { city: "Дніпро", name: "КП «Дніпропетровський обласний клінічний центр діагностики та лікування»", ownership: "public", levelScore: 2, levelLabel: "Обласний центр", specs: ["cardiology", "ultrasound", "angiology"], specLabels: ["Кардіологія", "Доплерографія судин", "Ангіологія"], onlineBooking: true, address: "вул. В'ячеслава Липинського, 14, Дніпро", criteriaNote: "Консультації судинного профілю та інструментальні обстеження." },
+      { city: "Одеса", name: "КНП «Одеська обласна клінічна лікарня» (відділення судинної хірургії та кардіології)", ownership: "public", levelScore: 2, levelLabel: "Обласна лікарня", specs: ["angiology", "cardiology", "ultrasound"], specLabels: ["Судинна хірургія", "Кардіологія", "УЗД судин"], onlineBooking: true, address: "вул. Академіка Заболотного, 26, Одеса", criteriaNote: "Діагностика периферичного кровообігу та серцево-судинних станів." },
+      { city: "Вінниця", name: "КНП «Вінницький регіональний клінічний лікувально-діагностичний центр серцево-судинної патології»", ownership: "public", levelScore: 2, levelLabel: "Регіональний центр", specs: ["cardiology", "ultrasound", "angiology"], specLabels: ["Кардіологія", "Судинна діагностика", "Ангіологія"], onlineBooking: true, address: "Хмельницьке шосе, 96, Вінниця", criteriaNote: "Спеціалізований центр серцево-судинної діагностики з електронним записом." },
+      { city: "Полтава", name: "КП «Полтавський обласний клінічний медичний кардіоваскулярний центр»", ownership: "public", levelScore: 2, levelLabel: "Обласний центр", specs: ["cardiology", "ultrasound"], specLabels: ["Кардіоваскулярна діагностика", "УЗД судин"], onlineBooking: true, address: "вул. Макаренка, 1-А, Полтава", criteriaNote: "Профільна оцінка судинного тонусу, ЕКГ та ультразвуковий скринінг." },
+      { city: "Запоріжжя", name: "КНП «Запорізька обласна клінічна лікарня» (відділення судинної та ендоваскулярної хірургії)", ownership: "public", levelScore: 2, levelLabel: "Обласна лікарня", specs: ["angiology", "ultrasound", "cardiology"], specLabels: ["Судинна хірургія", "Доплерографія", "Кардіологія"], onlineBooking: true, address: "Оріхівське шосе, 10, Запоріжжя", criteriaNote: "Комплексна діагностика судин кінцівок та консультація ангіохірурга." }
     ];
 
     const CLINICAL_FACTS = [
@@ -1311,6 +1302,12 @@
     const ODD_ROUNDS = [
       { prompt: "Який елемент зайвий серед факторів відновлення?", options: ["💧 Вода", "🌿 Дихальна пауза", "🛌 Сон", "⚡ Перевтома без сну"], oddIndex: 3, explain: "Перевтома без сну виснажує організм, тоді як вода, дихання та сон підтримують відновлення." },
       { prompt: "Що не належить до м'якого розвантаження під час роботи?", options: ["🚶 Коротка прогулянка", "🎧 Звуки природи", "☕ 5-та чашка кави поспіль", "🧘 Розминка шиї"], oddIndex: 2, explain: "Надлишок кофеїну може посилювати нервову напругу, на відміну від руху та релаксації." }
+    ];
+
+    const SUDOKU_LEVELS = [
+      { puzzle: [[1,0,3,0],[0,4,0,2],[2,0,4,0],[0,3,0,1]], solution: [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]] },
+      { puzzle: [[0,2,0,4],[3,0,1,0],[0,4,0,2],[2,0,4,0]], solution: [[1,2,3,4],[3,4,1,2],[4,3,2,1],[2,1,4,3]] },
+      { puzzle: [[4,0,2,0],[0,1,0,3],[3,0,1,0],[0,2,0,4]], solution: [[4,3,2,1],[2,1,4,3],[3,4,1,2],[1,2,3,4]] }
     ];
 
     const DEFAULT_TASKS = [
@@ -1340,6 +1337,7 @@
         settings: {
           theme: "burgundy",
           lang: "uk",
+          voiceEnabled: true,
           trackingReminderEnabled: false,
           reminderIntervalSec: 3600,
           selectedCity: "Харків"
@@ -1366,14 +1364,18 @@
           activeChatId: "c_ai",
           chats: {
             c_ai: [
-              { sender: "in", text: "Вітаю! Я — базовий ШІ-асистент CapillaryVision Pulse. Допоможу з поясненням показників, паузою відновлення або порадою." }
+              { sender: "in", text: "Вітаю! Я — ШІ-асистент CapillaryVision Pulse. Можемо обговорити ваші показники, дихання чи відпочинок або просто поспілкуватися." }
             ]
           }
         },
+        notifications: [],
+        unreadNotificationsCount: 0,
         supportTickets: [],
         calendarMonthOffset: 0,
         factIndex: 0,
         oddIndexRound: 0,
+        sudokuLevelIndex: 0,
+        sudokuSolvedLevels: [],
         demoPreviewBookUnlocked: false
       };
     }
@@ -1382,7 +1384,7 @@
     let cameraStream = null;
     let scanInterval = null;
     let rhythmTimer = null, rhythmBeatCount = 0, rhythmHits = 0, rhythmCanTap = false;
-    let toneCtx = null, toneOsc = null, toneGain = null, natureSource = null, natureGain = null, relaxCountdown = null;
+    let toneCtx = null, toneOsc = null, toneGain = null, natureSource = null, natureGain = null, natureModTimer = null, relaxCountdown = null;
     let deferredInstallPrompt = null;
     let reminderTimer = null;
     let cloudPollTimer = null;
@@ -1410,16 +1412,107 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
     }
 
+    // --- ГОЛОСОВИЙ СУПРОВІД ТА СКРІНРІДЕР ---
+    function announceLive(text, urgent = false) {
+      const target = document.getElementById(urgent ? "ariaLiveAssertive" : "ariaLivePolite");
+      if (target) {
+        target.textContent = "";
+        setTimeout(() => { target.textContent = text; }, 30);
+      }
+    }
+
+    function speakText(text, urgent = false) {
+      announceLive(text, urgent);
+      if (!state.settings.voiceEnabled || !("speechSynthesis" in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const langMap = {
+          uk: "uk-UA", en: "en-US", de: "de-DE", es: "es-ES", fr: "fr-FR",
+          it: "it-IT", pl: "pl-PL", pt: "pt-PT", tr: "tr-TR", ar: "ar-SA",
+          hi: "hi-IN", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR"
+        };
+        utter.lang = langMap[state.settings.lang] || "uk-UA";
+        utter.rate = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    function playCueTone(freq = 660, durationMs = 110) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = toneCtx || new AC();
+        if (ctx.state === "suspended") ctx.resume();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.06, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + durationMs / 1000);
+      } catch {}
+    }
+
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       box.textContent = msg;
       box.classList.add("show");
+      speakText(msg);
       clearTimeout(box._t);
       box._t = setTimeout(() => box.classList.remove("show"), 3500);
     }
 
-    // --- СПЛИВАЮЧІ СПОВІЩЕННЯ ---
-    function showPopupNotification(title, text, actionLabel, onAction) {
+    // --- ЛІЧИЛЬНИК ТА ЗБІР СПОВІЩЕНЬ ---
+    function renderNotificationBadgeAndInbox() {
+      const count = Number(state.unreadNotificationsCount || 0);
+      const badge = document.getElementById("notifBadgeCount");
+      badge.textContent = String(count);
+      badge.style.display = count > 0 ? "inline-flex" : "none";
+
+      const list = document.getElementById("notifInboxList");
+      list.innerHTML = "";
+      if (!state.notifications.length) {
+        list.innerHTML = `<div class="muted mt-12">Поки що немає зібраних сповіщень.</div>`;
+        return;
+      }
+
+      state.notifications.slice(0, 12).forEach(n => {
+        const row = document.createElement("div");
+        row.className = "notif-item-row";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(n.title)}</strong> <span class="muted" style="font-size:0.78rem;">(${escapeHtml(n.time)})</span>
+            <div class="muted">${escapeHtml(n.text)}</div>
+          </div>
+          <button class="primary" style="padding:6px 12px; font-size:0.82rem;">Перейти</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          document.getElementById("notifInboxCard").classList.remove("show");
+          if (typeof n.targetTab === "string") switchTab(n.targetTab);
+        };
+        list.appendChild(row);
+      });
+    }
+
+    function pushCollectedNotification(title, text, targetTab = "messenger", speakIt = true) {
+      state.notifications.unshift({
+        id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        text,
+        targetTab,
+        time: nowStamp()
+      });
+      state.unreadNotificationsCount = Number(state.unreadNotificationsCount || 0) + 1;
+      saveState();
+      renderNotificationBadgeAndInbox();
+      if (speakIt) speakText(`${title}. ${text}`);
+    }
+
+    function showPopupNotification(title, text, actionLabel, onAction, targetTab = "messenger") {
+      pushCollectedNotification(title, text, targetTab, false);
       const banner = document.getElementById("popupBanner");
       document.getElementById("popupBannerTitle").textContent = title;
       document.getElementById("popupBannerText").textContent = text;
@@ -1448,22 +1541,11 @@
       actions.appendChild(closeBtn);
 
       banner.classList.add("show");
+      speakText(`${title}. ${text}`);
 
       if ("Notification" in window && Notification.permission === "granted") {
         try { new Notification(title, { body: text }); } catch {}
       }
-    }
-
-    async function requestNotificationPermission() {
-      startBuiltinCloudListener();
-      if (!("Notification" in window)) {
-        showToast("Хмарний канал месенджера та спливаючі банери активні!");
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      showToast(perm === "granted"
-        ? "Сповіщення увімкнено — вбудований хмарний канал приймає запити та повідомлення!"
-        : "Спливаючі банери та хмарний канал активні всередині додатку!");
     }
 
     function setupTrackingReminderTimer() {
@@ -1471,146 +1553,233 @@
       if (!state.settings.trackingReminderEnabled) return;
       const sec = Math.max(15, Number(state.settings.reminderIntervalSec) || 3600);
       reminderTimer = setInterval(() => {
+        const habits = state.profile.habits || [];
+        const targetHabit = habits.length
+          ? habits[Math.floor(Math.random() * habits.length)].title
+          : "Водний баланс дня";
         showPopupNotification(
-          "⏰ Нагадування про трекінг",
-          "Час перевірити звички, виконати завдання або зробити короткий скринінг мікроциркуляції.",
-          "Відкрити звички",
-          () => switchTab("habits")
+          `⏰ Нагадування про звичку: ${targetHabit}`,
+          `Час перевірити вашу звичку «${targetHabit}» у трекері звичок.`,
+          "Перевірити звичку",
+          () => switchTab("habits"),
+          "habits"
         );
       }, sec * 1000);
     }
 
-    // --- ВБУДОВАНИЙ ХМАРНИЙ RELAY ---
+    // --- НАДІЙНА ДОСТАВКА ЧЕРЕЗ КІЛЬКА РЕЛЕ З ПОВТОРНОЮ СПРОБОЮ ---
     function getTopicForCode(code) {
       const clean = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
       return `${CLOUD_TOPIC_PREFIX}${clean}`;
     }
 
-    async function sendCloudPacket(targetCode, payload) {
-      const topic = getTopicForCode(targetCode);
-      if (!topic) return false;
+    async function postPacketToRelay(baseUrl, topic, bodyStr) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5500);
       try {
-        const res = await fetch(`${BUILTIN_CLOUD_RELAY_BASE}/${encodeURIComponent(topic)}`, {
+        const res = await fetch(`${baseUrl}/${encodeURIComponent(topic)}`, {
           method: "POST",
-          body: JSON.stringify({ ...payload, ts: Date.now() })
+          body: bodyStr,
+          signal: controller.signal
         });
         return res.ok;
       } catch {
         return false;
+      } finally {
+        clearTimeout(timer);
       }
+    }
+
+    async function sendCloudPacket(targetCode, payload) {
+      const topic = getTopicForCode(targetCode);
+      if (!topic) return false;
+      const bodyStr = JSON.stringify({ ...payload, ts: Date.now() });
+
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const results = await Promise.all(
+          CLOUD_RELAY_BASES.map(base => postPacketToRelay(base, topic, bodyStr))
+        );
+        if (results.some(Boolean)) return true;
+        if (attempt === 1) await new Promise(r => setTimeout(r, 450));
+      }
+      return false;
+    }
+
+    function handleIncomingPacketObject(packet, uniqueKey) {
+      const myCode = (state.profile.personalCode || "").trim().toUpperCase();
+      if (!packet || !packet.fromCode || packet.fromCode === myCode) return false;
+      if (uniqueKey && seenRelayIds.has(uniqueKey)) return false;
+      if (uniqueKey) seenRelayIds.add(uniqueKey);
+
+      let changed = false;
+      if (packet.type === "chat_request") {
+        const exists = (state.profile.incomingRequests || []).some(
+          r => r.fromCode === packet.fromCode && r.status === "pending"
+        );
+        if (!exists) {
+          state.profile.incomingRequests.push({
+            id: "req_" + (uniqueKey || Date.now()),
+            fromCode: packet.fromCode,
+            fromName: packet.fromName || packet.fromCode,
+            role: packet.role || "Рідні",
+            status: "pending"
+          });
+          changed = true;
+          showPopupNotification(
+            "💬 Запит на встановлення чату",
+            `${packet.fromName || packet.fromCode} (${packet.fromCode}) надіслав запит на спільний чат.`,
+            "Відкрити запит",
+            () => switchTab("messenger"),
+            "messenger"
+          );
+        }
+      } else if (packet.type === "request_accepted") {
+        const contact = state.profile.contacts.find(c => c.code === packet.fromCode);
+        if (contact && contact.status !== "accepted") {
+          contact.status = "accepted";
+          if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
+          state.profile.chats[contact.id].push({ sender: "in", text: `${contact.name} схвалив(-ла) спільний чат.` });
+          changed = true;
+          showPopupNotification("✅ Чат схвалено", `${contact.name} підтвердив(-ла) спільний чат!`, "Відкрити чат", () => {
+            state.profile.activeChatId = contact.id;
+            switchTab("messenger");
+          }, "messenger");
+        }
+      } else if (packet.type === "chat_message") {
+        let contact = state.profile.contacts.find(c => c.code === packet.fromCode);
+        if (!contact) {
+          const autoId = "auto_" + Date.now();
+          contact = { id: autoId, name: packet.fromName || packet.fromCode, role: "Рідні", code: packet.fromCode, status: "accepted" };
+          state.profile.contacts.push(contact);
+          state.profile.chats[autoId] = [];
+        }
+        if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
+        state.profile.chats[contact.id].push({ sender: "in", text: packet.text });
+        changed = true;
+        showPopupNotification(
+          `📩 Повідомлення від ${contact.name}`,
+          packet.text,
+          "Відкрити чат",
+          () => { state.profile.activeChatId = contact.id; switchTab("messenger"); },
+          "messenger"
+        );
+      }
+      return changed;
     }
 
     async function pollBuiltinCloudInbox() {
       const myCode = (state.profile.personalCode || "").trim().toUpperCase();
       if (!myCode) return;
       const topic = getTopicForCode(myCode);
+      let anyReachable = false;
+      let anyChanged = false;
 
-      try {
-        const url = `${BUILTIN_CLOUD_RELAY_BASE}/${encodeURIComponent(topic)}/json?poll=1&since=${lastRelayTimestamp}`;
-        const res = await fetch(url);
-        if (!res.ok) return;
+      for (const base of CLOUD_RELAY_BASES) {
+        try {
+          const url = `${base}/${encodeURIComponent(topic)}/json?poll=1&since=${lastRelayTimestamp}`;
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          anyReachable = true;
+          const rawText = await res.text();
+          if (!rawText.trim()) continue;
 
-        document.getElementById("cloudSyncStatusPill").textContent = "Вбудована хмара: підключено";
-        const rawText = await res.text();
-        if (!rawText.trim()) return;
-
-        let changed = false;
-        const lines = rawText.trim().split("\n");
-        for (const line of lines) {
-          let wrapper;
-          try { wrapper = JSON.parse(line); } catch { continue; }
-          if (!wrapper || !wrapper.id || seenRelayIds.has(wrapper.id)) continue;
-          seenRelayIds.add(wrapper.id);
-          if (wrapper.time && wrapper.time > lastRelayTimestamp) lastRelayTimestamp = wrapper.time;
-          if (wrapper.event !== "message" || !wrapper.message) continue;
-
-          let packet;
-          try { packet = JSON.parse(wrapper.message); } catch { continue; }
-          if (!packet || packet.fromCode === myCode) continue;
-
-          if (packet.type === "chat_request") {
-            const exists = (state.profile.incomingRequests || []).some(
-              r => r.fromCode === packet.fromCode && r.status === "pending"
-            );
-            if (!exists) {
-              state.profile.incomingRequests.push({
-                id: "req_" + wrapper.id,
-                fromCode: packet.fromCode,
-                fromName: packet.fromName || packet.fromCode,
-                role: packet.role || "Рідні",
-                status: "pending"
-              });
-              changed = true;
-              showPopupNotification(
-                "💬 Запит на спільний чат",
-                `Користувач ${packet.fromName || packet.fromCode} (${packet.fromCode}) надіслав запит на спільний чат.`,
-                "Прийняти / Відкрити",
-                () => switchTab("messenger")
-              );
+          const lines = rawText.trim().split("\n");
+          for (const line of lines) {
+            let wrapper;
+            try { wrapper = JSON.parse(line); } catch { continue; }
+            if (wrapper.time && wrapper.time > lastRelayTimestamp) lastRelayTimestamp = wrapper.time;
+            if (wrapper.event !== "message" || !wrapper.message) continue;
+            let packet;
+            try { packet = JSON.parse(wrapper.message); } catch { continue; }
+            if (handleIncomingPacketObject(packet, wrapper.id || wrapper.message)) {
+              anyChanged = true;
             }
-          } else if (packet.type === "request_accepted") {
-            const contact = state.profile.contacts.find(c => c.code === packet.fromCode);
-            if (contact && contact.status !== "accepted") {
-              contact.status = "accepted";
-              if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
-              state.profile.chats[contact.id].push({
-                sender: "in",
-                text: `${contact.name} схвалив(-ла) спільний чат.`
-              });
-              changed = true;
-              showPopupNotification("✅ Чат схвалено", `${contact.name} підтвердив(-ла) спільний чат!`);
-            }
-          } else if (packet.type === "chat_message") {
-            let contact = state.profile.contacts.find(c => c.code === packet.fromCode);
-            if (!contact) {
-              const autoId = "auto_" + Date.now();
-              contact = {
-                id: autoId,
-                name: packet.fromName || packet.fromCode,
-                role: "Рідні",
-                code: packet.fromCode,
-                status: "accepted"
-              };
-              state.profile.contacts.push(contact);
-              state.profile.chats[autoId] = [];
-            }
-            if (!state.profile.chats[contact.id]) state.profile.chats[contact.id] = [];
-            state.profile.chats[contact.id].push({ sender: "in", text: packet.text });
-            changed = true;
-            showPopupNotification(
-              `📩 Повідомлення від ${contact.name}`,
-              packet.text,
-              "Відкрити чат",
-              () => {
-                state.profile.activeChatId = contact.id;
-                switchTab("messenger");
-              }
-            );
           }
-        }
+        } catch {}
+      }
 
-        if (changed) {
-          saveState();
-          renderMessenger();
-        }
-      } catch {
-        document.getElementById("cloudSyncStatusPill").textContent = "Вбудована хмара: перепідключення...";
+      document.getElementById("cloudSyncStatusPill").textContent = anyReachable
+        ? "Хмарний канал: підключено"
+        : "Хмарний канал: перевірка зв'язку...";
+
+      if (anyChanged) {
+        saveState();
+        renderMessenger();
       }
     }
 
     function startBuiltinCloudListener() {
       clearInterval(cloudPollTimer);
       pollBuiltinCloudInbox();
-      cloudPollTimer = setInterval(pollBuiltinCloudInbox, 3500);
+      cloudPollTimer = setInterval(pollBuiltinCloudInbox, 3000);
     }
 
-    // --- МОВА ТА ТЕМА ---
+    // --- РОЗУМНІШИЙ КОНТЕКСТНИЙ ШІ-АСИСТЕНТ ---
+    function generateSmartAiReply(rawText) {
+      const q = rawText.toLowerCase().trim();
+      const lastScan = state.profile.scans[0];
+
+      // 1. Явні жарти, фізіологічний гумор або несерйозні формулювання на кшталт "пукнув" чи "відрізав палець"
+      const isJokeOrHumor = /(жарт|шутк|прикол|смішн|мем|пукнув|пердн|відрізав палець|палець відвалився|помер від)/i.test(q);
+      if (isJokeOrHumor) {
+        if (/відрізав|кров|травм|перелом|опік/i.test(q) && !/жарт|шутк/i.test(q)) {
+          return "Якщо це не жарт, а реальна травма чи кровотеча — негайно зверніться за невідкладною медичною допомогою або зателефонуйте 103.";
+        }
+        return "Зрозумів гумор 😄 Це абсолютно нормальні побутові й жартівливі репліки, вони не є медичним діагнозом. Якщо хочеш — можемо перейти до спокійної розмови, дихання чи перевірки стану без зайвої драматизації.";
+      }
+
+      // 2. Реальні сигнали болю, запаморочення або погіршення самопочуття
+      const hasRealDistress = /(болить|біль|тисне в грудях|запамороч|не вистачає повітря|онімів|оніміл|темніє в очах|сильний спазм|погано стало)/i.test(q);
+      if (hasRealDistress) {
+        return `Почув тебе. При вираженому болю, тиску в грудях чи різкому погіршенні стану варто зупинитися, сісти в комфортне положення й за потреби звернутися до лікаря або у швидку (103). Зараз можемо відкрити режим відпочинку та повільного дихання 4–6 секунд.`;
+      }
+
+      // 3. Запити про дихання, стрес, тривогу або втому
+      const wantsCalm = /(стрес|тривог|хвилю|дих|заспок|втом|виснаж|спати|розслаб)/i.test(q);
+      if (wantsCalm) {
+        return "Спробуймо м'який цикл: вдих через ніс на 4 секунди, спокійний видих на 6 секунд, плечі опущені вниз. Також у вкладці «Аудіорелакс» можна запустити таймер та частоту 432 Гц або звуки природи.";
+      }
+
+      // 4. Запити про результати сканування, капіляри або тонус
+      const asksScan = /(скан|капіляр|тонус|біо-вік|спазм|результат|показник)/i.test(q);
+      if (asksScan) {
+        if (!lastScan) {
+          return "У вас ще немає збережених сканувань на цьому пристрої. Перейдіть у вкладку «Сканування», зафіксуйте лінзу та палець і запустіть 30-секундний аналіз.";
+        }
+        return `Останнє локальне вимірювання (${lastScan.timestamp}): тонус капілярів ${lastScan.tone}%, судинний біо-вік ${lastScan.bioAge} р., спазм «${lastScan.spasm}». Це превентивна оцінка самоконтролю, яка допомагає вчасно помітити втому чи перенапруження.`;
+      }
+
+      // 5. Питання про лікарні чи запис
+      const asksClinics = /(лікарн|клінік|лікар|кардіолог|узд|запис)/i.test(q);
+      if (asksClinics) {
+        return "У вкладці «Лікарні України» можна обрати місто, спеціалізацію, вид установи та наявність попереднього запису, а також скопіювати ваш локальний звіт для прийому.";
+      }
+
+      // 6. Привітання та живий діалог
+      const isGreeting = /^(привіт|вітаю|добрий день|добрий вечір|доброго ранку|hi|hello|як справи|як ти)/i.test(q);
+      if (isGreeting) {
+        const namePart = state.profile.fullName ? `, ${state.profile.fullName}` : "";
+        return `Привіт${namePart}! Я поруч. Можемо розібрати останні показники, підібрати техніку відновлення або просто поговорити про те, як минув день.`;
+      }
+
+      // 7. Контекстна відповідь на довільне запитання чи думку
+      return `Почув твоє повідомлення: «${rawText}». Якщо хочеш — уточни, що саме зараз важливіше: розібрати самопочуття, зробити паузу відновлення, подивитися показники чи просто продовжити розмову.`;
+    }
+
+    // --- МОВА, ГОЛОС ТА ТЕМА ---
     function applyLanguageAndTheme() {
       document.body.setAttribute("data-theme", state.settings.theme || "burgundy");
       document.getElementById("themeSelect").value = state.settings.theme;
       document.getElementById("langSelect").value = state.settings.lang;
+      document.getElementById("chkVoiceAssistEnabled").checked = !!state.settings.voiceEnabled;
       document.getElementById("chkTrackingReminder").checked = !!state.settings.trackingReminderEnabled;
       document.getElementById("reminderIntervalSec").value = String(state.settings.reminderIntervalSec || 3600);
+
+      const voiceBtn = document.getElementById("btnToggleVoice");
+      if (voiceBtn) {
+        voiceBtn.setAttribute("aria-pressed", String(!!state.settings.voiceEnabled));
+        voiceBtn.textContent = state.settings.voiceEnabled ? "🔊 Голос: УВІМК" : "🔇 Голос: ВИМК";
+      }
 
       const pack = I18N[state.settings.lang] || I18N.uk;
       Object.keys(pack.nav).forEach(k => {
@@ -1635,17 +1804,23 @@
         sec.style.display = sec.id === "tab-" + tabName ? "block" : "none";
       });
       renderAll();
+      const label = (I18N[state.settings.lang]?.nav?.[tabName]) || tabName;
+      speakText(`Розділ ${label}`);
     }
 
     // --- СКАНУВАННЯ ---
     function updateGatekeeper() {
-      const ready = document.getElementById("chkLensFixed").checked && document.getElementById("chkFingerFocus").checked;
+      const c1 = document.getElementById("chkLensFixed").checked;
+      const c2 = document.getElementById("chkFingerFocus").checked;
+      const ready = c1 && c2;
       document.getElementById("btnStartScan").disabled = !ready;
       const badge = document.getElementById("gatekeeperStatus");
       if (ready) {
         badge.textContent = "Умови виконано — доступ відкрито";
         badge.style.borderColor = "var(--ok)";
         document.getElementById("scanPhaseText").textContent = "Фаза: Готово до запуску 30-с аналізу";
+        playCueTone(740, 120);
+        speakText("Обидві умови виконано. Можна запускати 30-секундний аналіз.");
       } else {
         badge.textContent = "Умови не виконано";
         badge.style.borderColor = "var(--warn)";
@@ -1663,6 +1838,7 @@
         video.style.display = "none";
         placeholder.style.display = "block";
         btn.textContent = "Увімкнути камеру";
+        speakText("Камеру вимкнено");
         return;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -1675,6 +1851,7 @@
         video.style.display = "block";
         placeholder.style.display = "none";
         btn.textContent = "Вимкнути камеру";
+        speakText("Камеру увімкнено");
       } catch {
         showToast("Не вдалося увімкнути камеру.");
       }
@@ -1715,6 +1892,8 @@
       document.getElementById("btnResultDiag").onclick = () => switchTab("diagnostics");
       document.getElementById("btnResultClinics").onclick = () => switchTab("clinics");
 
+      speakText(`Аналіз завершено. Тонус ${entry.tone} відсотків, біо-вік ${entry.bioAge} років, спазм: ${entry.spasm}.`, true);
+
       if (entry.tone < 55 || entry.spasm === "Критичний") {
         triggerCriticalAlertToDoctors(entry);
         openRestModal(`Критичне відхилення (тонус ${entry.tone}%, спазм "${entry.spasm}"). Зафіксовано алерт для лікаря та відкрито режим відпочинку.`);
@@ -1736,13 +1915,16 @@
       let sec = 0;
       document.getElementById("btnStartScan").disabled = true;
       document.getElementById("scanPhaseText").textContent = "Фаза: Виконується аналіз сигналу...";
+      speakText("Запущено 30-секундний аналіз. Тримайте палець нерухомо.");
       scanInterval = setInterval(() => {
         sec += 1;
         document.getElementById("scanProgressBar").style.width = Math.min(100, Math.round((sec / totalSec) * 100)) + "%";
         document.getElementById("scanTimerText").textContent = `${sec} / ${totalSec} с`;
+        if (sec % 10 === 0 && sec < totalSec) playCueTone(580, 90);
         if (sec >= totalSec) {
           clearInterval(scanInterval);
           scanInterval = null;
+          playCueTone(880, 180);
           updateGatekeeper();
           document.getElementById("scanPhaseText").textContent = "Фаза: Аналіз завершено";
           recordScan(evaluateScanMetrics(null));
@@ -1753,35 +1935,77 @@
     function openRestModal(reason) {
       document.getElementById("restReasonText").textContent = reason;
       document.getElementById("restOverlay").classList.remove("hidden");
+      speakText(`Режим відпочинку. ${reason} Опустіть плечі вниз, розслабте шию та розкрийте кисті.`);
     }
 
-    // --- ІГРИ ---
-    const SUDOKU_PUZZLE = [[1,0,3,0],[0,4,0,2],[2,0,4,0],[0,3,0,1]];
-    const SUDOKU_SOLUTION = [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
-
+    // --- СЕРІЯ З 3 РІВНІВ СУДОКУ 4x4 + ІНШІ ІГРИ ---
     function renderSudoku() {
+      const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length;
+      const lvl = SUDOKU_LEVELS[idx];
+      const solvedSet = new Set(state.sudokuSolvedLevels || []);
+
+      document.getElementById("sudokuLevelBadge").textContent = `Рівень ${idx + 1} / ${SUDOKU_LEVELS.length}`;
+      document.getElementById("sudokuCompletedSummary").textContent = `Пройдено дошок: ${solvedSet.size} / ${SUDOKU_LEVELS.length}`;
+
       const board = document.getElementById("sudokuBoard");
       board.innerHTML = "";
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
           const inp = document.createElement("input");
-          inp.type = "text"; inp.maxLength = 1; inp.className = "sudoku-cell";
-          inp.dataset.r = r; inp.dataset.c = c;
-          if (SUDOKU_PUZZLE[r][c] !== 0) { inp.value = SUDOKU_PUZZLE[r][c]; inp.disabled = true; inp.classList.add("fixed"); }
+          inp.type = "text";
+          inp.maxLength = 1;
+          inp.className = "sudoku-cell";
+          inp.dataset.r = r;
+          inp.dataset.c = c;
+          inp.setAttribute("aria-label", `Рядок ${r + 1}, стовпець ${c + 1}`);
+          if (lvl.puzzle[r][c] !== 0) {
+            inp.value = lvl.puzzle[r][c];
+            inp.disabled = true;
+            inp.classList.add("fixed");
+          }
           board.appendChild(inp);
         }
       }
     }
 
     function checkSudoku() {
+      const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length;
+      const lvl = SUDOKU_LEVELS[idx];
       const inputs = document.querySelectorAll(".sudoku-cell");
       let filled = true, ok = true;
       inputs.forEach(inp => {
         const val = Number(inp.value);
         if (!val) filled = false;
-        if (val !== SUDOKU_SOLUTION[Number(inp.dataset.r)][Number(inp.dataset.c)]) ok = false;
+        if (val !== lvl.solution[Number(inp.dataset.r)][Number(inp.dataset.c)]) ok = false;
       });
-      document.getElementById("sudokuFeedback").textContent = !filled ? "Заповніть усі клітинки цифрами 1–4." : ok ? "Чудово! Судоку розв'язано правильно." : "Є невідповідність — перевірте рядки та стовпці.";
+
+      const fb = document.getElementById("sudokuFeedback");
+      if (!filled) {
+        fb.textContent = "Заповніть усі клітинки цифрами 1–4.";
+        speakText("Заповніть усі клітинки цифрами від 1 до 4.");
+        return;
+      }
+      if (!ok) {
+        fb.textContent = "Є невідповідність — перевірте рядки та стовпці.";
+        speakText("Є невідповідність. Перевірте рядки та стовпці.");
+        return;
+      }
+
+      if (!Array.isArray(state.sudokuSolvedLevels)) state.sudokuSolvedLevels = [];
+      if (!state.sudokuSolvedLevels.includes(idx)) state.sudokuSolvedLevels.push(idx);
+
+      if (state.sudokuSolvedLevels.length >= SUDOKU_LEVELS.length) {
+        fb.textContent = "🎉 Вітаємо! Ви пройшли всі 3 судоку та відкрили нагороду в розділі «Нагороди»!";
+        speakText("Вітаємо! Ви пройшли всі 3 судоку та відкрили спеціальну нагороду.");
+      } else {
+        const nextIdx = (idx + 1) % SUDOKU_LEVELS.length;
+        state.sudokuLevelIndex = nextIdx;
+        fb.textContent = `✅ Рівень ${idx + 1} розв'язано! Переходимо до рівня ${nextIdx + 1}.`;
+        speakText(`Рівень ${idx + 1} розв'язано. Переходимо до рівня ${nextIdx + 1}.`);
+        renderSudoku();
+      }
+      saveState();
+      renderProgressAndRewards();
     }
 
     function renderOddGame() {
@@ -1795,9 +2019,13 @@
         const btn = document.createElement("button");
         btn.className = "ghost"; btn.textContent = label;
         btn.onclick = () => {
+          const msg = idx === round.oddIndex
+            ? `Правильно! ${round.explain}`
+            : `Спробуйте ще: цей варіант не є зайвим. ${round.explain}`;
           exp.innerHTML = idx === round.oddIndex
             ? `✅ <strong>Правильно!</strong> ${escapeHtml(round.explain)}`
             : `💡 <strong>Спробуйте ще:</strong> цей варіант не є зайвим. ${escapeHtml(round.explain)}`;
+          speakText(msg);
         };
         row.appendChild(btn);
       });
@@ -1809,21 +2037,25 @@
       document.getElementById("btnTapRhythm").disabled = false;
       document.getElementById("rhythmScoreText").textContent = "Влучень: 0 / 8";
       document.getElementById("rhythmStatusText").textContent = "Слухайте пульсацію...";
+      speakText("Старт ритму. Натискайте У ритм на кожен звуковий сигнал.");
       const orb = document.getElementById("rhythmOrb");
       rhythmTimer = setInterval(() => {
         rhythmBeatCount += 1;
+        playCueTone(520, 110);
         orb.classList.add("beat-active"); rhythmCanTap = true;
         setTimeout(() => { orb.classList.remove("beat-active"); rhythmCanTap = false; }, 380);
         if (rhythmBeatCount >= 8) {
           clearInterval(rhythmTimer); rhythmTimer = null;
           document.getElementById("btnTapRhythm").disabled = true;
-          document.getElementById("rhythmStatusText").textContent = `Раунд завершено! Точність: ${rhythmHits} з 8 тактів.`;
+          const summary = `Раунд завершено! Точність: ${rhythmHits} з 8 тактів.`;
+          document.getElementById("rhythmStatusText").textContent = summary;
+          speakText(summary);
         }
       }, 750);
     }
 
     function tapRhythmBeat() {
-      if (!rhythmCanTap) { document.getElementById("rhythmStatusText").textContent = "Трохи повз такт — натисніть саме під час пульсації кола."; return; }
+      if (!rhythmCanTap) { document.getElementById("rhythmStatusText").textContent = "Трохи повз такт — натисніть саме під час сигналу."; return; }
       rhythmCanTap = false; rhythmHits += 1;
       document.getElementById("rhythmScoreText").textContent = `Влучень: ${rhythmHits} / 8`;
       document.getElementById("rhythmStatusText").textContent = "У ритмі!";
@@ -1908,7 +2140,7 @@
       document.getElementById("forecastResultText").textContent = `Модель прогнозу за ${m} міс.: орієнтовна зміна біо-віку на ${-(m * 0.35).toFixed(1)} р.`;
     }
 
-    // --- ДОВІДНИК ЛІКАРЕНЬ УКРАЇНИ ---
+    // --- ЛІКАРНІ УКРАЇНИ ---
     function initClinicCities() {
       const select = document.getElementById("clinicCitySelect");
       if (select.options.length > 0) return;
@@ -1935,33 +2167,37 @@
         : `CapillaryVision Pulse — локальний звіт самоконтролю (${prof.fullName || "Користувач"}): вимірювання ще не проводилися.`;
     }
 
-    function renderClinics() {
+    function renderClinics(announceCount = false) {
       initClinicCities();
       const city = document.getElementById("clinicCitySelect").value;
       const spec = document.getElementById("clinicSpecSelect").value;
+      const ownership = document.getElementById("clinicOwnershipSelect").value;
+      const booking = document.getElementById("clinicBookingSelect").value;
       const sortBy = document.getElementById("clinicSortSelect").value;
-      const onlyPublic = document.getElementById("chkClinicOnlyPublic").checked;
-      const onlyOnline = document.getElementById("chkClinicOnlineBooking").checked;
 
       let list = UKRAINE_CLINICS.filter(c => {
         if (city !== "all" && c.city !== city) return false;
         if (spec !== "all" && !c.specs.includes(spec)) return false;
-        if (onlyPublic && c.ownership !== "public") return false;
-        if (onlyOnline && !c.onlineBooking) return false;
+        if (ownership !== "all" && c.ownership !== ownership) return false;
+        if (booking === "yes" && !c.onlineBooking) return false;
+        if (booking === "no" && c.onlineBooking) return false;
         return true;
       });
 
       list.sort((a, b) => {
         if (sortBy === "level") return b.levelScore - a.levelScore || b.specs.length - a.specs.length;
-        if (sortBy === "online") return Number(b.onlineBooking) - Number(a.onlineBooking) || b.specs.length - a.specs.length;
+        if (sortBy === "online") return Number(b.onlineBooking) - Number(a.onlineBooking) || b.levelScore - a.levelScore;
         return b.specs.length - a.specs.length || b.levelScore - a.levelScore;
       });
+
+      document.getElementById("clinicsCriteriaSummary").textContent = `Знайдено закладів за критеріями: ${list.length}`;
+      if (announceCount) speakText(`Знайдено закладів за всіма критеріями: ${list.length}.`);
 
       const container = document.getElementById("clinicsList");
       container.innerHTML = "";
 
       if (!list.length) {
-        container.innerHTML = `<div class="card muted">За обраними критеріями закладів у цьому місті не знайдено — спробуйте змінити спеціалізацію або фільтри.</div>`;
+        container.innerHTML = `<div class="card muted">За обраними критеріями закладів не знайдено — спробуйте змінити місто, спеціалізацію або вид установи.</div>`;
         return;
       }
 
@@ -2033,7 +2269,13 @@
             <button class="danger btn-del">Видалити</button>
           </div>
         `;
-        card.querySelector(".btn-inc").onclick = () => { h.count += 1; saveState(); renderHabits(); renderProgressAndRewards(); };
+        card.querySelector(".btn-inc").onclick = () => {
+          h.count += 1;
+          saveState();
+          renderHabits();
+          renderProgressAndRewards();
+          speakText(`Звичка ${h.title}: ${h.count} разів.`);
+        };
         card.querySelector(".btn-del").onclick = () => { state.profile.habits = habits.filter(x => x.id !== h.id); saveState(); renderHabits(); };
         grid.appendChild(card);
       });
@@ -2044,7 +2286,8 @@
       const now = new Date();
       const target = new Date(now.getFullYear(), now.getMonth() + state.calendarMonthOffset, 1);
       const year = target.getFullYear(), month = target.getMonth();
-      document.getElementById("calendarMonthTitle").textContent = target.toLocaleDateString("uk-UA", { month: "long", year: "numeric" });
+      const monthLabel = target.toLocaleDateString("uk-UA", { month: "long", year: "numeric" });
+      document.getElementById("calendarMonthTitle").textContent = monthLabel;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
@@ -2052,24 +2295,33 @@
         const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         const dayScans = prof.scans.filter(s => s.dateISO === iso);
         let cls = "";
+        let statusName = "без записів";
         if (dayScans.length) {
           const minTone = Math.min(...dayScans.map(s => s.tone));
           const hasCrit = dayScans.some(s => s.tone < 55 || s.spasm === "Критичний");
-          cls = hasCrit ? "st-crit" : minTone < 75 ? "st-warn" : "st-ok";
+          if (hasCrit) { cls = "st-crit"; statusName = "критичний сигнал"; }
+          else if (minTone < 75) { cls = "st-warn"; statusName = "підвищений тонус"; }
+          else { cls = "st-ok"; statusName = "норма"; }
         } else if (prof.tasks.some(t => t.done) && d === now.getDate() && month === now.getMonth()) {
           cls = "st-info";
+          statusName = "активність";
         }
-        const btn = document.createElement("button"); btn.className = `cal-day ${cls}`; btn.textContent = d;
+        const btn = document.createElement("button");
+        btn.className = `cal-day ${cls}`;
+        btn.textContent = d;
+        btn.setAttribute("aria-label", `${d} ${monthLabel}, статус: ${statusName}`);
         btn.onclick = () => {
-          document.getElementById("calendarDayDetails").innerHTML = dayScans.length
-            ? `<strong>${iso}:</strong> Сканувань: ${dayScans.length}. Останній тонус: <strong>${dayScans[0].tone}%</strong>, спазм: <strong>${dayScans[0].spasm}</strong>.`
-            : `<strong>${iso}:</strong> Сканувань цього дня не було.`;
+          const detail = dayScans.length
+            ? `${iso}: Сканувань ${dayScans.length}. Останній тонус ${dayScans[0].tone}%, спазм ${dayScans[0].spasm}.`
+            : `${iso}: Сканувань цього дня не було, статус: ${statusName}.`;
+          document.getElementById("calendarDayDetails").innerHTML = `<strong>${escapeHtml(detail)}</strong>`;
+          speakText(detail);
         };
         grid.appendChild(btn);
       }
     }
 
-    // --- АУДІОРЕЛАКС ---
+    // --- АУДІОРЕЛАКС З РІЗНИМИ ЗВУКАМИ ПРИРОДИ ---
     function ensureAudioCtx() {
       if (!toneCtx) { const AC = window.AudioContext || window.webkitAudioContext; toneCtx = new AC(); }
       if (toneCtx.state === "suspended") toneCtx.resume();
@@ -2079,31 +2331,104 @@
       ensureAudioCtx();
       const btn = document.getElementById("btnToggleTone");
       if (toneOsc) { toneOsc.stop(); toneOsc.disconnect(); toneOsc = null; btn.textContent = "Увімкнути частоту"; return; }
+      const freq = Number(document.getElementById("freqSelect").value);
       toneOsc = toneCtx.createOscillator(); toneGain = toneCtx.createGain();
-      toneOsc.type = "sine"; toneOsc.frequency.value = Number(document.getElementById("freqSelect").value);
+      toneOsc.type = "sine"; toneOsc.frequency.value = freq;
       toneGain.gain.value = (Number(document.getElementById("toneVolume").value) / 100) * 0.15;
       toneOsc.connect(toneGain); toneGain.connect(toneCtx.destination); toneOsc.start();
       btn.textContent = "Вимкнути частоту";
+      speakText(`Увімкнено частоту ${freq} герц`);
     }
 
     function toggleNature() {
       ensureAudioCtx();
       const btn = document.getElementById("btnToggleNature");
-      if (natureSource) { natureSource.stop(); natureSource.disconnect(); natureSource = null; btn.textContent = "Увімкнути природу"; return; }
-      const len = toneCtx.sampleRate * 2;
+      if (natureSource) {
+        clearInterval(natureModTimer);
+        natureSource.stop(); natureSource.disconnect(); natureSource = null;
+        btn.textContent = "Увімкнути природу";
+        return;
+      }
+      const kind = document.getElementById("natureSelect").value;
+      const len = toneCtx.sampleRate * 3;
       const buf = toneCtx.createBuffer(1, len, toneCtx.sampleRate);
       const ch = buf.getChannelData(0);
-      let last = 0;
-      for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; ch[i] = ((last + 0.02 * w) / 1.02) * 1.8; last = ch[i] / 1.8; }
-      natureSource = toneCtx.createBufferSource(); natureSource.buffer = buf; natureSource.loop = true;
-      const filter = toneCtx.createBiquadFilter(); const kind = document.getElementById("natureSelect").value;
-      filter.type = "lowpass"; filter.frequency.value = kind === "rain" ? 1200 : kind === "waves" ? 550 : 800;
-      natureGain = toneCtx.createGain(); natureGain.gain.value = 0.08;
-      natureSource.connect(filter); filter.connect(natureGain); natureGain.connect(toneCtx.destination); natureSource.start();
+
+      if (kind === "rain") {
+        // М'який дощ: дрібні випадкові імпульси крапель поверх легкого шуму
+        let pink = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          pink = (pink + 0.04 * w) / 1.04;
+          const drop = Math.random() > 0.9965 ? (Math.random() * 2 - 1) * 0.75 : 0;
+          ch[i] = pink * 0.7 + drop;
+        }
+      } else if (kind === "waves") {
+        // Морські хвилі: повільна періодична огинаюча прибою (~0.16 Гц)
+        let brown = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          brown = (brown + 0.02 * w) / 1.02;
+          const t = i / toneCtx.sampleRate;
+          const swell = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * 0.16 * t), 2);
+          ch[i] = brown * 2.2 * swell;
+        }
+      } else {
+        // Тихий вітер у кронах: плавні повільні пориви повітря (~0.24 Гц)
+        let air = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          air = (air + 0.06 * w) / 1.06;
+          const t = i / toneCtx.sampleRate;
+          const gust = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.24 * t - 0.8));
+          ch[i] = air * 1.4 * gust;
+        }
+      }
+
+      natureSource = toneCtx.createBufferSource();
+      natureSource.buffer = buf;
+      natureSource.loop = true;
+
+      const filter = toneCtx.createBiquadFilter();
+      natureGain = toneCtx.createGain();
+
+      if (kind === "rain") {
+        filter.type = "bandpass";
+        filter.frequency.value = 1800;
+        filter.Q.value = 0.7;
+        natureGain.gain.value = 0.11;
+      } else if (kind === "waves") {
+        filter.type = "lowpass";
+        filter.frequency.value = 420;
+        natureGain.gain.value = 0.16;
+        natureModTimer = setInterval(() => {
+          if (filter && toneCtx) {
+            filter.frequency.setTargetAtTime(320 + Math.random() * 340, toneCtx.currentTime, 0.8);
+          }
+        }, 1600);
+      } else {
+        filter.type = "bandpass";
+        filter.frequency.value = 680;
+        filter.Q.value = 1.6;
+        natureGain.gain.value = 0.12;
+        natureModTimer = setInterval(() => {
+          if (filter && toneCtx) {
+            filter.frequency.setTargetAtTime(520 + Math.random() * 420, toneCtx.currentTime, 0.7);
+          }
+        }, 1300);
+      }
+
+      natureSource.connect(filter);
+      filter.connect(natureGain);
+      natureGain.connect(toneCtx.destination);
+      natureSource.start();
       btn.textContent = "Вимкнути природу";
+      const spokenName = kind === "rain" ? "М'який дощ" : kind === "waves" ? "Морські хвилі" : "Тихий вітер у кронах";
+      speakText(`Увімкнено звук: ${spokenName}`);
     }
 
     function stopAllAudio() {
+      clearInterval(natureModTimer);
       if (toneOsc) { try { toneOsc.stop(); } catch {} toneOsc = null; document.getElementById("btnToggleTone").textContent = "Увімкнути частоту"; }
       if (natureSource) { try { natureSource.stop(); } catch {} natureSource = null; document.getElementById("btnToggleNature").textContent = "Увімкнути природу"; }
       clearInterval(relaxCountdown);
@@ -2111,9 +2436,11 @@
     }
 
     function startRelaxTimer() {
+      const mins = Number(document.getElementById("relaxTimerMinutes").value);
       stopAllAudio();
-      let left = Number(document.getElementById("relaxTimerMinutes").value) * 60;
+      let left = mins * 60;
       const disp = document.getElementById("relaxTimerDisplay");
+      speakText(`Запущено таймер релаксації на ${mins} хв.`);
       const tick = () => {
         disp.textContent = `Залишилось: ${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
         if (left <= 0) { clearInterval(relaxCountdown); stopAllAudio(); showToast("Сеанс релаксації завершено."); }
@@ -2189,7 +2516,7 @@
           sender: "out",
           text: sent
             ? `Запит на спільний чат надіслано для коду ${rawCode}. Очікуємо схвалення на другому пристрої.`
-            : `Запит створено для коду ${rawCode}. Перевірте інтернет-з'єднання для доставки.`
+            : `Запит збережено для коду ${rawCode}. Перевірте інтернет-з'єднання для доставки.`
         }
       ];
       prof.activeChatId = id;
@@ -2244,13 +2571,9 @@
       prof.chats[contact.id].push({ sender: "out", text });
 
       if (contact.id === "c_ai") {
-        const last = prof.scans[0];
-        prof.chats[contact.id].push({
-          sender: "in",
-          text: last
-            ? `Останній локальний показник: тонус ${last.tone}%, спазм "${last.spasm}". За потреби увімкніть режим відпочинку, аудіорелакс або перегляньте профільні медичні заклади у вкладці «Лікарні України».`
-            : "Зробіть короткий скринінг, щоб я міг спиратися на актуальні локальні дані."
-        });
+        const reply = generateSmartAiReply(text);
+        prof.chats[contact.id].push({ sender: "in", text: reply });
+        speakText(reply);
       } else if (contact.code) {
         const ok = await sendCloudPacket(contact.code, {
           type: "chat_message",
@@ -2259,7 +2582,7 @@
           text
         });
         if (!ok) {
-          showToast("Не вдалося доставити повідомлення — перевірте підключення до інтернету.");
+          showToast("Не вдалося доставити повідомлення — перевірте інтернет-з'єднання.");
         }
       }
 
@@ -2274,7 +2597,7 @@
       const pending = (prof.incomingRequests || []).filter(r => r.status === "pending");
       reqBox.innerHTML = "";
       if (pending.length) {
-        reqBox.innerHTML = "<strong>Вхідні запити на спільний чат</strong>";
+        reqBox.innerHTML = "<strong>Вхідні запити на встановлення чату</strong>";
         pending.forEach(r => {
           const row = document.createElement("div");
           row.className = "card row mt-12";
@@ -2309,7 +2632,7 @@
         if (c.id !== "c_ai") {
           const delBtn = document.createElement("button");
           delBtn.className = "danger contact-del-btn";
-          delBtn.title = "Видалити контакт і чат";
+          delBtn.setAttribute("aria-label", `Видалити контакт ${c.name}`);
           delBtn.textContent = "✕";
           delBtn.onclick = (e) => {
             e.stopPropagation();
@@ -2325,7 +2648,7 @@
       document.getElementById("activeChatTitle").textContent = active ? `${active.name} · ${active.role}` : "ШІ-асистент";
       document.getElementById("activeChatStatus").textContent = active && active.code && active.id !== "c_ai"
         ? `Код: ${active.code} · Статус: ${active.status === "pending_approval" ? "Очікує схвалення" : "Активний"}`
-        : "Базовий локальний асистент";
+        : "Контекстний ШІ-асистент";
 
       const delHeaderBtn = document.getElementById("btnDeleteActiveChat");
       if (active && active.id !== "c_ai") {
@@ -2343,7 +2666,7 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // --- ПРОГРЕС, НАГОРОДИ ТА СУПЕРПРИЗ ЗА 30 ДНІВ ---
+    // --- ПРОГРЕС, НАГОРОДИ ТА СУПЕРПРИЗ ЗА 30 ДНІВ + НАГОРОДА ЗА ВСІ СУДОКУ ---
     function computeStreak(prof) {
       const dates = Array.from(new Set(prof.scans.map(s => s.dateISO))).sort();
       if (!dates.length) return { current: 0, best: 0 };
@@ -2369,7 +2692,6 @@
       document.getElementById("rewardCurrentStreak").textContent = `${streak.current} дн.`;
       document.getElementById("rewardBestStreak").textContent = `${effectiveBest} дн.`;
 
-      // Блок суперпризу за 30 днів стріку
       const prizeBox = document.getElementById("superPrizeBox");
       const unlocked30 = effectiveBest >= 30;
       const pct = Math.min(100, Math.round((effectiveBest / 30) * 100));
@@ -2418,13 +2740,15 @@
         };
       }
 
+      const allSudokuDone = (state.sudokuSolvedLevels || []).length >= SUDOKU_LEVELS.length;
+
       const badges = [
         { emoji: "🩺", title: "Перший скринінг", desc: "Виконано 1 сканування", unlocked: count >= 1 },
+        { emoji: "🧩", title: "Майстер усіх Судоку", desc: "Пройдено всі 3 дошки Судоку 4x4", unlocked: allSudokuDone },
         { emoji: "🔥", title: "Серія 3 дні", desc: "3 дні регулярності", unlocked: effectiveBest >= 3 },
         { emoji: "🌟", title: "Тиждень турботи", desc: "7 днів самоконтролю", unlocked: effectiveBest >= 7 },
         { emoji: "🔑", title: "Захищений зв'язок", desc: "Додано контакт за кодом", unlocked: prof.contacts.length > 1 },
-        { emoji: "🌱", title: "Еко-внесок", desc: "5+ цифрових сеансів", unlocked: count >= 5 },
-        { emoji: "🧘", title: "Звички в дії", desc: "3+ відмітки у трекері звичок", unlocked: prof.habits.some(h => h.count >= 3) }
+        { emoji: "🌱", title: "Еко-внесок", desc: "5+ цифрових сеансів", unlocked: count >= 5 }
       ];
 
       const grid = document.getElementById("rewardsGrid");
@@ -2482,16 +2806,17 @@
 
     function renderAll() {
       applyLanguageAndTheme();
+      renderNotificationBadgeAndInbox();
       document.getElementById("clinicalFactText").textContent = CLINICAL_FACTS[state.factIndex % CLINICAL_FACTS.length];
       document.querySelectorAll(".mood-card-btn").forEach(btn => btn.classList.toggle("selected", state.profile.mood === btn.dataset.mood));
       document.getElementById("moodExplanationText").textContent = state.profile.mood
         ? `${state.profile.mood}: ${state.profile.moodDesc}`
-        : "Оберіть смайлик, щоб побачити пояснення стану.";
+        : "Оберіть стан, щоб побачити пояснення.";
 
       renderOddGame();
       renderHistory();
       renderDiagnostics();
-      renderClinics();
+      renderClinics(false);
       renderTasks();
       renderHabits();
       renderCalendar();
@@ -2511,6 +2836,7 @@
       saveState();
       document.getElementById("splashOverlay").classList.add("hidden");
       startBuiltinCloudListener();
+      speakText("Ласкаво просимо до CapillaryVision Pulse.");
     };
 
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
@@ -2520,7 +2846,46 @@
       showToast(isIos ? "На iPhone/iPad: Поділитися -> На екран «Додому»." : "У меню браузера натисніть «Встановити додаток» або «Додати на головний екран».");
     };
 
-    document.getElementById("btnEnableNotifications").onclick = requestNotificationPermission;
+    document.getElementById("btnToggleVoice").onclick = () => {
+      state.settings.voiceEnabled = !state.settings.voiceEnabled;
+      saveState();
+      applyLanguageAndTheme();
+      if (state.settings.voiceEnabled) speakText("Голосовий супровід увімкнено.");
+    };
+
+    document.getElementById("chkVoiceAssistEnabled").onchange = e => {
+      state.settings.voiceEnabled = e.target.checked;
+      saveState();
+      applyLanguageAndTheme();
+      if (e.target.checked) speakText("Голосовий супровід увімкнено.");
+    };
+
+    document.getElementById("btnEnableNotifications").onclick = async () => {
+      startBuiltinCloudListener();
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
+      const inbox = document.getElementById("notifInboxCard");
+      const willOpen = !inbox.classList.contains("show");
+      inbox.classList.toggle("show", willOpen);
+      renderNotificationBadgeAndInbox();
+      if (willOpen) {
+        const c = state.unreadNotificationsCount || 0;
+        speakText(c > 0 ? `У вас ${c} непрочитаних сповіщень.` : "Список зібраних сповіщень відкрито.");
+      }
+    };
+
+    document.getElementById("btnMarkAllNotifsRead").onclick = () => {
+      state.unreadNotificationsCount = 0;
+      saveState();
+      renderNotificationBadgeAndInbox();
+      speakText("Лічильник сповіщень очищено.");
+    };
+
+    document.getElementById("btnCloseNotifInbox").onclick = () => {
+      document.getElementById("notifInboxCard").classList.remove("show");
+    };
+
     document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
     document.getElementById("btnQuickProfile").onclick = () => switchTab("settings");
     document.getElementById("btnOpenRestManual").onclick = () => openRestModal("Ручна пауза відновлення для зняття напруги.");
@@ -2537,10 +2902,21 @@
     };
 
     document.querySelectorAll(".mood-card-btn").forEach(btn => {
-      btn.onclick = () => { state.profile.mood = btn.dataset.mood; state.profile.moodDesc = btn.dataset.desc; saveState(); renderAll(); };
+      btn.onclick = () => {
+        state.profile.mood = btn.dataset.mood;
+        state.profile.moodDesc = btn.dataset.desc;
+        saveState();
+        renderAll();
+        speakText(`Обрано стан: ${btn.dataset.mood}. ${btn.dataset.desc}`);
+      };
     });
 
-    document.getElementById("btnNextFact").onclick = () => { state.factIndex += 1; saveState(); renderAll(); };
+    document.getElementById("btnNextFact").onclick = () => {
+      state.factIndex += 1;
+      saveState();
+      renderAll();
+      speakText(CLINICAL_FACTS[state.factIndex % CLINICAL_FACTS.length]);
+    };
 
     document.getElementById("gameSelector").onchange = e => {
       const v = e.target.value;
@@ -2551,6 +2927,13 @@
 
     document.getElementById("btnCheckSudoku").onclick = checkSudoku;
     document.getElementById("btnResetSudoku").onclick = renderSudoku;
+    document.getElementById("btnSwitchSudokuLevel").onclick = () => {
+      state.sudokuLevelIndex = (state.sudokuLevelIndex + 1) % SUDOKU_LEVELS.length;
+      saveState();
+      renderSudoku();
+      speakText(`Перемкнуто на дошку Судоку ${state.sudokuLevelIndex + 1}`);
+    };
+
     document.getElementById("btnNextOddRound").onclick = () => { state.oddIndexRound += 1; saveState(); renderOddGame(); };
     document.getElementById("btnStartRhythm").onclick = startRhythmGame;
     document.getElementById("btnTapRhythm").onclick = tapRhythmBeat;
@@ -2562,12 +2945,14 @@
     document.getElementById("clinicCitySelect").onchange = e => {
       state.settings.selectedCity = e.target.value;
       saveState();
-      renderClinics();
+      renderClinics(false);
     };
-    document.getElementById("clinicSpecSelect").onchange = renderClinics;
-    document.getElementById("clinicSortSelect").onchange = renderClinics;
-    document.getElementById("chkClinicOnlyPublic").onchange = renderClinics;
-    document.getElementById("chkClinicOnlineBooking").onchange = renderClinics;
+    document.getElementById("clinicSpecSelect").onchange = () => renderClinics(false);
+    document.getElementById("clinicOwnershipSelect").onchange = () => renderClinics(false);
+    document.getElementById("clinicBookingSelect").onchange = () => renderClinics(false);
+    document.getElementById("clinicSortSelect").onchange = () => renderClinics(false);
+    document.getElementById("btnSearchClinicsByCriteria").onclick = () => renderClinics(true);
+
     document.getElementById("btnCopyReportForClinic").onclick = () => {
       navigator.clipboard?.writeText(buildFormattedScanReport()).catch(() => {});
       showToast("Локальний звіт скопійовано для прийому в лікаря.");
@@ -2591,18 +2976,21 @@
     document.getElementById("chkTrackingReminder").onchange = e => {
       state.settings.trackingReminderEnabled = e.target.checked;
       saveState(); setupTrackingReminderTimer();
-      showToast(e.target.checked ? "Нагадування про трекінг увімкнено." : "Нагадування про трекінг вимкнено.");
+      showToast(e.target.checked ? "Нагадування про звички увімкнено." : "Нагадування про звички вимкнено.");
     };
     document.getElementById("reminderIntervalSec").onchange = e => {
       state.settings.reminderIntervalSec = Number(e.target.value);
       saveState(); setupTrackingReminderTimer();
     };
     document.getElementById("btnTestReminderNow").onclick = () => {
+      const habits = state.profile.habits || [];
+      const targetHabit = habits.length ? habits[0].title : "Водний баланс дня";
       showPopupNotification(
-        "⏰ Нагадування про трекінг",
-        "Перевірте свої щоденні звички та завдання для підтримки тонусу.",
+        `⏰ Нагадування про звичку: ${targetHabit}`,
+        `Перевірте вашу звичку «${targetHabit}» у трекері звичок.`,
         "Відкрити звички",
-        () => switchTab("habits")
+        () => switchTab("habits"),
+        "habits"
       );
     };
 
@@ -2624,6 +3012,9 @@
 
     document.getElementById("btnSendConnectionRequest").onclick = sendConnectionByCode;
     document.getElementById("btnSendChat").onclick = sendChatMessage;
+    document.getElementById("chatInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") sendChatMessage();
+    });
 
     document.getElementById("btnSendSummaryReport").onclick = async () => {
       const prof = state.profile, cid = prof.activeChatId, last = prof.scans[0];
