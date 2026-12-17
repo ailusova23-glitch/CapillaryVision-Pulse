@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CapillaryPulse" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%239f1239'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 46 C58 28, 134 28, 134 46 L142 112 C145 142, 124 162, 96 162 C68 162, 47 142, 50 112 Z' stroke-width='9' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M96 150 L96 100' stroke-width='7'/%3E%3Cpath d='M96 116 C78 110, 70 94, 72 74' stroke-width='6'/%3E%3Cpath d='M96 108 C114 102, 122 86, 120 66' stroke-width='6'/%3E%3Ccircle cx='96' cy='98' r='6' fill='%23ffd6e0' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%239f1239'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 46 C58 28, 134 28, 134 46 L142 112 C145 142, 124 162, 96 162 C68 162, 47 142, 50 112 Z' stroke-width='9' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M96 150 L96 100' stroke-width='7'/%3E%3Cpath d='M96 116 C78 110, 70 94, 72 74' stroke-width='6'/%3E%3Cpath d='M96 108 C114 102, 122 86, 120 66' stroke-width='6'/%3E%3Ccircle cx='96' cy='98' r='6' fill='%23ffd6e0' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
   <title>CapillaryVision Pulse — HealthTech & DeepTech Ecosystem</title>
   <style>
     :root {
@@ -63,16 +65,18 @@
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
-    button, input, select, textarea { font-family: inherit; color: var(--text-main); }
+    button, input, select, textarea { font-family: inherit; color: var(--text-main); max-width: 100%; }
 
     button {
       cursor: pointer;
@@ -104,6 +108,16 @@
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.94rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      box-sizing: border-box;
+      padding: 0;
+      margin-top: 8px;
     }
 
     input:focus, select:focus, textarea:focus, button:focus-visible, select:focus-visible {
@@ -207,6 +221,7 @@
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
+      max-width: 100%;
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -267,6 +282,7 @@
       grid-template-columns: 245px 1fr;
       gap: 20px;
       max-width: 1440px;
+      width: 100%;
       margin: 0 auto;
       padding: 20px;
     }
@@ -279,6 +295,7 @@
       height: fit-content;
       position: sticky;
       top: 84px;
+      min-width: 0;
     }
 
     .nav-btn {
@@ -296,7 +313,7 @@
     }
 
     .nav-btn.active { background: var(--accent); color: #ffffff; font-weight: 700; }
-    .main-content { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .main-content { display: flex; flex-direction: column; gap: 18px; min-width: 0; max-width: 100%; }
 
     .disclaimer {
       background: rgba(245, 158, 11, 0.14);
@@ -347,15 +364,17 @@
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .panel h2 { margin: 0 0 8px; font-size: 1.35rem; }
     .muted { color: var(--text-muted); font-size: 0.9rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; min-width: 0; max-width: 100%; }
     .metric-val { font-size: 1.5rem; font-weight: 800; margin-top: 6px; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
     .mt-12 { margin-top: 12px; }
     .mt-16 { margin-top: 16px; }
 
@@ -417,7 +436,6 @@
 
     .mood-card-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
 
-    /* Насичені та контрастні кольори календаря самоконтролю */
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
     .cal-day {
       padding: 12px 8px;
@@ -509,16 +527,16 @@
     @media (max-width: 900px) {
       .app-layout, .grid-2, .grid-3, .chat-layout { grid-template-columns: 1fr; }
       .sidebar { position: static; }
+      .panel { padding: 16px; }
     }
   </style>
 </head>
 <body data-theme="burgundy">
 
-  <!-- Живий регіон для скрінрідерів -->
   <div id="ariaLivePolite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="ariaLiveAssertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
 
-  <!-- Стартове вікно з іконкою нігтя та капілярів -->
+  <!-- Стартове вікно -->
   <div id="splashOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
     <div class="splash-box">
       <div class="wow-hero">
@@ -554,7 +572,7 @@
     </div>
   </div>
 
-  <!-- Модальне вікно відновлення з візуальною схемою розслаблення -->
+  <!-- Модальне вікно відновлення -->
   <div id="restOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="restModalTitle">
     <div class="modal-box">
       <h2 id="restModalTitle" style="margin:0 0 8px;">🌿 Режим дбайливого відновлення</h2>
@@ -564,21 +582,18 @@
         <div class="rest-diagram-box" role="img" aria-label="Схема розслаблення: опустити плечі вниз, м'яко потягнути шию та розкрити кисті рук">
           <svg width="100%" height="120" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="6" y="6" width="408" height="108" rx="12" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 4" />
-            <!-- Шия та плечі -->
             <circle cx="85" cy="36" r="13" stroke="#ff8fa3" stroke-width="2.5" />
             <path d="M52 76 C58 56, 112 56, 118 76" stroke="#ff8fa3" stroke-width="2.5" stroke-linecap="round" />
             <path d="M52 82 L52 98 M118 82 L118 98" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
             <path d="M47 93 L52 99 L57 93 M113 93 L118 99 L123 93" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             <text x="85" y="108" text-anchor="middle" fill="currentColor" font-size="11">Плечі вниз</text>
 
-            <!-- Рух шиї -->
             <path d="M185 38 C196 26, 214 26, 225 38" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
             <path d="M182 32 L185 39 L192 37 M218 37 L225 39 L228 32" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <rect x="176" y="54" width="58" height="34" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.6" />
             <text x="205" y="75" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Шия 4-6с</text>
             <text x="205" y="108" text-anchor="middle" fill="currentColor" font-size="11">Плавний нахил</text>
 
-            <!-- Кисті та пальці -->
             <path d="M300 72 C300 52, 340 52, 340 72 L336 90 L304 90 Z" stroke="#fbbf24" stroke-width="2.2" fill="rgba(251,191,36,0.12)" />
             <path d="M292 54 L298 60 M348 54 L342 60 M320 44 L320 52" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
             <text x="320" y="108" text-anchor="middle" fill="currentColor" font-size="11">Розкрити кисті</text>
@@ -598,7 +613,7 @@
     </div>
   </div>
 
-  <!-- Верхня панель з пульсуючою точкою, голосом та лічильником сповіщень -->
+  <!-- Верхня панель -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-dot" aria-hidden="true"></div>
@@ -611,7 +626,7 @@
       <span class="pill" id="headerStreakPill">🔥 Серія: 0 дн.</span>
       <button class="ghost" id="btnToggleVoice" aria-pressed="true" aria-label="Голосовий супровід увімкнено">🔊 Голос: УВІМК</button>
       <button class="ghost" id="btnEnableNotifications" aria-label="Сповіщення та запити на чат">
-        🔔 Сповіщення <span class="notif-counter-badge" id="notifBadgeCount">0</span>
+        🔔 <span id="notifBtnLabel">Сповіщення</span> <span class="notif-counter-badge" id="notifBadgeCount">0</span>
       </button>
       <button class="primary" id="btnQuickProfile">Профіль</button>
     </div>
@@ -634,19 +649,17 @@
     </aside>
 
     <main class="main-content" id="mainContent">
-      <!-- Список зібраних сповіщень після натискання на кнопку -->
       <div id="notifInboxCard" class="notif-inbox-card" role="region" aria-label="Зібрані сповіщення">
         <div class="row" style="justify-content:space-between;">
           <strong>📥 Зібрані сповіщення та запити на чат</strong>
           <div class="row">
-            <button class="ghost" id="btnMarkAllNotifsRead" style="padding:5px 10px; font-size:0.8rem;">Очистити лічильник</button>
+            <button class="ghost" id="btnMarkAllNotifsRead" style="padding:5px 10px; font-size:0.8rem;">Очистити список</button>
             <button class="ghost" id="btnCloseNotifInbox" style="padding:5px 10px; font-size:0.8rem;">Згорнути</button>
           </div>
         </div>
         <div id="notifInboxList"></div>
       </div>
 
-      <!-- Спливаючий банер сповіщень -->
       <div id="popupBanner" class="popup-banner" role="alert">
         <div class="row" style="justify-content:space-between; align-items:flex-start;">
           <div style="flex:1;">
@@ -666,7 +679,7 @@
         <div class="row" style="justify-content:space-between;">
           <div>
             <h2 id="scanHeading">Мікроциркуляторний скринінг</h2>
-            <p class="muted" style="margin:0;">Аналіз доступний після підтвердження обох умов зйомки.</p>
+            <p class="muted" id="scanSubtitle" style="margin:0;">Аналіз доступний після підтвердження обох умов зйомки.</p>
           </div>
           <button class="ghost" id="btnOpenRestManual">Режим відпочинку</button>
         </div>
@@ -767,7 +780,7 @@
 
         <div class="grid-2 mt-16">
           <div class="card">
-            <strong>Як ви почуваєтеся зараз?</strong>
+            <strong id="moodHeading">Як ви почуваєтеся зараз?</strong>
             <div class="row mt-12" id="moodGrid">
               <button type="button" class="mood-card-btn" data-mood="Спокійно" data-desc="Рівний стан, комфортна напруга.">
                 <span style="font-size:1.45rem;" aria-hidden="true">😌</span>
@@ -791,7 +804,7 @@
 
           <div class="card">
             <div class="row" style="justify-content:space-between;">
-              <strong>Клінічний факт дня</strong>
+              <strong id="factHeading">Клінічний факт дня</strong>
               <button class="ghost" id="btnNextFact" style="padding:6px 12px; font-size:0.82rem;">Наступний факт</button>
             </div>
             <p id="clinicalFactText" class="mt-12" style="margin-bottom:0;" aria-live="polite"></p>
@@ -845,7 +858,7 @@
           <strong>Симулятор прогнозу біо-віку</strong>
           <div class="mt-12">
             <label for="forecastMonths">Період гідратації, руху та відпочинку: <strong id="forecastMonthsLabel">6 міс.</strong></label>
-            <input type="range" id="forecastMonths" min="1" max="12" value="6" class="mt-12" style="padding:0;" />
+            <input type="range" id="forecastMonths" min="1" max="12" value="6" />
           </div>
           <div id="forecastResultText" class="mt-12" style="font-weight:600;"></div>
         </div>
@@ -856,7 +869,7 @@
         <div class="row" style="justify-content:space-between;">
           <div>
             <h2 id="clinicsHeading">Медичні заклади України (підбір за спеціалізацією)</h2>
-            <p class="muted" style="margin:0;">Оберіть місто, спеціалізацію, вид установи, запис та критерій, а потім натисніть «Знайти за всіма критеріями».</p>
+            <p class="muted" id="clinicsSubtitle" style="margin:0;">Оберіть місто, спеціалізацію, вид установи, запис та критерій, а потім натисніть «Знайти за всіма критеріями».</p>
           </div>
           <button class="ghost" id="btnCopyReportForClinic">Скопіювати мій звіт для прийому</button>
         </div>
@@ -1000,7 +1013,6 @@
         <h2>Аудіорелаксація, частоти та звуки природи</h2>
         <p class="muted">Спочатку запустіть таймер релаксації, а потім оберіть частоту або звук природи.</p>
 
-        <!-- Таймер піднято над звуковим супроводом -->
         <div class="card mt-16">
           <strong>1. Таймер релаксації</strong>
           <div class="row mt-12">
@@ -1029,7 +1041,7 @@
             </div>
             <label class="mt-12" style="display:block; font-size:0.88rem;">
               Гучність тону: <span id="toneVolLabel">25%</span>
-              <input type="range" id="toneVolume" min="0" max="100" value="25" style="padding:0;" />
+              <input type="range" id="toneVolume" min="0" max="100" value="25" />
             </label>
           </div>
 
@@ -1150,7 +1162,7 @@
       <!-- 12. ПРОФІЛЬ ТА НАЛАШТУВАННЯ -->
       <section id="tab-settings" class="panel" style="display:none;">
         <h2 id="settingsHeading">Профіль та налаштування</h2>
-        <p class="muted">Спочатку заповніть і збережіть дані профілю — після цього відкриється ваш персональний код із цифр і літер для зв'язку.</p>
+        <p class="muted" id="settingsSubtitle">Спочатку заповніть і збережіть дані профілю — після цього відкриється ваш персональний код із цифр і літер для зв'язку.</p>
 
         <div class="grid-2 mt-16">
           <div class="card">
@@ -1248,10 +1260,9 @@
   <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "capillaryvision_pulse_v8";
+    const STORAGE_KEY = "capillaryvision_pulse_v9";
     const SUPPORT_DISPATCH_TARGET = ["ailusova23", "gmail.com"].join("@");
 
-    // Основний та резервні хмарні реле для стабільної доставки на великій відстані / у різних мережах
     const CLOUD_RELAY_BASES = [
       "https://ntfy.sh",
       "https://relay.capillaryvision-pulse.org"
@@ -1259,20 +1270,300 @@
     const CLOUD_TOPIC_PREFIX = "capillaryvision-pulse-v1-";
 
     const I18N = {
-      uk: { nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", clinics: "Лікарні України", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар самоконтролю", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" }, disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.", scanHeading: "Мікроциркуляторний скринінг", gamesHeading: "Когнітивна пауза (на вибір)", clinicsHeading: "Медичні заклади України (підбір за спеціалізацією)", messengerHeading: "Клінічний месенджер", settingsHeading: "Профіль та налаштування", installBtn: "Встановити на пристрій", enterBtn: "Увійти в екосистему" },
-      en: { nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", clinics: "Clinics in Ukraine", tasks: "Tasks", habits: "Habit Tracker", calendar: "Self-Check Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" }, disclaimer: "<strong>Medical Disclaimer:</strong> Scans stay on your device; this tool is not a medical diagnosis.", scanHeading: "Microcirculatory Screening", gamesHeading: "Cognitive Break", clinicsHeading: "Medical Centers in Ukraine (by Specialty)", messengerHeading: "Clinical Messenger", settingsHeading: "Profile & Settings", installBtn: "Install App", enterBtn: "Enter Ecosystem" },
-      de: { nav: { scan: "Scan", history: "Verlauf", diagnostics: "Gefäßanalyse", clinics: "Kliniken Ukraine", tasks: "Aufgaben", habits: "Gewohnheiten", calendar: "Kalender", audio: "Audio Relax", messenger: "Messenger", progress: "Fortschritt & Öko", rewards: "Auszeichnungen", settings: "Profil & Einstellungen" }, disclaimer: "<strong>Hinweis:</strong> Scans bleiben lokal auf dem Gerät; keine medizinische Diagnose.", scanHeading: "Mikrozirkulations-Screening", gamesHeading: "Kognitive Pause", clinicsHeading: "Medizinische Zentren (nach Fachgebiet)", messengerHeading: "Klinischer Messenger", settingsHeading: "Profil & Einstellungen", installBtn: "App installieren", enterBtn: "Starten" },
-      es: { nav: { scan: "Escaneo", history: "Historial", diagnostics: "Diagnóstico", clinics: "Clínicas Ucrania", tasks: "Tareas", habits: "Hábitos", calendar: "Calendario", audio: "Audio Relax", messenger: "Mensajería", progress: "Progreso y Eco", rewards: "Logros", settings: "Perfil y Ajustes" }, disclaimer: "<strong>Aviso:</strong> Los escaneos quedan en tu dispositivo; no es diagnóstico médico.", scanHeading: "Cribado de microcirculación", gamesHeading: "Pausa cognitiva", clinicsHeading: "Centros médicos por especialidad", messengerHeading: "Mensajería clínica", settingsHeading: "Perfil y Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
-      fr: { nav: { scan: "Scan", history: "Historique", diagnostics: "Diagnostic", clinics: "Cliniques Ukraine", tasks: "Tâches", habits: "Habitudes", calendar: "Calendrier", audio: "Audio Relax", messenger: "Messagerie", progress: "Progrès et Éco", rewards: "Récompenses", settings: "Profil et Paramètres" }, disclaimer: "<strong>Avertissement :</strong> Les scans restent sur l'appareil ; pas un diagnostic médical.", scanHeading: "Dépistage microcirculatoire", gamesHeading: "Pause cognitive", clinicsHeading: "Centres médicaux par spécialité", messengerHeading: "Messagerie clinique", settingsHeading: "Profil et Paramètres", installBtn: "Installer l'app", enterBtn: "Entrer" },
-      it: { nav: { scan: "Scansione", history: "Cronologia", diagnostics: "Diagnostica", clinics: "Cliniche Ucraina", tasks: "Attività", habits: "Abitudini", calendar: "Calendario", audio: "Audio Relax", messenger: "Messenger", progress: "Progressi ed Eco", rewards: "Premi", settings: "Profilo e Impostazioni" }, disclaimer: "<strong>Avviso:</strong> Scansioni solo sul dispositivo; non è una diagnosi medica.", scanHeading: "Screening microcircolatorio", gamesHeading: "Pausa cognitiva", clinicsHeading: "Centri medici per specializzazione", messengerHeading: "Messenger clinico", settingsHeading: "Profilo e Impostazioni", installBtn: "Installa app", enterBtn: "Entra" },
-      pl: { nav: { scan: "Skanowanie", history: "Historia", diagnostics: "Diagnostyka", clinics: "Placówki Ukraina", tasks: "Zadania", habits: "Nawyki", calendar: "Kalendarz", audio: "Audio Relaks", messenger: "Komunikator", progress: "Postęp i Eko", rewards: "Nagrody", settings: "Profil i Ustawienia" }, disclaimer: "<strong>Zastrzeżenie:</strong> Wyniki skanów pozostają na urządzeniu; to nie diagnoza medyczna.", scanHeading: "Badanie mikrokrążenia", gamesHeading: "Przerwa poznawcza", clinicsHeading: "Placówki medyczne według specjalizacji", messengerHeading: "Komunikator kliniczny", settingsHeading: "Profil i Ustawienia", installBtn: "Zainstaluj aplikację", enterBtn: "Wejdź" },
-      pt: { nav: { scan: "Escaneamento", history: "Histórico", diagnostics: "Diagnóstico", clinics: "Clínicas Ucrânia", tasks: "Tarefas", habits: "Hábitos", calendar: "Calendário", audio: "Áudio Relax", messenger: "Mensagens", progress: "Progresso e Eco", rewards: "Recompensas", settings: "Perfil e Ajustes" }, disclaimer: "<strong>Aviso:</strong> Exames ficam no dispositivo; não é diagnóstico médico.", scanHeading: "Triagem da microcirculação", gamesHeading: "Pausa cognitiva", clinicsHeading: "Centros médicos por especialidade", messengerHeading: "Mensagens clínicas", settingsHeading: "Perfil e Ajustes", installBtn: "Instalar app", enterBtn: "Entrar" },
-      tr: { nav: { scan: "Tarama", history: "Geçmiş", diagnostics: "Analiz", clinics: "Klinikler Ukrayna", tasks: "Görevler", habits: "Alışkanlıklar", calendar: "Takvim", audio: "Sesli Rahatlama", messenger: "Mesajlaşma", progress: "İlerleme ve Eko", rewards: "Ödüller", settings: "Profil ve Ayarlar" }, disclaimer: "<strong>Uyarı:</strong> Taramalar cihazda kalır; tıbbi tanı değildir.", scanHeading: "Mikrosirkülasyon taraması", gamesHeading: "Zihinsel mola", clinicsHeading: "Uzmanlığa göre tıp merkezleri", messengerHeading: "Klinik mesajlaşma", settingsHeading: "Profil ve Ayarlar", installBtn: "Uygulamayı yükle", enterBtn: "Giriş" },
-      ar: { nav: { scan: "الفحص", history: "السجل", diagnostics: "التشخيص", clinics: "المستشفيات", tasks: "المهام", habits: "العادات", calendar: "التقويم", audio: "استرخاء صوتي", messenger: "المراسلة", progress: "التقدم والبيئة", rewards: "المكافآت", settings: "الملف والإعدادات" }, disclaimer: "<strong>تنويه:</strong> الفحوصات تبقى على جهازك؛ ليست تشخيصاً طبياً.", scanHeading: "فحص الدورة الدقيقة", gamesHeading: "استراحة ذهنية", clinicsHeading: "المراكز الطبية حسب التخصص", messengerHeading: "المراسلة السريرية", settingsHeading: "الملف والإعدادات", installBtn: "تثبيت التطبيق", enterBtn: "دخول" },
-      hi: { nav: { scan: "स्कैन", history: "इतिहास", diagnostics: "जांच", clinics: "अस्पताल", tasks: "कार्य", habits: "आदतें", calendar: "कैलेंडर", audio: "ऑडियो रिलैक्स", messenger: "संदेश", progress: "प्रगति और ईको", rewards: "पुरस्कार", settings: "प्रोफ़ाइल और सेटिंग्स" }, disclaimer: "<strong>सूचना:</strong> स्कैन आपके डिवाइस पर रहते हैं; यह चिकित्सा निदान नहीं है।", scanHeading: "माइक्रोसर्कुलेशन स्क्रीनिंग", gamesHeading: "संज्ञानात्मक विराम", clinicsHeading: "विशेषज्ञता के अनुसार चिकित्सा केंद्र", messengerHeading: "क्लिनिकल मैसेंजर", settingsHeading: "प्रोफ़ाइल और सेटिंग्स", installBtn: "ऐप इंस्टॉल करें", enterBtn: "प्रवेश करें" },
-      zh: { nav: { scan: "扫描", history: "历史记录", diagnostics: "微循环分析", clinics: "乌克兰医院名录", tasks: "每日任务", habits: "习惯追踪", calendar: "日历", audio: "音频放松", messenger: "临床消息", progress: "进度与环保", rewards: "奖励", settings: "个人资料与设置" }, disclaimer: "<strong>声明：</strong> 扫描数据仅保存在本地设备；不作为医疗诊断。", scanHeading: "微循环筛查", gamesHeading: "认知休息", clinicsHeading: "按专科筛选医疗机构", messengerHeading: "临床消息", settingsHeading: "个人资料与设置", installBtn: "安装应用", enterBtn: "进入系统" },
-      ja: { nav: { scan: "スキャン", history: "履歴", diagnostics: "血管分析", clinics: "ウクライナ医療機関", tasks: "タスク", habits: "習慣トラッカー", calendar: "カレンダー", audio: "オーディオリラックス", messenger: "メッセンジャー", progress: "進捗とエコ", rewards: "バッジ", settings: "プロフィールと設定" }, disclaimer: "<strong>注意：</strong> スキャン結果は端末内に保存されます；医療診断ではありません。", scanHeading: "微小循環スクリーニング", gamesHeading: "認知リフレッシュ", clinicsHeading: "専門分野別の医療機関", messengerHeading: "クリニカルメッセンジャー", settingsHeading: "プロフィールと設定", installBtn: "アプリをインストール", enterBtn: "開始する" },
-      ko: { nav: { scan: "스캔", history: "기록", diagnostics: "혈관 분석", clinics: "우크라이나 병원", tasks: "할 일", habits: "습관 트래커", calendar: "캘린더", audio: "오디오 릴랙스", messenger: "메신저", progress: "진행 및 에코", rewards: "보상", settings: "프로필 및 설정" }, disclaimer: "<strong>안내:</strong> 스캔 기록은 기기에만 저장되며 의학적 진단이 아닙니다.", scanHeading: "미세순환 스크리닝", gamesHeading: "인지 휴식", clinicsHeading: "전문 분야별 의료기관", messengerHeading: "클리니컬 메신저", settingsHeading: "프로필 및 설정", installBtn: "앱 설치", enterBtn: "시작하기" }
+      uk: {
+        nav: { scan: "Сканування", history: "Історія сканувань", diagnostics: "Діагностика судин", clinics: "Лікарні України", tasks: "Завдання", habits: "Трекер звичок", calendar: "Календар самоконтролю", audio: "Аудіорелакс", messenger: "Клінічний месенджер", progress: "Прогрес & Еко-вплив", rewards: "Нагороди", settings: "Профіль та налаштування" },
+        disclaimer: "<strong>Медичне застереження:</strong> Сканування зберігаються лише локально на пристрої; платформа не є остаточним медичним діагнозом.",
+        scanHeading: "Мікроциркуляторний скринінг",
+        scanSubtitle: "Аналіз доступний після підтвердження обох умов зйомки.",
+        gamesHeading: "Когнітивна пауза (на вибір)",
+        moodHeading: "Як ви почуваєтеся зараз?",
+        factHeading: "Клінічний факт дня",
+        clinicsHeading: "Медичні заклади України (підбір за спеціалізацією)",
+        clinicsSubtitle: "Оберіть місто, спеціалізацію, вид установи, запис та критерій, а потім натисніть «Знайти за всіма критеріями».",
+        messengerHeading: "Клінічний месенджер",
+        settingsHeading: "Профіль та налаштування",
+        settingsSubtitle: "Спочатку заповніть і збережіть дані профілю — після цього відкриється ваш персональний код із цифр і літер для зв'язку.",
+        notifBtn: "Сповіщення",
+        profileBtn: "Профіль",
+        restBtn: "Режим відпочинку",
+        installBtn: "Встановити на пристрій",
+        enterBtn: "Увійти в екосистему",
+        voiceOn: "🔊 Голос: УВІМК",
+        voiceOff: "🔇 Голос: ВИМК"
+      },
+      en: {
+        nav: { scan: "Scan", history: "Scan History", diagnostics: "Vessel Diagnostics", clinics: "Clinics in Ukraine", tasks: "Tasks", habits: "Habit Tracker", calendar: "Self-Check Calendar", audio: "Audio Relax", messenger: "Clinical Messenger", progress: "Progress & Eco", rewards: "Rewards", settings: "Profile & Settings" },
+        disclaimer: "<strong>Medical Disclaimer:</strong> Scans stay on your device; this tool is not a medical diagnosis.",
+        scanHeading: "Microcirculatory Screening",
+        scanSubtitle: "Analysis starts once both capture conditions are confirmed.",
+        gamesHeading: "Cognitive Break",
+        moodHeading: "How are you feeling right now?",
+        factHeading: "Clinical Fact of the Day",
+        clinicsHeading: "Medical Centers in Ukraine (by Specialty)",
+        clinicsSubtitle: "Select city, specialty, facility type, booking, and sorting criterion.",
+        messengerHeading: "Clinical Messenger",
+        settingsHeading: "Profile & Settings",
+        settingsSubtitle: "Fill and save your profile first to unlock your personal connection code.",
+        notifBtn: "Notifications",
+        profileBtn: "Profile",
+        restBtn: "Rest Mode",
+        installBtn: "Install App",
+        enterBtn: "Enter Ecosystem",
+        voiceOn: "🔊 Voice: ON",
+        voiceOff: "🔇 Voice: OFF"
+      },
+      de: {
+        nav: { scan: "Scan", history: "Verlauf", diagnostics: "Gefäßanalyse", clinics: "Kliniken Ukraine", tasks: "Aufgaben", habits: "Gewohnheiten", calendar: "Kalender", audio: "Audio Relax", messenger: "Messenger", progress: "Fortschritt & Öko", rewards: "Auszeichnungen", settings: "Profil & Einstellungen" },
+        disclaimer: "<strong>Hinweis:</strong> Scans bleiben lokal auf dem Gerät; keine medizinische Diagnose.",
+        scanHeading: "Mikrozirkulations-Screening",
+        scanSubtitle: "Analyse startet nach Bestätigung beider Aufnahmebedingungen.",
+        gamesHeading: "Kognitive Pause",
+        moodHeading: "Wie fühlen Sie sich gerade?",
+        factHeading: "Fakt des Tages",
+        clinicsHeading: "Medizinische Zentren (nach Fachgebiet)",
+        clinicsSubtitle: "Stadt, Fachbereich, Trägerschaft und Sortierkriterium wählen.",
+        messengerHeading: "Klinischer Messenger",
+        settingsHeading: "Profil & Einstellungen",
+        settingsSubtitle: "Profil speichern, um Ihren persönlichen Verbindungscode zu erhalten.",
+        notifBtn: "Meldungen",
+        profileBtn: "Profil",
+        restBtn: "Ruhemodus",
+        installBtn: "App installieren",
+        enterBtn: "Starten",
+        voiceOn: "🔊 Stimme: AN",
+        voiceOff: "🔇 Stimme: AUS"
+      },
+      es: {
+        nav: { scan: "Escaneo", history: "Historial", diagnostics: "Diagnóstico", clinics: "Clínicas Ucrania", tasks: "Tareas", habits: "Hábitos", calendar: "Calendario", audio: "Audio Relax", messenger: "Mensajería", progress: "Progreso y Eco", rewards: "Logros", settings: "Perfil y Ajustes" },
+        disclaimer: "<strong>Aviso:</strong> Los escaneos quedan en tu dispositivo; no es diagnóstico médico.",
+        scanHeading: "Cribado de microcirculación",
+        scanSubtitle: "Disponible tras confirmar ambas condiciones de captura.",
+        gamesHeading: "Pausa cognitiva",
+        moodHeading: "¿Cómo te sientes ahora?",
+        factHeading: "Dato clínico del día",
+        clinicsHeading: "Centros médicos por especialidad",
+        clinicsSubtitle: "Elige ciudad, especialidad, tipo de centro y criterio.",
+        messengerHeading: "Mensajería clínica",
+        settingsHeading: "Perfil y Ajustes",
+        settingsSubtitle: "Guarda tu perfil para obtener tu código personal de conexión.",
+        notifBtn: "Avisos",
+        profileBtn: "Perfil",
+        restBtn: "Modo descanso",
+        installBtn: "Instalar app",
+        enterBtn: "Entrar",
+        voiceOn: "🔊 Voz: ACT",
+        voiceOff: "🔇 Voz: DES"
+      },
+      fr: {
+        nav: { scan: "Scan", history: "Historique", diagnostics: "Diagnostic", clinics: "Cliniques Ukraine", tasks: "Tâches", habits: "Habitudes", calendar: "Calendrier", audio: "Audio Relax", messenger: "Messagerie", progress: "Progrès et Éco", rewards: "Récompenses", settings: "Profil et Paramètres" },
+        disclaimer: "<strong>Avertissement :</strong> Les scans restent sur l'appareil ; pas un diagnostic médical.",
+        scanHeading: "Dépistage microcirculatoire",
+        scanSubtitle: "Disponible après validation des deux conditions de capture.",
+        gamesHeading: "Pause cognitive",
+        moodHeading: "Comment vous sentez-vous maintenant ?",
+        factHeading: "Fait clinique du jour",
+        clinicsHeading: "Centres médicaux par spécialité",
+        clinicsSubtitle: "Choisissez la ville, la spécialité, le type d'établissement et le tri.",
+        messengerHeading: "Messagerie clinique",
+        settingsHeading: "Profil et Paramètres",
+        settingsSubtitle: "Enregistrez votre profil pour obtenir votre code personnel.",
+        notifBtn: "Alertes",
+        profileBtn: "Profil",
+        restBtn: "Mode repos",
+        installBtn: "Installer l'app",
+        enterBtn: "Entrer",
+        voiceOn: "🔊 Voix : ON",
+        voiceOff: "🔇 Voix : OFF"
+      },
+      it: {
+        nav: { scan: "Scansione", history: "Cronologia", diagnostics: "Diagnostica", clinics: "Cliniche Ucraina", tasks: "Attività", habits: "Abitudini", calendar: "Calendario", audio: "Audio Relax", messenger: "Messenger", progress: "Progressi ed Eco", rewards: "Premi", settings: "Profilo e Impostazioni" },
+        disclaimer: "<strong>Avviso:</strong> Scansioni solo sul dispositivo; non è una diagnosi medica.",
+        scanHeading: "Screening microcircolatorio",
+        scanSubtitle: "Disponibile dopo aver confermato entrambe le condizioni.",
+        gamesHeading: "Pausa cognitiva",
+        moodHeading: "Come ti senti adesso?",
+        factHeading: "Dato del giorno",
+        clinicsHeading: "Centri medici per specializzazione",
+        clinicsSubtitle: "Seleziona città, specialità, tipo di struttura e ordinamento.",
+        messengerHeading: "Messenger clinico",
+        settingsHeading: "Profilo e Impostazioni",
+        settingsSubtitle: "Salva il profilo per ottenere il codice personale di connessione.",
+        notifBtn: "Avvisi",
+        profileBtn: "Profilo",
+        restBtn: "Modalità riposo",
+        installBtn: "Installa app",
+        enterBtn: "Entra",
+        voiceOn: "🔊 Voce: ON",
+        voiceOff: "🔇 Voce: OFF"
+      },
+      pl: {
+        nav: { scan: "Skanowanie", history: "Historia", diagnostics: "Diagnostyka", clinics: "Placówki Ukraina", tasks: "Zadania", habits: "Nawyki", calendar: "Kalendarz", audio: "Audio Relaks", messenger: "Komunikator", progress: "Postęp i Eko", rewards: "Nagrody", settings: "Profil i Ustawienia" },
+        disclaimer: "<strong>Zastrzeżenie:</strong> Wyniki skanów pozostają na urządzeniu; to nie diagnoza medyczna.",
+        scanHeading: "Badanie mikrokrążenia",
+        scanSubtitle: "Analiza dostępna po potwierdzeniu obu warunków.",
+        gamesHeading: "Przerwa poznawcza",
+        moodHeading: "Jak się teraz czujesz?",
+        factHeading: "Ciekawostka dnia",
+        clinicsHeading: "Placówki medyczne według specjalizacji",
+        clinicsSubtitle: "Wybierz miasto, specjalizację, rodzaj placówki i kryterium.",
+        messengerHeading: "Komunikator kliniczny",
+        settingsHeading: "Profil i Ustawienia",
+        settingsSubtitle: "Zapisz profil, aby otrzymać swój indywidualny kod połączenia.",
+        notifBtn: "Powiadomienia",
+        profileBtn: "Profil",
+        restBtn: "Tryb odpoczynku",
+        installBtn: "Zainstaluj aplikację",
+        enterBtn: "Wejdź",
+        voiceOn: "🔊 Głos: WŁ",
+        voiceOff: "🔇 Głos: WYŁ"
+      },
+      pt: {
+        nav: { scan: "Escaneamento", history: "Histórico", diagnostics: "Diagnóstico", clinics: "Clínicas Ucrânia", tasks: "Tarefas", habits: "Hábitos", calendar: "Calendário", audio: "Áudio Relax", messenger: "Mensagens", progress: "Progresso e Eco", rewards: "Recompensas", settings: "Perfil e Ajustes" },
+        disclaimer: "<strong>Aviso:</strong> Exames ficam no dispositivo; não é diagnóstico médico.",
+        scanHeading: "Triagem da microcirculação",
+        scanSubtitle: "Disponível após confirmar ambas as condições de captura.",
+        gamesHeading: "Pausa cognitiva",
+        moodHeading: "Como você está se sentindo agora?",
+        factHeading: "Fato clínico do dia",
+        clinicsHeading: "Centros médicos por especialidade",
+        clinicsSubtitle: "Escolha cidade, especialidade, tipo de unidade e critério.",
+        messengerHeading: "Mensagens clínicas",
+        settingsHeading: "Perfil e Ajustes",
+        settingsSubtitle: "Salve seu perfil para receber seu código pessoal.",
+        notifBtn: "Avisos",
+        profileBtn: "Perfil",
+        restBtn: "Modo descanso",
+        installBtn: "Instalar app",
+        enterBtn: "Entrar",
+        voiceOn: "🔊 Voz: LIG",
+        voiceOff: "🔇 Voz: DES"
+      },
+      tr: {
+        nav: { scan: "Tarama", history: "Geçmiş", diagnostics: "Analiz", clinics: "Klinikler Ukrayna", tasks: "Görevler", habits: "Alışkanlıklar", calendar: "Takvim", audio: "Sesli Rahatlama", messenger: "Mesajlaşma", progress: "İlerleme ve Eko", rewards: "Ödüller", settings: "Profil ve Ayarlar" },
+        disclaimer: "<strong>Uyarı:</strong> Taramalar cihazda kalır; tıbbi tanı değildir.",
+        scanHeading: "Mikrosirkülasyon taraması",
+        scanSubtitle: "Her iki çekim koşulu onaylandıktan sonra başlar.",
+        gamesHeading: "Zihinsel mola",
+        moodHeading: "Şu anda nasıl hissediyorsun?",
+        factHeading: "Günün bilgisi",
+        clinicsHeading: "Uzmanlığa göre tıp merkezleri",
+        clinicsSubtitle: "Şehir, uzmanlık, kurum türü ve sıralama ölçütünü seçin.",
+        messengerHeading: "Klinik mesajlaşma",
+        settingsHeading: "Profil ve Ayarlar",
+        settingsSubtitle: "Bağlantı kodunuzu almak için profilinizi kaydedin.",
+        notifBtn: "Bildirimler",
+        profileBtn: "Profil",
+        restBtn: "Dinlenme modu",
+        installBtn: "Uygulamayı yükle",
+        enterBtn: "Giriş",
+        voiceOn: "🔊 Ses: AÇIK",
+        voiceOff: "🔇 Ses: KAPALI"
+      },
+      ar: {
+        nav: { scan: "الفحص", history: "السجل", diagnostics: "التشخيص", clinics: "المستشفيات", tasks: "المهام", habits: "العادات", calendar: "التقويم", audio: "استرخاء صوتي", messenger: "المراسلة", progress: "التقدم والبيئة", rewards: "المكافآت", settings: "الملف والإعدادات" },
+        disclaimer: "<strong>تنويه:</strong> الفحوصات تبقى على جهازك؛ ليست تشخيصاً طبياً.",
+        scanHeading: "فحص الدورة الدقيقة",
+        scanSubtitle: "يبدأ التحليل بعد تأكيد شرطي الالتقاط.",
+        gamesHeading: "استراحة ذهنية",
+        moodHeading: "كيف تشعر الآن؟",
+        factHeading: "معلومة اليوم",
+        clinicsHeading: "المراكز الطبية حسب التخصص",
+        clinicsSubtitle: "اختر المدينة والتخصص ونوع المنشأة ومعيار الفرز.",
+        messengerHeading: "المراسلة السريرية",
+        settingsHeading: "الملف والإعدادات",
+        settingsSubtitle: "احفظ ملفك للحصول على رمز الاتصال الشخصي.",
+        notifBtn: "التنبيهات",
+        profileBtn: "الملف",
+        restBtn: "وضع الراحة",
+        installBtn: "تثبيت التطبيق",
+        enterBtn: "دخول",
+        voiceOn: "🔊 الصوت: تشغيل",
+        voiceOff: "🔇 الصوت: إيقاف"
+      },
+      hi: {
+        nav: { scan: "स्कैन", history: "इतिहास", diagnostics: "जांच", clinics: "अस्पताल", tasks: "कार्य", habits: "आदतें", calendar: "कैलेंडर", audio: "ऑडियो रिलैक्स", messenger: "संदेश", progress: "प्रगति और ईको", rewards: "पुरस्कार", settings: "प्रोफ़ाइल और सेटिंग्स" },
+        disclaimer: "<strong>सूचना:</strong> स्कैन आपके डिवाइस पर रहते हैं; यह चिकित्सा निदान नहीं है।",
+        scanHeading: "माइक्रोसर्कुलेशन स्क्रीनिंग",
+        scanSubtitle: "दोनों शर्तें पूरी होने पर विश्लेषण उपलब्ध है।",
+        gamesHeading: "संज्ञानात्मक विराम",
+        moodHeading: "आप अभी कैसा महसूस कर रहे हैं?",
+        factHeading: "आज का तथ्य",
+        clinicsHeading: "विशेषज्ञता के अनुसार चिकित्सा केंद्र",
+        clinicsSubtitle: "शहर, विशेषज्ञता, संस्थान प्रकार और क्रम चुनें।",
+        messengerHeading: "क्लिनिकल मैसेंजर",
+        settingsHeading: "प्रोफ़ाइल और सेटिंग्स",
+        settingsSubtitle: "अपना व्यक्तिगत कोड पाने के लिए प्रोफ़ाइल सहेजें।",
+        notifBtn: "सूचनाएं",
+        profileBtn: "प्रोफ़ाइल",
+        restBtn: "आराम मोड",
+        installBtn: "ऐप इंस्टॉल करें",
+        enterBtn: "प्रवेश करें",
+        voiceOn: "🔊 आवाज़: चालू",
+        voiceOff: "🔇 आवाज़: बंद"
+      },
+      zh: {
+        nav: { scan: "扫描", history: "历史记录", diagnostics: "微循环分析", clinics: "乌克兰医院名录", tasks: "每日任务", habits: "习惯追踪", calendar: "日历", audio: "音频放松", messenger: "临床消息", progress: "进度与环保", rewards: "奖励", settings: "个人资料与设置" },
+        disclaimer: "<strong>声明：</strong> 扫描数据仅保存在本地设备；不作为医疗诊断。",
+        scanHeading: "微循环筛查",
+        scanSubtitle: "确认两项拍摄条件后即可开始分析。",
+        gamesHeading: "认知休息",
+        moodHeading: "你现在感觉如何？",
+        factHeading: "每日健康提示",
+        clinicsHeading: "按专科筛选医疗机构",
+        clinicsSubtitle: "选择城市、专科、机构类型及排序方式。",
+        messengerHeading: "临床消息",
+        settingsHeading: "个人资料与设置",
+        settingsSubtitle: "先保存个人资料，即可生成专属连接码。",
+        notifBtn: "通知",
+        profileBtn: "资料",
+        restBtn: "休息模式",
+        installBtn: "安装应用",
+        enterBtn: "进入系统",
+        voiceOn: "🔊 语音：开",
+        voiceOff: "🔇 语音：关"
+      },
+      ja: {
+        nav: { scan: "スキャン", history: "履歴", diagnostics: "血管分析", clinics: "ウクライナ医療機関", tasks: "タスク", habits: "習慣トラッカー", calendar: "カレンダー", audio: "オーディオリラックス", messenger: "メッセンジャー", progress: "進捗とエコ", rewards: "バッジ", settings: "プロフィールと設定" },
+        disclaimer: "<strong>注意：</strong> スキャン結果は端末内に保存されます；医療診断ではありません。",
+        scanHeading: "微小循環スクリーニング",
+        scanSubtitle: "2つの条件を確認すると分析を開始できます。",
+        gamesHeading: "認知リフレッシュ",
+        moodHeading: "今の調子はどうですか？",
+        factHeading: "今日の豆知識",
+        clinicsHeading: "専門分野別の医療機関",
+        clinicsSubtitle: "都市、診療科、施設区分、並び替え条件を選択してください。",
+        messengerHeading: "クリニカルメッセンジャー",
+        settingsHeading: "プロフィールと設定",
+        settingsSubtitle: "プロフィールを保存すると専用コードが表示されます。",
+        notifBtn: "通知",
+        profileBtn: "プロフィール",
+        restBtn: "休憩モード",
+        installBtn: "アプリをインストール",
+        enterBtn: "開始する",
+        voiceOn: "🔊 音声：ON",
+        voiceOff: "🔇 音声：OFF"
+      },
+      ko: {
+        nav: { scan: "스캔", history: "기록", diagnostics: "혈관 분석", clinics: "우크라이나 병원", tasks: "할 일", habits: "습관 트래커", calendar: "캘린더", audio: "오디오 릴랙스", messenger: "메신저", progress: "진행 및 에코", rewards: "보상", settings: "프로필 및 설정" },
+        disclaimer: "<strong>안내:</strong> 스캔 기록은 기기에만 저장되며 의학적 진단이 아닙니다.",
+        scanHeading: "미세순환 스크리닝",
+        scanSubtitle: "두 가지 촬영 조건을 확인한 후 분석을 시작하세요.",
+        gamesHeading: "인지 휴식",
+        moodHeading: "지금 기분이 어떠신가요?",
+        factHeading: "오늘의 건강 팁",
+        clinicsHeading: "전문 분야별 의료기관",
+        clinicsSubtitle: "도시, 진료과, 기관 유형 및 정렬 기준을 선택하세요.",
+        messengerHeading: "클리니컬 메신저",
+        settingsHeading: "프로필 및 설정",
+        settingsSubtitle: "프로필을 저장하면 개인 연결 코드가 발급됩니다.",
+        notifBtn: "알림",
+        profileBtn: "프로필",
+        restBtn: "휴식 모드",
+        installBtn: "앱 설치",
+        enterBtn: "시작하기",
+        voiceOn: "🔊 음성: 켜짐",
+        voiceOff: "🔇 음성: 꺼짐"
+      }
     };
 
     const UKRAINE_CLINICS = [
@@ -1412,7 +1703,6 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
     }
 
-    // --- ГОЛОСОВИЙ СУПРОВІД ТА СКРІНРІДЕР ---
     function announceLive(text, urgent = false) {
       const target = document.getElementById(urgent ? "ariaLiveAssertive" : "ariaLivePolite");
       if (target) {
@@ -1465,7 +1755,6 @@
       box._t = setTimeout(() => box.classList.remove("show"), 3500);
     }
 
-    // --- ЛІЧИЛЬНИК ТА ЗБІР СПОВІЩЕНЬ ---
     function renderNotificationBadgeAndInbox() {
       const count = Number(state.unreadNotificationsCount || 0);
       const badge = document.getElementById("notifBadgeCount");
@@ -1544,7 +1833,20 @@
       speakText(`${title}. ${text}`);
 
       if ("Notification" in window && Notification.permission === "granted") {
-        try { new Notification(title, { body: text }); } catch {}
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.ready.then(reg => {
+            reg.showNotification(title, {
+              body: text,
+              tag: "capillary-pulse-alert",
+              renotify: true,
+              vibrate: [120, 60, 120]
+            });
+          }).catch(() => {
+            try { new Notification(title, { body: text }); } catch {}
+          });
+        } else {
+          try { new Notification(title, { body: text }); } catch {}
+        }
       }
     }
 
@@ -1567,7 +1869,6 @@
       }, sec * 1000);
     }
 
-    // --- НАДІЙНА ДОСТАВКА ЧЕРЕЗ КІЛЬКА РЕЛЕ З ПОВТОРНОЮ СПРОБОЮ ---
     function getTopicForCode(code) {
       const clean = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
       return `${CLOUD_TOPIC_PREFIX}${clean}`;
@@ -1714,84 +2015,89 @@
       cloudPollTimer = setInterval(pollBuiltinCloudInbox, 3000);
     }
 
-    // --- РОЗУМНІШИЙ КОНТЕКСТНИЙ ШІ-АСИСТЕНТ ---
     function generateSmartAiReply(rawText) {
       const q = rawText.toLowerCase().trim();
       const lastScan = state.profile.scans[0];
 
-      // 1. Явні жарти, фізіологічний гумор або несерйозні формулювання на кшталт "пукнув" чи "відрізав палець"
       const isJokeOrHumor = /(жарт|шутк|прикол|смішн|мем|пукнув|пердн|відрізав палець|палець відвалився|помер від)/i.test(q);
       if (isJokeOrHumor) {
         if (/відрізав|кров|травм|перелом|опік/i.test(q) && !/жарт|шутк/i.test(q)) {
           return "Якщо це не жарт, а реальна травма чи кровотеча — негайно зверніться за невідкладною медичною допомогою або зателефонуйте 103.";
         }
-        return "Зрозумів гумор 😄 Це абсолютно нормальні побутові й жартівливі репліки, вони не є медичним діагнозом. Якщо хочеш — можемо перейти до спокійної розмови, дихання чи перевірки стану без зайвої драматизації.";
+        return "Зрозумів гумор 😄 Це жартівливі чи побутові репліки, а не медичний діагноз. Можемо продовжити спокійно, зробити дихальну паузу або просто поговорити.";
       }
 
-      // 2. Реальні сигнали болю, запаморочення або погіршення самопочуття
       const hasRealDistress = /(болить|біль|тисне в грудях|запамороч|не вистачає повітря|онімів|оніміл|темніє в очах|сильний спазм|погано стало)/i.test(q);
       if (hasRealDistress) {
-        return `Почув тебе. При вираженому болю, тиску в грудях чи різкому погіршенні стану варто зупинитися, сісти в комфортне положення й за потреби звернутися до лікаря або у швидку (103). Зараз можемо відкрити режим відпочинку та повільного дихання 4–6 секунд.`;
+        return "Якщо є виражений біль, тиск у грудях або різке погіршення стану — краще зупинитися, сісти в зручне положення й за потреби звернутися до лікаря або у швидку (103). Зараз можемо відкрити режим відновлення та повільного дихання 4–6 секунд.";
       }
 
-      // 3. Запити про дихання, стрес, тривогу або втому
       const wantsCalm = /(стрес|тривог|хвилю|дих|заспок|втом|виснаж|спати|розслаб)/i.test(q);
       if (wantsCalm) {
-        return "Спробуймо м'який цикл: вдих через ніс на 4 секунди, спокійний видих на 6 секунд, плечі опущені вниз. Також у вкладці «Аудіорелакс» можна запустити таймер та частоту 432 Гц або звуки природи.";
+        return "Спробуймо м'який цикл: вдих через ніс на 4 секунди, спокійний видих на 6 секунд, плечі опущені вниз. У вкладці «Аудіорелакс» можна запустити таймер та частоту 432 Гц або звуки природи.";
       }
 
-      // 4. Запити про результати сканування, капіляри або тонус
       const asksScan = /(скан|капіляр|тонус|біо-вік|спазм|результат|показник)/i.test(q);
       if (asksScan) {
         if (!lastScan) {
-          return "У вас ще немає збережених сканувань на цьому пристрої. Перейдіть у вкладку «Сканування», зафіксуйте лінзу та палець і запустіть 30-секундний аналіз.";
+          return "На цьому пристрої поки немає збережених сканувань. У вкладці «Сканування» можна зафіксувати лінзу та палець і запустити 30-секундний аналіз.";
         }
-        return `Останнє локальне вимірювання (${lastScan.timestamp}): тонус капілярів ${lastScan.tone}%, судинний біо-вік ${lastScan.bioAge} р., спазм «${lastScan.spasm}». Це превентивна оцінка самоконтролю, яка допомагає вчасно помітити втому чи перенапруження.`;
+        return `Останнє локальне вимірювання (${lastScan.timestamp}): тонус капілярів ${lastScan.tone}%, судинний біо-вік ${lastScan.bioAge} р., спазм «${lastScan.spasm}». Це превентивна оцінка самоконтролю, яка допомагає вчасно помітити втому чи напруження.`;
       }
 
-      // 5. Питання про лікарні чи запис
       const asksClinics = /(лікарн|клінік|лікар|кардіолог|узд|запис)/i.test(q);
       if (asksClinics) {
-        return "У вкладці «Лікарні України» можна обрати місто, спеціалізацію, вид установи та наявність попереднього запису, а також скопіювати ваш локальний звіт для прийому.";
+        return "У вкладці «Лікарні України» можна підібрати заклад за містом, профілем, формою власності та наявністю попереднього запису, а також скопіювати локальний звіт для прийому.";
       }
 
-      // 6. Привітання та живий діалог
       const isGreeting = /^(привіт|вітаю|добрий день|добрий вечір|доброго ранку|hi|hello|як справи|як ти)/i.test(q);
       if (isGreeting) {
         const namePart = state.profile.fullName ? `, ${state.profile.fullName}` : "";
-        return `Привіт${namePart}! Я поруч. Можемо розібрати останні показники, підібрати техніку відновлення або просто поговорити про те, як минув день.`;
+        return `Привіт${namePart}! Я поруч. Можемо розібрати останні показники, підібрати техніку відновлення або просто поговорити.`;
       }
 
-      // 7. Контекстна відповідь на довільне запитання чи думку
-      return `Почув твоє повідомлення: «${rawText}». Якщо хочеш — уточни, що саме зараз важливіше: розібрати самопочуття, зробити паузу відновлення, подивитися показники чи просто продовжити розмову.`;
+      const smartFallbacks = [
+        "Цікаво! Розкажи трохи детальніше — можемо розібрати це з боку самопочуття або просто обговорити.",
+        "Зрозумів тебе. Якщо хочеш, можемо зробити коротку паузу відновлення, глянути показники або продовжити розмову.",
+        "Прийнято! Чим саме допомогти зараз: підібрати техніку відпочинку, подивитися показники чи просто поспілкуватися?"
+      ];
+      return smartFallbacks[Math.floor(Math.random() * smartFallbacks.length)];
     }
 
-    // --- МОВА, ГОЛОС ТА ТЕМА ---
     function applyLanguageAndTheme() {
       document.body.setAttribute("data-theme", state.settings.theme || "burgundy");
+      document.documentElement.lang = state.settings.lang || "uk";
       document.getElementById("themeSelect").value = state.settings.theme;
       document.getElementById("langSelect").value = state.settings.lang;
       document.getElementById("chkVoiceAssistEnabled").checked = !!state.settings.voiceEnabled;
       document.getElementById("chkTrackingReminder").checked = !!state.settings.trackingReminderEnabled;
       document.getElementById("reminderIntervalSec").value = String(state.settings.reminderIntervalSec || 3600);
 
+      const pack = I18N[state.settings.lang] || I18N.uk;
       const voiceBtn = document.getElementById("btnToggleVoice");
       if (voiceBtn) {
         voiceBtn.setAttribute("aria-pressed", String(!!state.settings.voiceEnabled));
-        voiceBtn.textContent = state.settings.voiceEnabled ? "🔊 Голос: УВІМК" : "🔇 Голос: ВИМК";
+        voiceBtn.textContent = state.settings.voiceEnabled ? pack.voiceOn : pack.voiceOff;
       }
 
-      const pack = I18N[state.settings.lang] || I18N.uk;
       Object.keys(pack.nav).forEach(k => {
         const el = document.getElementById("nav-" + k);
         if (el) el.textContent = pack.nav[k];
       });
       document.getElementById("uiDisclaimerBar").innerHTML = pack.disclaimer;
       document.getElementById("scanHeading").textContent = pack.scanHeading;
+      if (pack.scanSubtitle) document.getElementById("scanSubtitle").textContent = pack.scanSubtitle;
       document.getElementById("gamesHeading").textContent = pack.gamesHeading;
+      if (pack.moodHeading) document.getElementById("moodHeading").textContent = pack.moodHeading;
+      if (pack.factHeading) document.getElementById("factHeading").textContent = pack.factHeading;
       if (pack.clinicsHeading) document.getElementById("clinicsHeading").textContent = pack.clinicsHeading;
+      if (pack.clinicsSubtitle) document.getElementById("clinicsSubtitle").textContent = pack.clinicsSubtitle;
       document.getElementById("messengerHeading").textContent = pack.messengerHeading;
       document.getElementById("settingsHeading").textContent = pack.settingsHeading;
+      if (pack.settingsSubtitle) document.getElementById("settingsSubtitle").textContent = pack.settingsSubtitle;
+      if (pack.notifBtn) document.getElementById("notifBtnLabel").textContent = pack.notifBtn;
+      if (pack.profileBtn) document.getElementById("btnQuickProfile").textContent = pack.profileBtn;
+      if (pack.restBtn) document.getElementById("btnOpenRestManual").textContent = pack.restBtn;
       document.getElementById("btnSplashInstall").textContent = pack.installBtn;
       document.getElementById("btnEnterApp").textContent = pack.enterBtn;
     }
@@ -1808,7 +2114,6 @@
       speakText(`Розділ ${label}`);
     }
 
-    // --- СКАНУВАННЯ ---
     function updateGatekeeper() {
       const c1 = document.getElementById("chkLensFixed").checked;
       const c2 = document.getElementById("chkFingerFocus").checked;
@@ -1938,7 +2243,6 @@
       speakText(`Режим відпочинку. ${reason} Опустіть плечі вниз, розслабте шию та розкрийте кисті.`);
     }
 
-    // --- СЕРІЯ З 3 РІВНІВ СУДОКУ 4x4 + ІНШІ ІГРИ ---
     function renderSudoku() {
       const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length;
       const lvl = SUDOKU_LEVELS[idx];
@@ -2061,7 +2365,6 @@
       document.getElementById("rhythmStatusText").textContent = "У ритмі!";
     }
 
-    // --- ІСТОРІЯ ТА ГРАФІК ---
     function renderHistory() {
       const filter = document.getElementById("historyFilter").value;
       const filtered = state.profile.scans.filter(s => filter === "normal" ? s.tone >= 75 : filter === "elevated" ? s.tone < 75 : true);
@@ -2119,7 +2422,6 @@
       });
     }
 
-    // --- ДІАГНОСТИКА ---
     function renderDiagnostics() {
       const latest = state.profile.scans[0];
       if (!latest) {
@@ -2140,7 +2442,6 @@
       document.getElementById("forecastResultText").textContent = `Модель прогнозу за ${m} міс.: орієнтовна зміна біо-віку на ${-(m * 0.35).toFixed(1)} р.`;
     }
 
-    // --- ЛІКАРНІ УКРАЇНИ ---
     function initClinicCities() {
       const select = document.getElementById("clinicCitySelect");
       if (select.options.length > 0) return;
@@ -2231,7 +2532,6 @@
       });
     }
 
-    // --- ЗАВДАННЯ, ЗВИЧКИ, КАЛЕНДАР ---
     function renderTasks() {
       const tasks = state.profile.tasks;
       const list = document.getElementById("tasksList");
@@ -2321,7 +2621,6 @@
       }
     }
 
-    // --- АУДІОРЕЛАКС З РІЗНИМИ ЗВУКАМИ ПРИРОДИ ---
     function ensureAudioCtx() {
       if (!toneCtx) { const AC = window.AudioContext || window.webkitAudioContext; toneCtx = new AC(); }
       if (toneCtx.state === "suspended") toneCtx.resume();
@@ -2355,7 +2654,6 @@
       const ch = buf.getChannelData(0);
 
       if (kind === "rain") {
-        // М'який дощ: дрібні випадкові імпульси крапель поверх легкого шуму
         let pink = 0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
@@ -2364,7 +2662,6 @@
           ch[i] = pink * 0.7 + drop;
         }
       } else if (kind === "waves") {
-        // Морські хвилі: повільна періодична огинаюча прибою (~0.16 Гц)
         let brown = 0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
@@ -2374,7 +2671,6 @@
           ch[i] = brown * 2.2 * swell;
         }
       } else {
-        // Тихий вітер у кронах: плавні повільні пориви повітря (~0.24 Гц)
         let air = 0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
@@ -2449,7 +2745,6 @@
       tick(); relaxCountdown = setInterval(tick, 1000);
     }
 
-    // --- МЕСЕНДЖЕР + ВИДАЛЕННЯ КОНТАКТІВ/ЧАТІВ ---
     function triggerCriticalAlertToDoctors(entry) {
       const prof = state.profile;
       prof.contacts.filter(c => c.role === "Лікар-кардіолог").forEach(doc => {
@@ -2666,7 +2961,6 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // --- ПРОГРЕС, НАГОРОДИ ТА СУПЕРПРИЗ ЗА 30 ДНІВ + НАГОРОДА ЗА ВСІ СУДОКУ ---
     function computeStreak(prof) {
       const dates = Array.from(new Set(prof.scans.map(s => s.dateISO))).sort();
       if (!dates.length) return { current: 0, best: 0 };
@@ -2829,7 +3123,6 @@
       return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    // --- ПОДІЇ ---
     document.getElementById("gdprAgreeCheckbox").onchange = e => { document.getElementById("btnEnterApp").disabled = !e.target.checked; };
     document.getElementById("btnEnterApp").onclick = () => {
       state.gdprAccepted = true;
@@ -2868,18 +3161,21 @@
       const inbox = document.getElementById("notifInboxCard");
       const willOpen = !inbox.classList.contains("show");
       inbox.classList.toggle("show", willOpen);
-      renderNotificationBadgeAndInbox();
       if (willOpen) {
         const c = state.unreadNotificationsCount || 0;
         speakText(c > 0 ? `У вас ${c} непрочитаних сповіщень.` : "Список зібраних сповіщень відкрито.");
+        state.unreadNotificationsCount = 0;
+        saveState();
       }
+      renderNotificationBadgeAndInbox();
     };
 
     document.getElementById("btnMarkAllNotifsRead").onclick = () => {
+      state.notifications = [];
       state.unreadNotificationsCount = 0;
       saveState();
       renderNotificationBadgeAndInbox();
-      speakText("Лічильник сповіщень очищено.");
+      speakText("Список сповіщень очищено.");
     };
 
     document.getElementById("btnCloseNotifInbox").onclick = () => {
