@@ -45,10 +45,10 @@
     }
     button:hover:not(:disabled) { background: var(--bg-card-hover); transform: translateY(-1px); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-    button.primary { background: var(--accent); color: #fff; }
+    button.primary { background: var(--accent); color: #ffffff; }
     button.primary:hover:not(:disabled) { background: var(--accent-hover); }
     button.ghost { background: transparent; border-color: var(--border); }
-    button.danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    button.danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
     body[data-theme="light"] button.danger { color: #991b1b; }
     input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; }
     input[type="range"] { width: 100%; padding: 0; margin-top: 8px; }
@@ -56,13 +56,22 @@
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
     .overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.68); backdrop-filter: blur(4px); }
-    .overlay.splash-bg { background: radial-gradient(circle at 50% 22%, rgba(255,77,109,0.34), transparent 55%), var(--bg-main); backdrop-filter: none; }
+    .overlay.splash-bg {
+      background: radial-gradient(circle at 50% 22%, rgba(255,77,109,0.34), transparent 55%), radial-gradient(circle at 80% 80%, rgba(225,29,72,0.22), transparent 50%), var(--bg-main);
+      backdrop-filter: none;
+    }
     .overlay.hidden { display: none; }
     .splash-box, .modal-box { width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); }
 
+    .wow-hero { position: relative; width: 112px; height: 112px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; }
+    .wow-halo { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,130,155,0.65); animation: wowRipple 2.4s infinite ease-out; }
+    .wow-core { position: relative; width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(145deg, #ff4d6d, #9f1239); box-shadow: 0 0 28px rgba(225,29,72,0.65); display: flex; align-items: center; justify-content: center; color: #fff; animation: pulseBeat 2.4s infinite ease-in-out; }
+    @keyframes wowRipple { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.38); opacity: 0; } }
+    @keyframes pulseBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
     .topbar { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 20px; background: var(--bg-panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulseBeat 1.8s infinite; flex-shrink: 0; }
     .brand-title { font-weight: 800; font-size: 1.12rem; }
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -75,69 +84,91 @@
 
     .nav-btn { width: 100%; text-align: left; background: transparent; color: var(--text-main); padding: 10px 14px; border-radius: 10px; margin-bottom: 4px; font-weight: 500; }
     html[dir="rtl"] .nav-btn { text-align: right; }
-    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 700; }
+    .nav-btn.active { background: var(--accent); color: #ffffff; font-weight: 700; }
 
-    .app-shell { max-width: 1240px; width: 100%; margin: 0 auto; padding: 20px; }
+    .app-shell { max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px; }
     .main-content { display: flex; flex-direction: column; gap: 16px; }
     .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); font-size: 0.84rem; font-weight: 600; }
-    .notif-counter-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 800; }
-    .code-badge { font-family: ui-monospace, monospace; font-size: 1.1rem; font-weight: 800; padding: 10px 14px; border-radius: 12px; background: var(--bg-input); border: 1px solid var(--accent); display: inline-block; margin-top: 8px; }
-    .disclaimer { background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); border-radius: var(--radius); padding: 12px 16px; font-size: 0.88rem; }
+    .notif-counter-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #ffffff; font-size: 0.75rem; font-weight: 800; }
+    .code-badge { font-family: ui-monospace, monospace; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.1em; padding: 10px 14px; border-radius: 12px; background: var(--bg-input); border: 1px solid var(--accent); display: inline-block; margin-top: 8px; }
+    .disclaimer { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: var(--radius); padding: 12px 16px; font-size: 0.88rem; }
     .popup-banner, .notif-inbox-card { background: var(--bg-panel); border: 2px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); display: none; }
     .popup-banner.show, .notif-inbox-card.show { display: block; }
+    .notif-item-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); margin-top: 8px; }
     .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
     .panel h2 { margin: 0 0 8px; font-size: 1.35rem; }
     .muted { color: var(--text-muted); font-size: 0.9rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .metric-val { font-size: 1.45rem; font-weight: 800; margin-top: 6px; }
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
 
-    .cam-box { background: #090608; border: 1px dashed var(--border); border-radius: 14px; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    video { max-width: 100%; max-height: 230px; border-radius: 10px; }
-    .progress-bar { width: 100%; height: 10px; background: var(--bg-input); border-radius: 999px; overflow: hidden; }
+    .cam-box { background: #090608; border: 1px dashed var(--border); border-radius: 14px; min-height: 210px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    video { max-width: 100%; max-height: 235px; border-radius: 10px; }
+    .progress-bar { width: 100%; height: 10px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
     .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s linear; }
 
     .sudoku-grid { display: grid; grid-template-columns: repeat(4, 48px); gap: 6px; margin: 12px 0; }
-    .sudoku-cell { width: 48px; height: 48px; text-align: center; padding: 0; font-weight: 700; }
-    .rhythm-orb { width: 82px; height: 82px; border-radius: 50%; background: var(--bg-input); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-    .rhythm-orb.beat-active { transform: scale(1.15); background: var(--accent); color: #fff; }
-    .mood-card-btn { flex: 1 1 130px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; border-color: var(--border); background: var(--bg-input); }
+    .sudoku-cell { width: 48px; height: 48px; text-align: center; padding: 0; font-weight: 700; font-size: 1.05rem; }
+    .sudoku-cell.fixed { background: var(--bg-panel); opacity: 0.85; }
+    .rhythm-orb { width: 84px; height: 84px; border-radius: 50%; background: var(--bg-input); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.55rem; transition: 0.14s ease; }
+    .rhythm-orb.beat-active { transform: scale(1.16); background: var(--accent); color: #ffffff; }
+    .mood-card-btn { flex: 1 1 135px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; border-color: var(--border); background: var(--bg-input); }
     .mood-card-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
 
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; margin-top: 14px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
     .cal-day { padding: 12px 8px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg-card); text-align: center; font-weight: 800; }
-    .cal-day.st-ok { background: #10b981; color: #fff; }
-    .cal-day.st-warn { background: #f59e0b; color: #111827; }
-    .cal-day.st-crit { background: #ef4444; color: #fff; }
+    .cal-day.st-ok { background: #10b981; border-color: #047857; color: #ffffff; }
+    .cal-day.st-warn { background: #f59e0b; border-color: #b45309; color: #111827; }
+    .cal-day.st-crit { background: #ef4444; border-color: #991b1b; color: #ffffff; }
+    .cal-day.st-info { background: #0ea5e9; border-color: #0369a1; color: #ffffff; }
+    .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin-right: 4px; }
 
-    .chat-layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
-    .chat-messages { min-height: 200px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; }
+    .chat-layout { display: grid; grid-template-columns: 265px 1fr; gap: 16px; }
+    .contact-row { display: flex; align-items: center; gap: 6px; }
+    .contact-row .nav-btn { margin-bottom: 0; flex: 1; min-width: 0; }
+    .chat-messages { min-height: 210px; max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; }
     .msg { padding: 10px 12px; border-radius: 12px; max-width: 85%; font-size: 0.9rem; }
     .msg.in { background: var(--bg-card); align-self: flex-start; }
-    .msg.out { background: var(--accent); color: #fff; align-self: flex-end; }
+    .msg.out { background: var(--accent); color: #ffffff; align-self: flex-end; }
+    .msg.alert { background: rgba(239, 68, 68, 0.24); border: 1px solid #ef4444; align-self: stretch; max-width: 100%; }
 
-    .superprize-card { border: 2px solid var(--gold); background: linear-gradient(145deg, rgba(251,191,36,0.16), var(--bg-card)); }
+    .superprize-card { border: 2px solid var(--gold); background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), var(--bg-card)); }
     .badge.locked { opacity: 0.56; }
+    .clinic-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag-chip { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); }
+    .rest-diagram-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
 
-    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 120; background: var(--bg-panel); border: 1px solid var(--accent); padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); max-width: 360px; display: none; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 120; background: var(--bg-panel); border: 1px solid var(--accent); color: var(--text-main); padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); max-width: 360px; display: none; }
     .toast.show { display: block; }
-    @media (max-width: 860px) { .grid-2, .grid-3, .chat-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .grid-2, .grid-3, .chat-layout { grid-template-columns: 1fr; } .panel { padding: 16px; } }
   </style>
 </head>
 <body data-theme="burgundy">
-  <div id="ariaLivePolite" class="sr-only" aria-live="polite"></div>
+  <div id="ariaLivePolite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="ariaLiveAssertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
 
-  <!-- Splash -->
+  <!-- Стартове вікно -->
   <div id="splashOverlay" class="overlay splash-bg" role="dialog" aria-modal="true">
     <div class="splash-box">
+      <div class="wow-hero">
+        <div class="wow-halo"></div>
+        <div class="wow-core">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 14 C18 7, 46 7, 46 14 L49 38 C50 49, 42 56, 32 56 C22 56, 14 49, 15 38 Z" stroke-width="3" fill="rgba(255,255,255,0.12)" />
+            <path d="M32 52 L32 34" stroke-width="2.2" />
+            <path d="M32 40 C26 38, 23 32, 24 25" stroke-width="2" />
+            <path d="M32 37 C38 35, 41 29, 40 22" stroke-width="2" />
+            <circle cx="32" cy="34" r="2.2" fill="#ffd6e0" stroke="none" />
+          </svg>
+        </div>
+      </div>
       <h1 style="margin:0 0 8px; text-align:center;" data-i18n="appName">CapillaryVision Pulse</h1>
       <p class="muted" style="text-align:center;" data-i18n="splashDesc"></p>
-      <div class="disclaimer mt-16" data-i18n="disclaimer"></div>
+      <div class="disclaimer mt-16" data-i18n="splashDisclaimer"></div>
       <label class="row mt-16" style="cursor:pointer;">
         <input type="checkbox" id="gdprAgreeCheckbox" style="width:auto;" />
         <span data-i18n="gdprAgree"></span>
@@ -149,7 +180,7 @@
     </div>
   </div>
 
-  <!-- Модалка «?» (прихована пошта + журнал) -->
+  <!-- Модалка «?» (прихована пошта + локальний журнал) -->
   <div id="helpModalOverlay" class="overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="row" style="justify-content:space-between;">
@@ -160,9 +191,9 @@
       <div class="card mt-12">
         <strong data-i18n="writeTeam"></strong>
         <select id="helpTopicSelect" class="mt-12">
-          <option value="idea" data-i18n="topicIdea"></option>
-          <option value="bug" data-i18n="topicBug"></option>
-          <option value="collab" data-i18n="topicCollab"></option>
+          <option value="Побажання / ідея" data-i18n="topicIdea"></option>
+          <option value="Скарга / зауваження" data-i18n="topicBug"></option>
+          <option value="Запитання / співпраця" data-i18n="topicCollab"></option>
         </select>
         <input type="text" id="helpReplyContact" class="mt-12" data-i18n-placeholder="replyContactPh" />
         <textarea id="helpMessageInput" rows="3" class="mt-12" data-i18n-placeholder="messagePh"></textarea>
@@ -180,10 +211,23 @@
     <div class="modal-box">
       <h2 data-i18n="restTitle"></h2>
       <p id="restReasonText" class="muted"></p>
-      <ul style="padding-left:20px; font-size:0.92rem;">
-        <li data-i18n="restStep1"></li>
-        <li data-i18n="restStep2"></li>
-      </ul>
+      <div class="card mt-12">
+        <div class="rest-diagram-box">
+          <svg width="100%" height="110" viewBox="0 0 420 110" fill="none" aria-hidden="true">
+            <circle cx="85" cy="34" r="12" stroke="#ff8fa3" stroke-width="2.5" />
+            <path d="M52 72 C58 54, 112 54, 118 72" stroke="#ff8fa3" stroke-width="2.5" stroke-linecap="round" />
+            <text x="85" y="100" text-anchor="middle" fill="currentColor" font-size="11">4-6s</text>
+            <rect x="176" y="46" width="68" height="32" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.6" />
+            <text x="210" y="66" text-anchor="middle" fill="currentColor" font-size="11">Neck</text>
+            <path d="M305 68 C305 50, 345 50, 345 68 L340 84 L310 84 Z" stroke="#fbbf24" stroke-width="2.2" />
+          </svg>
+        </div>
+        <ul style="margin:10px 0 0; padding-left:20px; font-size:0.92rem;">
+          <li data-i18n="restStep1"></li>
+          <li data-i18n="restStep2"></li>
+          <li data-i18n="restStep3"></li>
+        </ul>
+      </div>
       <div class="row mt-16" style="justify-content:space-between;">
         <button class="ghost" id="btnGoAudioFromRest" data-i18n="goAudio"></button>
         <button class="primary" id="btnCloseRest" data-i18n="closeRest"></button>
@@ -198,24 +242,18 @@
       <strong data-i18n="menuLabel"></strong>
       <button class="ghost" id="btnCloseDrawer" style="padding:5px 10px;">✕</button>
     </div>
-    <button class="nav-btn active" data-tab="scan" data-i18n="nav_scan"></button>
-    <button class="nav-btn" data-tab="history" data-i18n="nav_history"></button>
-    <button class="nav-btn" data-tab="diagnostics" data-i18n="nav_diagnostics"></button>
-    <button class="nav-btn" data-tab="clinics" data-i18n="nav_clinics"></button>
-    <button class="nav-btn" data-tab="tasks" data-i18n="nav_tasks"></button>
-    <button class="nav-btn" data-tab="habits" data-i18n="nav_habits"></button>
-    <button class="nav-btn" data-tab="calendar" data-i18n="nav_calendar"></button>
-    <button class="nav-btn" data-tab="audio" data-i18n="nav_audio"></button>
-    <button class="nav-btn" data-tab="messenger" data-i18n="nav_messenger"></button>
-    <button class="nav-btn" data-tab="progress" data-i18n="nav_progress"></button>
-    <button class="nav-btn" data-tab="rewards" data-i18n="nav_rewards"></button>
-    <button class="nav-btn" data-tab="settings" data-i18n="nav_settings"></button>
-
-    <div class="card mt-16">
-      <div class="muted" style="font-size:0.8rem;" data-i18n="launchesLabel"></div>
-      <div class="metric-val" id="drawerLaunchCount">0</div>
-      <div class="muted" style="font-size:0.78rem;" id="goatCounterStatus">GoatCounter: —</div>
-    </div>
+    <button class="nav-btn active" data-tab="scan" id="nav-scan" data-i18n="nav_scan"></button>
+    <button class="nav-btn" data-tab="history" id="nav-history" data-i18n="nav_history"></button>
+    <button class="nav-btn" data-tab="diagnostics" id="nav-diagnostics" data-i18n="nav_diagnostics"></button>
+    <button class="nav-btn" data-tab="clinics" id="nav-clinics" data-i18n="nav_clinics"></button>
+    <button class="nav-btn" data-tab="tasks" id="nav-tasks" data-i18n="nav_tasks"></button>
+    <button class="nav-btn" data-tab="habits" id="nav-habits" data-i18n="nav_habits"></button>
+    <button class="nav-btn" data-tab="calendar" id="nav-calendar" data-i18n="nav_calendar"></button>
+    <button class="nav-btn" data-tab="audio" id="nav-audio" data-i18n="nav_audio"></button>
+    <button class="nav-btn" data-tab="messenger" id="nav-messenger" data-i18n="nav_messenger"></button>
+    <button class="nav-btn" data-tab="progress" id="nav-progress" data-i18n="nav_progress"></button>
+    <button class="nav-btn" data-tab="rewards" id="nav-rewards" data-i18n="nav_rewards"></button>
+    <button class="nav-btn" data-tab="settings" id="nav-settings" data-i18n="nav_settings"></button>
   </aside>
 
   <!-- Topbar -->
@@ -230,28 +268,31 @@
     </div>
     <div class="topbar-actions">
       <span class="pill" id="headerStreakPill">🔥 0</span>
-      <button class="ghost" id="btnToggleVoice">🔊</button>
+      <button class="ghost" id="btnToggleVoice" aria-pressed="true">🔊</button>
       <button class="ghost" id="btnOpenHelpModal" aria-label="Довідка">?</button>
-      <button class="ghost" id="btnToggleNotifs">🔔 <span id="notifBadgeCount" class="notif-counter-badge" style="display:none;">0</span></button>
+      <button class="ghost" id="btnEnableNotifications">🔔 <span id="notifBadgeCount" class="notif-counter-badge" style="display:none;">0</span></button>
       <button class="primary" id="btnQuickProfile" data-i18n="profileBtn"></button>
     </div>
   </header>
 
   <div class="app-shell">
     <main class="main-content">
-      <div id="popupBanner" class="popup-banner">
-        <div class="row" style="justify-content:space-between;">
-          <div><strong id="popupBannerTitle"></strong><div id="popupBannerText" class="muted"></div></div>
-          <button class="ghost" id="btnClosePopup" style="padding:5px 10px;">✕</button>
-        </div>
-      </div>
-
       <div id="notifInboxCard" class="notif-inbox-card">
         <div class="row" style="justify-content:space-between;">
           <strong data-i18n="notifsTitle"></strong>
-          <button class="ghost" id="btnClearNotifs" style="padding:4px 10px; font-size:0.8rem;" data-i18n="clearBtn"></button>
+          <div class="row">
+            <button class="ghost" id="btnMarkAllNotifsRead" style="padding:4px 10px; font-size:0.8rem;" data-i18n="clearBtn"></button>
+            <button class="ghost" id="btnCloseNotifInbox" style="padding:4px 10px; font-size:0.8rem;" data-i18n="collapseBtn"></button>
+          </div>
         </div>
-        <div id="notifInboxList" class="mt-12"></div>
+        <div id="notifInboxList"></div>
+      </div>
+
+      <div id="popupBanner" class="popup-banner">
+        <div class="row" style="justify-content:space-between; align-items:flex-start;">
+          <div style="flex:1;"><strong id="popupBannerTitle"></strong><div id="popupBannerText" class="muted"></div></div>
+          <div class="row" id="popupBannerActions"></div>
+        </div>
       </div>
 
       <div class="disclaimer" data-i18n="disclaimer"></div>
@@ -259,13 +300,16 @@
       <!-- 1. СКАНУВАННЯ -->
       <section id="tab-scan" class="panel">
         <div class="row" style="justify-content:space-between;">
-          <h2 data-i18n="nav_scan"></h2>
+          <div>
+            <h2 data-i18n="scanHeading"></h2>
+            <p class="muted" style="margin:0;" data-i18n="scanSubtitle"></p>
+          </div>
           <button class="ghost" id="btnOpenRestManual" data-i18n="restBtn"></button>
         </div>
-        <div class="grid-2 mt-12">
+        <div class="grid-2 mt-16">
           <div class="card">
             <div class="row" style="justify-content:space-between;">
-              <strong>10X MACRO</strong>
+              <strong>10X MACRO & Gatekeeper</strong>
               <span class="pill" id="gatekeeperStatus"></span>
             </div>
             <div class="cam-box mt-12">
@@ -274,7 +318,13 @@
             </div>
             <label class="row mt-12" style="cursor:pointer;"><input type="checkbox" id="chkLensFixed" style="width:auto;" /><span data-i18n="chk1"></span></label>
             <label class="row mt-12" style="cursor:pointer;"><input type="checkbox" id="chkFingerFocus" style="width:auto;" /><span data-i18n="chk2"></span></label>
-            <div class="progress-bar mt-12"><div class="progress-fill" id="scanProgressBar"></div></div>
+            <div class="mt-12">
+              <div class="row" style="justify-content:space-between; font-size:0.86rem;">
+                <span id="scanPhaseText"></span>
+                <span id="scanTimerText">0 / 30 s</span>
+              </div>
+              <div class="progress-bar mt-12"><div class="progress-fill" id="scanProgressBar"></div></div>
+            </div>
             <div class="row mt-16">
               <button class="ghost" id="btnToggleCamera" data-i18n="camBtn"></button>
               <button class="primary" id="btnStartScan" disabled data-i18n="startScanBtn"></button>
@@ -285,7 +335,7 @@
 
           <div class="card">
             <div class="row" style="justify-content:space-between;">
-              <strong data-i18n="gamesTitle"></strong>
+              <strong data-i18n="gamesHeading"></strong>
               <select id="gameSelector" style="width:auto;">
                 <option value="sudoku" data-i18n="gameSudoku"></option>
                 <option value="odd" data-i18n="gameOdd"></option>
@@ -293,9 +343,14 @@
               </select>
             </div>
             <div id="game-sudoku" class="mt-12">
+              <div class="row" style="justify-content:space-between;">
+                <span class="pill" id="sudokuLevelBadge"></span>
+                <span class="muted" id="sudokuCompletedSummary" style="font-size:0.82rem;"></span>
+              </div>
               <div class="sudoku-grid" id="sudokuBoard"></div>
               <div class="row">
                 <button class="primary" id="btnCheckSudoku" data-i18n="checkBtn"></button>
+                <button class="ghost" id="btnResetSudoku" data-i18n="resetBtn"></button>
                 <button class="ghost" id="btnSwitchSudokuLevel" data-i18n="nextBoardBtn"></button>
               </div>
               <div id="sudokuFeedback" class="muted mt-12"></div>
@@ -304,9 +359,16 @@
               <p id="oddPromptText" class="muted"></p>
               <div class="row" id="oddOptionsRow"></div>
               <div id="oddExplanationBox" class="muted mt-12"></div>
+              <button class="ghost mt-12" id="btnNextOddRound" data-i18n="nextBtn"></button>
             </div>
             <div id="game-rhythm" class="mt-12" style="display:none;">
-              <div class="row"><div class="rhythm-orb" id="rhythmOrb">♪</div><div id="rhythmScoreText">0 / 8</div></div>
+              <div class="row">
+                <div class="rhythm-orb" id="rhythmOrb">♪</div>
+                <div>
+                  <div id="rhythmScoreText" style="font-weight:700;">0 / 8</div>
+                  <div class="muted" id="rhythmStatusText"></div>
+                </div>
+              </div>
               <div class="row mt-12">
                 <button class="ghost" id="btnStartRhythm" data-i18n="startBtn"></button>
                 <button class="primary" id="btnTapRhythm" disabled data-i18n="tapBtn"></button>
@@ -317,16 +379,17 @@
 
         <div class="grid-2 mt-16">
           <div class="card">
-            <strong data-i18n="moodTitle"></strong>
+            <strong data-i18n="moodHeading"></strong>
             <div class="row mt-12">
-              <button type="button" class="mood-card-btn" data-mood="calm" data-i18n="moodCalm"></button>
-              <button type="button" class="mood-card-btn" data-mood="energy" data-i18n="moodEnergy"></button>
-              <button type="button" class="mood-card-btn" data-mood="stress" data-i18n="moodStress"></button>
-              <button type="button" class="mood-card-btn" data-mood="tired" data-i18n="moodTired"></button>
+              <button type="button" class="mood-card-btn" data-mood="Спокійно" data-desc="Рівний стан."><span>😌</span><span data-i18n="moodCalm"></span></button>
+              <button type="button" class="mood-card-btn" data-mood="Енергійно" data-desc="Бадьорість."><span>⚡</span><span data-i18n="moodEnergy"></span></button>
+              <button type="button" class="mood-card-btn" data-mood="Напружено" data-desc="Навантаження."><span>🌪️</span><span data-i18n="moodStress"></span></button>
+              <button type="button" class="mood-card-btn" data-mood="Втома / спазм" data-desc="Потрібна пауза."><span>🌧️</span><span data-i18n="moodTired"></span></button>
             </div>
+            <div id="moodExplanationText" class="muted mt-12"></div>
           </div>
           <div class="card">
-            <div class="row" style="justify-content:space-between;"><strong data-i18n="factTitle"></strong><button class="ghost" id="btnNextFact" style="padding:5px 10px;" data-i18n="nextBtn"></button></div>
+            <div class="row" style="justify-content:space-between;"><strong data-i18n="factHeading"></strong><button class="ghost" id="btnNextFact" style="padding:5px 10px;" data-i18n="nextBtn"></button></div>
             <p id="clinicalFactText" class="mt-12"></p>
           </div>
         </div>
@@ -335,32 +398,44 @@
       <!-- 2. ІСТОРІЯ -->
       <section id="tab-history" class="panel" style="display:none;">
         <div class="row" style="justify-content:space-between;">
-          <h2 data-i18n="nav_history"></h2>
-          <button class="danger" id="btnClearHistory" data-i18n="clearBtn"></button>
+          <div><h2 data-i18n="historyHeading"></h2><p class="muted" style="margin:0;" data-i18n="historySubtitle"></p></div>
+          <div class="row">
+            <select id="historyFilter" style="width:auto;">
+              <option value="all" data-i18n="filterAll"></option>
+              <option value="normal" data-i18n="filterNormal"></option>
+              <option value="elevated" data-i18n="filterElevated"></option>
+            </select>
+            <button class="danger" id="btnClearHistory" data-i18n="clearBtn"></button>
+          </div>
         </div>
-        <div class="card mt-12"><canvas id="historyChart" width="820" height="190" style="width:100%; height:190px;"></canvas></div>
-        <div id="historyList" class="mt-12" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div class="card mt-16"><strong data-i18n="chartTitle"></strong><canvas id="historyChart" width="820" height="200" style="width:100%; height:200px; margin-top:10px;"></canvas></div>
+        <div id="historyList" class="mt-16" style="display:flex; flex-direction:column; gap:10px;"></div>
       </section>
 
       <!-- 3. ДІАГНОСТИКА -->
       <section id="tab-diagnostics" class="panel" style="display:none;">
-        <h2 data-i18n="nav_diagnostics"></h2>
-        <div class="grid-3 mt-12">
+        <h2 data-i18n="diagHeading"></h2>
+        <p class="muted" data-i18n="diagSubtitle"></p>
+        <div class="grid-3 mt-16">
           <div class="card"><div class="muted" data-i18n="bioAgeLabel"></div><div class="metric-val" id="diagBioAge">--</div></div>
           <div class="card"><div class="muted" data-i18n="toneLabel"></div><div class="metric-val" id="diagTone">--</div></div>
           <div class="card"><div class="muted" data-i18n="spasmLabel"></div><div class="metric-val" id="diagSpasm">--</div></div>
         </div>
+        <div class="card mt-16"><p id="diagSummaryText" class="muted" style="margin:0;"></p></div>
         <div class="card mt-16">
-          <label for="forecastMonths"><span data-i18n="forecastLabel"></span> <strong id="forecastMonthsLabel">6</strong></label>
-          <input type="range" id="forecastMonths" min="1" max="12" value="6" />
-          <div id="forecastResultText" class="mt-12"></div>
+          <strong data-i18n="forecastTitle"></strong>
+          <div class="mt-12"><label for="forecastMonths"><span data-i18n="forecastLabel"></span> <strong id="forecastMonthsLabel">6 міс.</strong></label><input type="range" id="forecastMonths" min="1" max="12" value="6" /></div>
+          <div id="forecastResultText" class="mt-12" style="font-weight:600;"></div>
         </div>
       </section>
 
       <!-- 4. ЛІКАРНІ ТА СЕРВІСИ -->
       <section id="tab-clinics" class="panel" style="display:none;">
-        <h2 data-i18n="nav_clinics"></h2>
-        <div class="card mt-12">
+        <div class="row" style="justify-content:space-between;">
+          <div><h2 data-i18n="clinicsHeading"></h2><p class="muted" style="margin:0;" data-i18n="clinicsSubtitle"></p></div>
+          <button class="ghost" id="btnCopyReportForClinic" data-i18n="copyReportBtn"></button>
+        </div>
+        <div class="card mt-16">
           <div class="grid-3">
             <select id="clinicCountrySelect">
               <option value="all" data-i18n="allCountries"></option>
@@ -378,34 +453,62 @@
               <option value="neurology" data-i18n="specNeuro"></option>
               <option value="gym" data-i18n="specGym"></option>
             </select>
-            <input type="text" id="clinicCityFilter" data-i18n-placeholder="cityFilterPh" />
+            <select id="clinicOwnershipSelect">
+              <option value="all" data-i18n="ownerAll"></option>
+              <option value="public" data-i18n="ownerPublic"></option>
+              <option value="private" data-i18n="ownerPrivate"></option>
+            </select>
           </div>
+          <div class="grid-3 mt-12">
+            <select id="clinicBookingSelect">
+              <option value="all" data-i18n="bookAll"></option>
+              <option value="yes" data-i18n="bookYes"></option>
+              <option value="no" data-i18n="bookNo"></option>
+            </select>
+            <input type="text" id="clinicCityFilter" data-i18n-placeholder="cityFilterPh" />
+            <button class="primary" id="btnSearchClinicsByCriteria" data-i18n="searchCriteriaBtn"></button>
+          </div>
+          <div class="muted mt-12" id="clinicsCriteriaSummary"></div>
         </div>
         <div id="clinicsList" class="grid-2 mt-16"></div>
       </section>
 
       <!-- 5. ЗАВДАННЯ -->
       <section id="tab-tasks" class="panel" style="display:none;">
-        <h2 data-i18n="nav_tasks"></h2>
-        <div id="tasksList" class="mt-12" style="display:flex; flex-direction:column; gap:8px;"></div>
-        <div class="row mt-12"><input type="text" id="newTaskInput" style="flex:1;" /><button class="primary" id="btnAddTask" data-i18n="addBtn"></button></div>
+        <div class="row" style="justify-content:space-between;">
+          <div><h2 data-i18n="tasksHeading"></h2><p class="muted" style="margin:0;" id="tasksProgressSummary"></p></div>
+          <button class="ghost" id="btnResetTasks" data-i18n="resetTasksBtn"></button>
+        </div>
+        <div id="tasksList" class="mt-16" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <div class="row mt-16"><input type="text" id="newTaskInput" style="flex:1;" /><button class="primary" id="btnAddTask" data-i18n="addBtn"></button></div>
       </section>
 
       <!-- 6. ЗВИЧКИ -->
       <section id="tab-habits" class="panel" style="display:none;">
-        <h2 data-i18n="nav_habits"></h2>
-        <div class="row mt-12">
+        <h2 data-i18n="habitsHeading"></h2>
+        <div class="card mt-12 row">
           <label class="row" style="cursor:pointer;"><input type="checkbox" id="chkTrackingReminder" style="width:auto;" /><span data-i18n="reminderToggle"></span></label>
+          <select id="reminderIntervalSec" style="width:auto;">
+            <option value="30">30 s</option><option value="1800">30 min</option><option value="3600" selected>1 h</option>
+          </select>
           <button class="ghost" id="btnTestReminderNow" data-i18n="testReminderBtn"></button>
         </div>
-        <div class="row mt-12"><input type="text" id="newHabitInput" style="flex:1;" /><button class="primary" id="btnAddHabit" data-i18n="addBtn"></button></div>
+        <div class="row mt-16"><input type="text" id="newHabitInput" style="flex:1;" /><button class="primary" id="btnAddHabit" data-i18n="addBtn"></button></div>
         <div id="habitsGrid" class="grid-2 mt-16"></div>
       </section>
 
       <!-- 7. КАЛЕНДАР -->
       <section id="tab-calendar" class="panel" style="display:none;">
         <div class="row" style="justify-content:space-between;">
-          <h2 data-i18n="nav_calendar"></h2>
+          <div>
+            <h2 data-i18n="calendarHeading"></h2>
+            <p class="muted" style="margin:0;">
+              <span class="legend-dot" style="background:#10b981;"></span>OK ·
+              <span class="legend-dot" style="background:#f59e0b;"></span>WARN ·
+              <span class="legend-dot" style="background:#ef4444;"></span>CRIT ·
+              <span class="legend-dot" style="background:#0ea5e9;"></span>ACT
+            </p>
+          </div>
           <div class="row"><button class="ghost" id="btnPrevMonth">←</button><strong id="calendarMonthTitle"></strong><button class="ghost" id="btnNextMonth">→</button></div>
         </div>
         <div class="cal-grid" id="calendarGrid"></div>
@@ -414,129 +517,170 @@
 
       <!-- 8. АУДІОРЕЛАКС -->
       <section id="tab-audio" class="panel" style="display:none;">
-        <h2 data-i18n="nav_audio"></h2>
-        <div class="grid-2 mt-12">
+        <h2 data-i18n="audioHeading"></h2>
+        <div class="card mt-16 row">
+          <select id="relaxTimerMinutes" style="width:auto;"><option value="1">1 min</option><option value="3">3 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select>
+          <button class="primary" id="btnStartRelaxTimer" data-i18n="startTimerBtn"></button>
+          <button class="ghost" id="btnStopAllAudio" data-i18n="stopAudioBtn"></button>
+          <span class="pill" id="relaxTimerDisplay"></span>
+        </div>
+        <div class="grid-2 mt-16">
           <div class="card">
-            <select id="freqSelect"><option value="432">432 Hz</option><option value="528">528 Hz</option><option value="174">174 Hz</option></select>
-            <button class="primary mt-12" id="btnToggleTone" data-i18n="toneBtn"></button>
-            <input type="range" id="toneVolume" min="0" max="100" value="25" />
+            <div class="row">
+              <select id="freqSelect" style="width:auto;"><option value="432">432 Hz</option><option value="528">528 Hz</option><option value="174">174 Hz</option></select>
+              <button class="primary" id="btnToggleTone" data-i18n="toneBtn"></button>
+            </div>
+            <label class="mt-12" style="display:block;"><span id="toneVolLabel">25%</span><input type="range" id="toneVolume" min="0" max="100" value="25" /></label>
           </div>
           <div class="card">
-            <select id="natureSelect"><option value="rain">Rain</option><option value="waves">Waves</option><option value="wind">Wind</option></select>
-            <button class="primary mt-12" id="btnToggleNature" data-i18n="natureBtn"></button>
-            <button class="ghost mt-12" id="btnStopAllAudio" data-i18n="stopAudioBtn"></button>
+            <div class="row">
+              <select id="natureSelect" style="width:auto;"><option value="rain">Rain</option><option value="waves">Waves</option><option value="wind">Wind</option></select>
+              <button class="primary" id="btnToggleNature" data-i18n="natureBtn"></button>
+            </div>
+            <input type="file" id="customAudioInput" accept=".mp3,.wav,audio/*" class="mt-12" />
+            <audio id="customAudioPlayer" controls style="width:100%; margin-top:8px; display:none;"></audio>
           </div>
         </div>
       </section>
 
       <!-- 9. МЕСЕНДЖЕР -->
       <section id="tab-messenger" class="panel" style="display:none;">
-        <h2 data-i18n="nav_messenger"></h2>
-        <div class="card mt-12">
-          <div class="grid-2">
-            <input type="text" id="contactCodeInput" placeholder="CV-XXXX-XXXX" />
+        <h2 data-i18n="messengerHeading"></h2>
+        <div class="card mt-16">
+          <div class="row" style="justify-content:space-between;"><strong>Code Link</strong><span class="pill" id="cloudSyncStatusPill">Relay</span></div>
+          <div class="grid-2 mt-12">
+            <input type="text" id="contactCodeInput" placeholder="CV-8K4M-92PL" style="text-transform:uppercase;" />
+            <select id="codeContactRole"><option value="Рідні">Рідні</option><option value="Лікар-кардіолог">Лікар-кардіолог</option></select>
+            <input type="text" id="codeContactAlias" placeholder="Alias" />
             <button class="primary" id="btnSendConnectionRequest" data-i18n="connectBtn"></button>
           </div>
+          <div id="incomingRequestsBox" class="mt-12"></div>
         </div>
         <div class="chat-layout mt-16">
           <div class="card" id="chatContactsList"></div>
           <div class="card">
-            <strong id="activeChatTitle"></strong>
+            <div class="row" style="justify-content:space-between;">
+              <div><strong id="activeChatTitle"></strong><div class="muted" id="activeChatStatus" style="font-size:0.8rem;"></div></div>
+              <div class="row">
+                <button class="ghost" id="btnSendSummaryReport" style="padding:6px 12px;" data-i18n="reportBtn"></button>
+                <button class="danger" id="btnDeleteActiveChat" style="padding:6px 12px; display:none;">✕</button>
+              </div>
+            </div>
             <div class="chat-messages mt-12" id="chatMessages"></div>
-            <div class="row mt-12"><input type="text" id="chatInput" style="flex:1;" /><button class="primary" id="btnSendChat" data-i18n="sendBtn"></button></div>
+            <div class="row mt-12"><input type="text" id="chatInput" style="flex:1;" /><button class="primary" id="btnSendChat" data-i18n="sendChatBtn"></button></div>
           </div>
         </div>
       </section>
 
       <!-- 10. ПРОГРЕС -->
       <section id="tab-progress" class="panel" style="display:none;">
-        <h2 data-i18n="nav_progress"></h2>
-        <div class="grid-3 mt-12">
+        <h2 data-i18n="progressHeading"></h2>
+        <div class="grid-3 mt-16">
           <div class="card"><div class="muted" data-i18n="ecoPaper"></div><div class="metric-val" id="ecoPaperVal">0</div></div>
           <div class="card"><div class="muted">CO₂</div><div class="metric-val" id="ecoCo2Val">0.00 kg</div></div>
           <div class="card"><div class="muted" data-i18n="ecoScans"></div><div class="metric-val" id="ecoScansVal">0</div></div>
+        </div>
+        <div class="card mt-16">
+          <strong data-i18n="baselineTitle"></strong>
+          <textarea id="baselineNotesInput" rows="3" class="mt-12"></textarea>
+          <div class="row mt-12"><button class="primary" id="btnSaveBaseline" data-i18n="saveBaselineBtn"></button><span id="baselineSavedBadge" class="muted"></span></div>
         </div>
       </section>
 
       <!-- 11. НАГОРОДИ -->
       <section id="tab-rewards" class="panel" style="display:none;">
-        <h2 data-i18n="nav_rewards"></h2>
-        <div id="superPrizeBox" class="card superprize-card mt-12"></div>
+        <h2 data-i18n="rewardsHeading"></h2>
+        <div class="grid-2 mt-16">
+          <div class="card"><div class="muted">🔥 STREAK</div><div class="metric-val" id="rewardCurrentStreak">0</div></div>
+          <div class="card"><div class="muted">🏅 BEST</div><div class="metric-val" id="rewardBestStreak">0</div></div>
+        </div>
+        <div id="superPrizeBox" class="card superprize-card mt-16"></div>
         <div id="rewardsGrid" class="grid-3 mt-16"></div>
       </section>
 
       <!-- 12. НАЛАШТУВАННЯ -->
       <section id="tab-settings" class="panel" style="display:none;">
-        <h2 data-i18n="nav_settings"></h2>
-        <div class="grid-2 mt-12">
+        <h2 data-i18n="settingsHeading"></h2>
+        <p class="muted" data-i18n="settingsSubtitle"></p>
+        <div class="grid-2 mt-16">
           <div class="card">
-            <input type="text" id="profFullName" data-i18n-placeholder="namePh" />
-            <input type="email" id="profEmail" class="mt-12" placeholder="Email" />
-            <div class="code-badge" id="personalCodeDisplay"></div>
-            <button class="primary mt-12" id="btnSaveProfile" data-i18n="saveBtn"></button>
+            <div class="grid-2">
+              <input type="text" id="profFullName" placeholder="ПІБ *" />
+              <input type="tel" id="profPhone" placeholder="+380..." />
+              <input type="email" id="profEmail" placeholder="Email *" />
+              <input type="text" id="profOccupation" placeholder="Сфера *" />
+              <input type="number" id="profHeight" placeholder="cm" />
+              <input type="number" id="profWeight" placeholder="kg" />
+            </div>
+            <div class="card mt-12"><strong>BMI:</strong> <span id="profBmiValue">--</span></div>
+            <button class="primary mt-12" id="btnSaveProfileData" data-i18n="saveProfileBtn"></button>
           </div>
           <div class="card">
-            <select id="themeSelect">
-              <option value="burgundy" data-i18n="themeBurgundy"></option>
-              <option value="navy" data-i18n="themeNavy"></option>
-              <option value="light" data-i18n="themeLight"></option>
-            </select>
-            <select id="langSelect" class="mt-12">
-              <option value="uk">Українська</option>
-              <option value="en">English</option>
-              <option value="ru">Русский</option>
-              <option value="de">Deutsch</option>
-              <option value="es">Español</option>
-              <option value="fr">Français</option>
-              <option value="it">Italiano</option>
-              <option value="pl">Polski</option>
-              <option value="pt">Português</option>
-              <option value="tr">Türkçe</option>
-              <option value="ar">العربية</option>
-              <option value="hi">हिन्दी</option>
-              <option value="zh">中文</option>
-              <option value="ja">日本語</option>
-              <option value="ko">한국어</option>
-            </select>
-            <div class="row mt-16">
-              <button class="ghost" id="btnExportJson" data-i18n="exportBtn"></button>
-              <button class="danger" id="btnDeleteAllData" data-i18n="deleteAllBtn"></button>
+            <div id="personalCodeLocked" class="muted">ПІБ, Email, Сфера → Code</div>
+            <div id="personalCodeUnlocked" style="display:none;">
+              <div class="code-badge" id="personalCodeDisplay"></div>
+              <button class="ghost mt-12" id="btnCopyPersonalCode" data-i18n="copyCodeBtn"></button>
             </div>
+          </div>
+        </div>
+        <div class="card mt-16">
+          <label class="row" style="cursor:pointer;"><input type="checkbox" id="chkVoiceAssistEnabled" style="width:auto;" /><span data-i18n="voiceLabel"></span></label>
+          <select id="themeSelect" class="mt-12">
+            <option value="burgundy" data-i18n="themeBurgundy"></option>
+            <option value="navy" data-i18n="themeNavy"></option>
+            <option value="light" data-i18n="themeLight"></option>
+          </select>
+          <select id="langSelect" class="mt-12">
+            <option value="uk">Українська (UA)</option><option value="en">English (EN)</option><option value="ru">Русский (RU)</option>
+            <option value="de">Deutsch (DE)</option><option value="es">Español (ES)</option><option value="fr">Français (FR)</option>
+            <option value="it">Italiano (IT)</option><option value="pl">Polski (PL)</option><option value="pt">Português (PT)</option>
+            <option value="tr">Türkçe (TR)</option><option value="ar">العربية (AR)</option><option value="hi">हिन्दी (HI)</option>
+            <option value="zh">中文 (ZH)</option><option value="ja">日本語 (JA)</option><option value="ko">한국어 (KO)</option>
+          </select>
+          <div class="row mt-16">
+            <button class="ghost" id="btnExportJson" data-i18n="exportBtn"></button>
+            <button class="danger" id="btnDeleteAllData" data-i18n="deleteAllBtn"></button>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <div id="toastBox" class="toast"></div>
+  <div id="toastBox" class="toast" role="status"></div>
 
   <script>
-    const STORAGE_KEY = "capillaryvision_pulse_v12";
-    const DISPATCH_MAIL = ["ailusova23", "gmail.com"].join("@");
-    const GOATCOUNTER_ENDPOINT = ""; // Наприклад: "https://<код>.goatcounter.com/count"
+    const STORAGE_KEY = "capillaryvision_pulse_v13";
+    const SUPPORT_DISPATCH_TARGET = ["ailusova23", "gmail.com"].join("@");
+    const CLOUD_RELAY_BASES = ["https://ntfy.sh", "https://relay.capillaryvision-pulse.org"];
+    const CLOUD_TOPIC_PREFIX = "capillaryvision-pulse-v1-";
 
     const PLACES_DIRECTORY = [
-      { country: "Україна", city: "Харків", name: "ДУ «Національний інститут терапії ім. Л.Т. Малої»", spec: "cardiology", labelKey: "specCardio", addr: "просп. Любові Малої, 2-А" },
-      { country: "Україна", city: "Харків", name: "Клініка флебології та судинної хірургії", spec: "phlebology", labelKey: "specPhleb", addr: "Харків" },
-      { country: "Україна", city: "Харків", name: "Центр психологічної підтримки та когнітивної терапії", spec: "psychology", labelKey: "specPsych", addr: "Харків" },
-      { country: "Україна", city: "Харків", name: "Тренажерний зал та зона кардіо-відновлення", spec: "gym", labelKey: "specGym", addr: "Харків" },
-      { country: "Україна", city: "Київ", name: "ННЦ «Інститут кардіології ім. М.Д. Стражеска»", spec: "cardiology", labelKey: "specCardio", addr: "вул. Святослава Хороброго, 5" },
-      { country: "Україна", city: "Львів", name: "Центр неврології та судинної реабілітації", spec: "neurology", labelKey: "specNeuro", addr: "Львів" },
-      { country: "Польща", city: "Краків", name: "Klinika Flebologii i Chirurgii Naczyniowej", spec: "phlebology", labelKey: "specPhleb", addr: "Kraków" },
-      { country: "Польща", city: "Варшава", name: "Centrum Psychoterapii i Zdrowia Psychicznego", spec: "psychology", labelKey: "specPsych", addr: "Warszawa" },
-      { country: "Німеччина", city: "Берлін", name: "Gefäßmedizin & Kardiologie Ambulanz", spec: "cardiology", labelKey: "specCardio", addr: "Berlin" },
-      { country: "Чехія", city: "Прага", name: "Neurologické a rehabilitační centrum", spec: "neurology", labelKey: "specNeuro", addr: "Praha" },
-      { country: "Румунія", city: "Бухарест", name: "Centru de Recuperare Medicală și Fitness", spec: "gym", labelKey: "specGym", addr: "București" }
+      { country: "Україна", city: "Харків", name: "ДУ «Національний інститут терапії ім. Л.Т. Малої НАМН України»", ownership: "public", levelScore: 3, spec: "cardiology", labelKey: "specCardio", booking: true, addr: "просп. Любові Малої, 2-А, Харків" },
+      { country: "Україна", city: "Харків", name: "Клініка флебології та судинної хірургії (довідково)", ownership: "private", levelScore: 2, spec: "phlebology", labelKey: "specPhleb", booking: true, addr: "Харків" },
+      { country: "Україна", city: "Харків", name: "Центр психологічної підтримки та когнітивної терапії", ownership: "public", levelScore: 2, spec: "psychology", labelKey: "specPsych", booking: true, addr: "Харків" },
+      { country: "Україна", city: "Харків", name: "Тренажерний зал та кардіо-відновлення", ownership: "private", levelScore: 1, spec: "gym", labelKey: "specGym", booking: false, addr: "Харків" },
+      { country: "Україна", city: "Київ", name: "ННЦ «Інститут кардіології ім. М.Д. Стражеска»", ownership: "public", levelScore: 3, spec: "cardiology", labelKey: "specCardio", booking: true, addr: "вул. Святослава Хороброго, 5, Київ" },
+      { country: "Україна", city: "Львів", name: "Центр неврології та судинної реабілітації", ownership: "public", levelScore: 2, spec: "neurology", labelKey: "specNeuro", booking: true, addr: "Львів" },
+      { country: "Польща", city: "Краків", name: "Klinika Flebologii i Chirurgii Naczyniowej", ownership: "private", levelScore: 2, spec: "phlebology", labelKey: "specPhleb", booking: true, addr: "Kraków, Polska" },
+      { country: "Польща", city: "Варшава", name: "Centrum Psychoterapii i Zdrowia Psychicznego", ownership: "public", levelScore: 2, spec: "psychology", labelKey: "specPsych", booking: true, addr: "Warszawa, Polska" },
+      { country: "Німеччина", city: "Берлін", name: "Gefäßmedizin & Kardiologie Ambulanz", ownership: "private", levelScore: 3, spec: "cardiology", labelKey: "specCardio", booking: true, addr: "Berlin, Deutschland" },
+      { country: "Чехія", city: "Прага", name: "Neurologické a rehabilitační centrum", ownership: "public", levelScore: 2, spec: "neurology", labelKey: "specNeuro", booking: true, addr: "Praha, Česko" },
+      { country: "Румунія", city: "Бухарест", name: "Centru de Recuperare Medicală și Fitness", ownership: "private", levelScore: 1, spec: "gym", labelKey: "specGym", booking: false, addr: "București, România" }
     ];
 
-    const SUDOKU_BOARDS = [
-      { puzzle: [[1,0,3,0],[0,4,0,2],[2,0,4,0],[0,3,0,1]], sol: [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]] },
-      { puzzle: [[0,2,0,4],[3,0,1,0],[0,4,0,2],[2,0,4,0]], sol: [[1,2,3,4],[3,4,1,2],[4,3,2,1],[2,1,4,3]] },
-      { puzzle: [[4,0,2,0],[0,1,0,3],[3,0,1,0],[0,2,0,4]], sol: [[4,3,2,1],[2,1,4,3],[3,4,1,2],[1,2,3,4]] }
+    const CLINICAL_FACTS = [
+      "Капіляри забезпечують обмін кисню та поживних речовин безпосередньо у тканинах.",
+      "Короткі перерви кожні 45–60 хвилин біля екрана допомагають зняти статичне напруження.",
+      "Повільне дихання з подовженим видихом підтримує спокійніший режим нервової системи."
     ];
-    const FACTS = [
-      "Капіляри забезпечують обмін кисню безпосередньо у тканинах та реагують на стрес.",
-      "Короткі паузи з розслабленням плечей і кистей знижують статичне напруження."
+    const ODD_ROUNDS = [
+      { prompt: "Який елемент зайвий серед факторів відновлення?", options: ["💧 Вода", "🌿 Дихання", "🛌 Сон", "⚡ Перевтома"], odd: 3, explain: "Перевтома виснажує, а вода, дихання та сон відновлюють." },
+      { prompt: "Що не належить до м'якого розвантаження?", options: ["🚶 Прогулянка", "🎧 Звуки природи", "☕ 5-та кава", "🧘 Розминка"], odd: 2, explain: "Надлишок кофеїну посилює напруження." }
+    ];
+    const SUDOKU_LEVELS = [
+      { puzzle: [[1,0,3,0],[0,4,0,2],[2,0,4,0],[0,3,0,1]], solution: [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]] },
+      { puzzle: [[0,2,0,4],[3,0,1,0],[0,4,0,2],[2,0,4,0]], solution: [[1,2,3,4],[3,4,1,2],[4,3,2,1],[2,1,4,3]] },
+      { puzzle: [[4,0,2,0],[0,1,0,3],[3,0,1,0],[0,2,0,4]], solution: [[4,3,2,1],[2,1,4,3],[3,4,1,2],[1,2,3,4]] }
     ];
 
     function genCode() {
@@ -547,22 +691,34 @@
 
     function createDefaultState() {
       return {
-        gdprAccepted: false, activeTab: "scan", launches: 0, calendarMonthOffset: 0, factIndex: 0, sudokuIdx: 0,
-        settings: { theme: "burgundy", lang: "uk", voiceEnabled: true, trackingReminder: false },
+        gdprAccepted: false, activeTab: "scan", calendarMonthOffset: 0, factIndex: 0, oddIndexRound: 0,
+        sudokuLevelIndex: 0, sudokuSolvedLevels: [], demoPreviewBookUnlocked: false,
+        unreadNotificationsCount: 0, notifications: [],
+        settings: { theme: "burgundy", lang: "uk", voiceEnabled: true, trackingReminderEnabled: false, reminderIntervalSec: 3600 },
         profile: {
-          personalCode: genCode(), fullName: "", email: "", mood: "", scans: [], tickets: [], notifications: [],
-          tasks: [{ id: "t1", title: "Вода 2 л", done: false }, { id: "t2", title: "Дихання 3 хв", done: false }],
-          habits: [{ id: "h1", title: "Водний баланс", count: 0 }],
-          contacts: [{ id: "c_ai", name: "AI Assistant", role: "AI", code: "AI-CORE" }],
-          activeChatId: "c_ai",
-          chats: { c_ai: [{ sender: "in", text: "CapillaryVision Pulse AI ready." }] }
+          personalCode: genCode(), completed: false, fullName: "", phone: "", email: "", occupation: "", heightCm: "", weightKg: "",
+          mood: "", moodDesc: "", baselineNotes: "", scans: [], tickets: [],
+          tasks: [
+            { id: "t1", title: "Норма води (до 2 л)", done: false },
+            { id: "t2", title: "3 хв глибокого дихання", done: false },
+            { id: "t3", title: "Розминка / рух", done: false }
+          ],
+          habits: [
+            { id: "h1", title: "Без зайвого кофеїну", count: 0 },
+            { id: "h2", title: "Водний баланс дня", count: 0 }
+          ],
+          contacts: [{ id: "c_ai", name: "ШІ-асистент", role: "Базовий ШІ-помічник", code: "AI-CORE", status: "accepted" }],
+          incomingRequests: [], activeChatId: "c_ai",
+          chats: { c_ai: [{ sender: "in", text: "Вітаю! Я — ШІ-асистент CapillaryVision Pulse." }] }
         }
       };
     }
 
     let state = loadState();
-    let audioCtx = null, toneOsc = null, toneGain = null, natureSrc = null, scanTimer = null, camStream = null;
-    let rhythmTimer = null, rhythmCount = 0, rhythmHits = 0, rhythmCanTap = false;
+    let audioCtx = null, toneOsc = null, toneGain = null, natureSource = null, natureModTimer = null, relaxCountdown = null;
+    let scanInterval = null, cameraStream = null, reminderTimer = null, cloudPollTimer = null;
+    let rhythmTimer = null, rhythmBeatCount = 0, rhythmHits = 0, rhythmCanTap = false, deferredInstallPrompt = null;
+    let lastRelayTimestamp = Math.floor(Date.now() / 1000) - 300, seenRelayIds = new Set();
 
     function loadState() {
       try {
@@ -574,7 +730,6 @@
     }
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
     function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-    function toast(msg) { const b = document.getElementById("toastBox"); b.textContent = msg; b.classList.add("show"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("show"), 3200); }
     const t = key => window.CV_I18N ? window.CV_I18N.get(state.settings.lang, key) : key;
 
     function ensureAudio() {
@@ -590,19 +745,19 @@
         osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + ms / 1000);
       } catch {}
     }
-
-    function applyThemeAndLang() {
-      document.body.setAttribute("data-theme", state.settings.theme || "burgundy");
-      if (window.CV_I18N) window.CV_I18N.applyDom(state.settings.lang || "uk");
-      document.getElementById("btnToggleVoice").textContent = state.settings.voiceEnabled ? "🔊" : "🔇";
+    function speakText(text, urgent = false) {
+      const live = document.getElementById(urgent ? "ariaLiveAssertive" : "ariaLivePolite");
+      if (live) live.textContent = text;
+      if (!state.settings.voiceEnabled || !("speechSynthesis" in window) || !text) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = state.settings.lang || "uk"; window.speechSynthesis.speak(u); } catch {}
     }
+    function showToast(msg) { const b = document.getElementById("toastBox"); b.textContent = msg; b.classList.add("show"); speakText(msg); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("show"), 3400); }
 
     function setDrawerOpen(open) {
       document.getElementById("sidebarDrawer").classList.toggle("open", open);
       document.getElementById("drawerBackdrop").classList.toggle("open", open);
       document.getElementById("btnOpenDrawer").setAttribute("aria-expanded", String(open));
     }
-
     function switchTab(tab) {
       state.activeTab = tab; saveState();
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -610,59 +765,77 @@
       setDrawerOpen(false);
     }
 
+    function pushNotif(title, text, tab = "messenger") {
+      state.notifications.unshift({ title, text, tab, time: new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" }) });
+      state.unreadNotificationsCount = Number(state.unreadNotificationsCount || 0) + 1;
+      saveState(); renderNotifs();
+    }
+    function renderNotifs() {
+      const c = Number(state.unreadNotificationsCount || 0);
+      const badge = document.getElementById("notifBadgeCount"); badge.textContent = String(c); badge.style.display = c ? "inline-flex" : "none";
+      const list = document.getElementById("notifInboxList"); list.innerHTML = "";
+      state.notifications.slice(0, 10).forEach(n => {
+        const row = document.createElement("div"); row.className = "notif-item-row";
+        row.innerHTML = `<div><strong>${escapeHtml(n.title)}</strong> <span class="muted">${escapeHtml(n.time)}</span><div class="muted">${escapeHtml(n.text)}</div></div><button class="primary" style="padding:5px 10px;">→</button>`;
+        row.querySelector("button").onclick = () => { document.getElementById("notifInboxCard").classList.remove("show"); switchTab(n.tab || "scan"); };
+        list.appendChild(row);
+      });
+    }
+
     function updateGatekeeper() {
       const ready = document.getElementById("chkLensFixed").checked && document.getElementById("chkFingerFocus").checked;
       document.getElementById("btnStartScan").disabled = !ready;
       document.getElementById("gatekeeperStatus").textContent = ready ? t("gateReady") : t("gateWait");
+      document.getElementById("scanPhaseText").textContent = ready ? t("gateReady") : t("gateWait");
     }
 
-    function recordScan(tone, bioAge, spasm) {
-      const entry = { tone, bioAge, spasm, dateISO: new Date().toISOString().slice(0,10), ts: new Date().toLocaleString() };
+    function recordScan(entry) {
       state.profile.scans.unshift(entry);
-      state.profile.notifications.unshift(`${entry.ts}: ${tone}% / ${spasm}`);
+      pushNotif("Scan", `${entry.tone}% · ${entry.spasm}`, "history");
       saveState(); renderAll();
-      const box = document.getElementById("scanResultBox");
-      box.style.display = "block";
-      box.innerHTML = `<strong>${entry.ts}</strong> — ${t("toneLabel")}: <strong>${tone}%</strong> · ${t("bioAgeLabel")}: <strong>${bioAge}</strong> · ${t("spasmLabel")}: <strong>${spasm}</strong>`;
-      if (tone < 75) {
-        document.getElementById("restReasonText").textContent = `${tone}% / ${spasm}`;
-        document.getElementById("restOverlay").classList.remove("hidden");
-      }
+      const box = document.getElementById("scanResultBox"); box.style.display = "block";
+      box.innerHTML = `<strong>${entry.timestamp}</strong> — ${entry.tone}% · ${entry.bioAge}y · ${entry.spasm}`;
+      if (entry.tone < 75) { document.getElementById("restReasonText").textContent = `${entry.tone}% · ${entry.spasm}`; document.getElementById("restOverlay").classList.remove("hidden"); }
     }
 
     function renderSudoku() {
-      const b = SUDOKU_BOARDS[state.sudokuIdx % SUDOKU_BOARDS.length];
-      const grid = document.getElementById("sudokuBoard"); grid.innerHTML = "";
+      const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length, lvl = SUDOKU_LEVELS[idx];
+      document.getElementById("sudokuLevelBadge").textContent = `${idx + 1} / ${SUDOKU_LEVELS.length}`;
+      document.getElementById("sudokuCompletedSummary").textContent = `${(state.sudokuSolvedLevels||[]).length} / ${SUDOKU_LEVELS.length}`;
+      const board = document.getElementById("sudokuBoard"); board.innerHTML = "";
       for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
-        const inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 1; inp.className = "sudoku-cell";
-        inp.dataset.r = r; inp.dataset.c = c;
-        if (b.puzzle[r][c]) { inp.value = b.puzzle[r][c]; inp.disabled = true; }
-        grid.appendChild(inp);
+        const inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 1; inp.className = "sudoku-cell"; inp.dataset.r = r; inp.dataset.c = c;
+        if (lvl.puzzle[r][c]) { inp.value = lvl.puzzle[r][c]; inp.disabled = true; inp.classList.add("fixed"); }
+        board.appendChild(inp);
       }
     }
 
     function drawChart() {
-      const c = document.getElementById("historyChart"), ctx = c.getContext("2d");
-      ctx.clearRect(0,0,c.width,c.height);
-      const scans = state.profile.scans.slice().reverse();
-      if (!scans.length) return;
+      const c = document.getElementById("historyChart"), ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      const scans = state.profile.scans.slice().reverse(); if (!scans.length) return;
       ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3; ctx.beginPath();
       scans.forEach((s, i) => {
-        const x = 40 + (scans.length === 1 ? 350 : (i/(scans.length-1))*(c.width-80));
-        const y = c.height - 30 - ((Math.max(40,Math.min(100,s.tone))-40)/60)*(c.height-60);
+        const x = 44 + (scans.length === 1 ? 350 : (i/(scans.length-1))*(c.width-80));
+        const y = c.height - 28 - ((Math.max(40,Math.min(100,s.tone))-40)/60)*(c.height-56);
         if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
       });
       ctx.stroke();
     }
 
-    function renderPlaces() {
+    function renderClinics(announce = false) {
       const country = document.getElementById("clinicCountrySelect").value;
       const spec = document.getElementById("clinicSpecSelect").value;
+      const own = document.getElementById("clinicOwnershipSelect").value;
+      const book = document.getElementById("clinicBookingSelect").value;
       const cityQ = document.getElementById("clinicCityFilter").value.trim().toLowerCase();
+      const list = PLACES_DIRECTORY.filter(p => (country==="all"||p.country===country) && (spec==="all"||p.spec===spec) && (own==="all"||p.ownership===own) && (book==="all"||(book==="yes"?p.booking:!p.booking)) && (!cityQ||p.city.toLowerCase().includes(cityQ)));
+      document.getElementById("clinicsCriteriaSummary").textContent = String(list.length);
+      if (announce) speakText(String(list.length));
       const box = document.getElementById("clinicsList"); box.innerHTML = "";
-      PLACES_DIRECTORY.filter(p => (country==="all"||p.country===country) && (spec==="all"||p.spec===spec) && (!cityQ||p.city.toLowerCase().includes(cityQ))).forEach(p => {
-        const d = document.createElement("div"); d.className = "card";
-        d.innerHTML = `<div class="tag-list"><span class="tag-chip">${escapeHtml(p.country)} · ${escapeHtml(p.city)}</span><span class="tag-chip">${escapeHtml(t(p.labelKey))}</span></div><strong class="mt-12" style="display:block;">${escapeHtml(p.name)}</strong><div class="muted mt-12">📍 ${escapeHtml(p.addr)}</div>`;
+      list.forEach(p => {
+        const d = document.createElement("div"); d.className = "card clinic-card";
+        d.innerHTML = `<div><div class="tag-list"><span class="tag-chip">${escapeHtml(p.country)} · ${escapeHtml(p.city)}</span><span class="tag-chip">${escapeHtml(t(p.labelKey))}</span></div><strong class="mt-12" style="display:block;">${escapeHtml(p.name)}</strong><div class="muted mt-12">📍 ${escapeHtml(p.addr)}</div></div><button class="ghost mt-12" style="align-self:flex-start; padding:6px 12px;">📋</button>`;
+        d.querySelector("button").onclick = () => { navigator.clipboard?.writeText(`${p.name} (${p.addr})`).catch(()=>{}); showToast(t("copiedMsg")); };
         box.appendChild(d);
       });
     }
@@ -685,91 +858,163 @@
     function renderMessenger() {
       const prof = state.profile, list = document.getElementById("chatContactsList"); list.innerHTML = "";
       prof.contacts.forEach(c => {
-        const btn = document.createElement("button"); btn.className = `nav-btn ${prof.activeChatId===c.id?"active":""}`; btn.textContent = c.name;
-        btn.onclick = () => { prof.activeChatId = c.id; saveState(); renderMessenger(); };
-        list.appendChild(btn);
+        const row = document.createElement("div"); row.className = "contact-row mt-12";
+        const b = document.createElement("button"); b.className = `nav-btn ${prof.activeChatId===c.id?"active":""}`; b.textContent = c.name;
+        b.onclick = () => { prof.activeChatId = c.id; saveState(); renderMessenger(); }; row.appendChild(b);
+        if (c.id !== "c_ai") {
+          const del = document.createElement("button"); del.className = "danger"; del.style.padding = "8px 10px"; del.textContent = "✕";
+          del.onclick = () => { prof.contacts = prof.contacts.filter(x=>x.id!==c.id); delete prof.chats[c.id]; if(prof.activeChatId===c.id) prof.activeChatId="c_ai"; saveState(); renderMessenger(); };
+          row.appendChild(del);
+        }
+        list.appendChild(row);
       });
-      const active = prof.contacts.find(c => c.id===prof.activeChatId) || prof.contacts[0];
+      const active = prof.contacts.find(c=>c.id===prof.activeChatId) || prof.contacts[0];
       document.getElementById("activeChatTitle").textContent = active.name;
+      document.getElementById("activeChatStatus").textContent = active.code || "";
+      document.getElementById("btnDeleteActiveChat").style.display = active.id !== "c_ai" ? "inline-block" : "none";
       const box = document.getElementById("chatMessages"); box.innerHTML = "";
       (prof.chats[active.id]||[]).forEach(m => { const d = document.createElement("div"); d.className = `msg ${m.sender}`; d.textContent = m.text; box.appendChild(d); });
     }
 
     function renderAll() {
-      applyThemeAndLang();
-      const prof = state.profile;
-      document.getElementById("activeProfileBanner").textContent = prof.fullName || prof.personalCode;
-      document.getElementById("personalCodeDisplay").textContent = prof.personalCode;
-      document.getElementById("profFullName").value = prof.fullName || "";
-      document.getElementById("profEmail").value = prof.email || "";
+      if (window.CV_I18N) window.CV_I18N.applyDom(state.settings.lang || "uk");
+      document.body.setAttribute("data-theme", state.settings.theme || "burgundy");
+      document.getElementById("btnToggleVoice").textContent = state.settings.voiceEnabled ? "🔊" : "🔇";
       document.getElementById("themeSelect").value = state.settings.theme;
       document.getElementById("langSelect").value = state.settings.lang;
-      document.getElementById("chkTrackingReminder").checked = !!state.settings.trackingReminder;
+      document.getElementById("chkVoiceAssistEnabled").checked = !!state.settings.voiceEnabled;
+      document.getElementById("chkTrackingReminder").checked = !!state.settings.trackingReminderEnabled;
+      document.getElementById("reminderIntervalSec").value = String(state.settings.reminderIntervalSec || 3600);
 
-      const n = prof.notifications.length;
-      const badge = document.getElementById("notifBadgeCount"); badge.textContent = String(n); badge.style.display = n ? "inline-flex" : "none";
-      document.getElementById("notifInboxList").innerHTML = n ? prof.notifications.map(x => `<div class="muted">${escapeHtml(x)}</div>`).join("") : "";
+      const prof = state.profile;
+      document.getElementById("activeProfileBanner").textContent = prof.fullName ? `Профіль: ${prof.fullName}` : prof.personalCode;
+      ["profFullName","profPhone","profEmail","profOccupation","profHeight","profWeight"].forEach(id => {
+        const key = id.replace("prof","").toLowerCase();
+        const map = { fullname:"fullName", phone:"phone", email:"email", occupation:"occupation", height:"heightCm", weight:"weightKg" };
+        document.getElementById(id).value = prof[map[key]] || "";
+      });
+      const h = Number(prof.heightCm)/100, w = Number(prof.weightKg);
+      document.getElementById("profBmiValue").textContent = h>0&&w>0 ? `${(w/(h*h)).toFixed(1)}` : "--";
+      document.getElementById("personalCodeLocked").style.display = prof.completed ? "none" : "block";
+      document.getElementById("personalCodeUnlocked").style.display = prof.completed ? "block" : "none";
+      document.getElementById("personalCodeDisplay").textContent = prof.personalCode;
+
+      renderNotifs();
+      const filter = document.getElementById("historyFilter").value;
+      const hList = document.getElementById("historyList"); hList.innerHTML = "";
+      prof.scans.filter(s => filter==="normal"?s.tone>=75:filter==="elevated"?s.tone<75:true).forEach(s => {
+        const d = document.createElement("div"); d.className = "card row"; d.style.justifyContent="space-between";
+        d.innerHTML = `<strong>${escapeHtml(s.timestamp)}</strong><span>${s.tone}% · ${s.bioAge}y · ${escapeHtml(s.spasm)}</span>`; hList.appendChild(d);
+      });
+      drawChart();
 
       const last = prof.scans[0];
-      document.getElementById("diagBioAge").textContent = last ? `${last.bioAge}` : "--";
+      document.getElementById("diagBioAge").textContent = last ? `${last.bioAge} y` : "--";
       document.getElementById("diagTone").textContent = last ? `${last.tone}%` : "--";
       document.getElementById("diagSpasm").textContent = last ? last.spasm : "--";
+      document.getElementById("diagSummaryText").textContent = last ? `${last.tone}%` : "";
       const m = Number(document.getElementById("forecastMonths").value);
-      document.getElementById("forecastMonthsLabel").textContent = `${m}`;
-      document.getElementById("forecastResultText").textContent = `-${(m*0.35).toFixed(1)}`;
+      document.getElementById("forecastMonthsLabel").textContent = `${m} m`;
+      document.getElementById("forecastResultText").textContent = `-${(m*0.35).toFixed(1)} y`;
 
       document.getElementById("ecoPaperVal").textContent = `${prof.scans.length*2}`;
       document.getElementById("ecoCo2Val").textContent = `${(prof.scans.length*0.08).toFixed(2)} kg`;
       document.getElementById("ecoScansVal").textContent = `${prof.scans.length}`;
+      document.getElementById("baselineNotesInput").value = prof.baselineNotes || "";
+
+      const best = state.demoPreviewBookUnlocked ? Math.max(30, prof.scans.length) : prof.scans.length;
       document.getElementById("headerStreakPill").textContent = `🔥 ${prof.scans.length}`;
-
-      const best = prof.scans.length >= 30 ? 30 : prof.scans.length;
-      document.getElementById("superPrizeBox").innerHTML = best >= 30 ? "👑 30/30" : `🎁 ${best} / 30`;
+      document.getElementById("rewardCurrentStreak").textContent = `${prof.scans.length}`;
+      document.getElementById("rewardBestStreak").textContent = `${best}`;
+      document.getElementById("superPrizeBox").innerHTML = best >= 30
+        ? `👑 30/30 ${state.demoPreviewBookUnlocked && prof.scans.length<30 ? `<button class="ghost" id="btnResetBookPreview">Reset</button>` : ""}`
+        : `🎁 ${best} / 30 <button class="ghost" id="btnPreview30DayPrize">Preview 30d</button>`;
+      document.getElementById("btnPreview30DayPrize")?.addEventListener("click", () => { state.demoPreviewBookUnlocked=true; saveState(); renderAll(); });
+      document.getElementById("btnResetBookPreview")?.addEventListener("click", () => { state.demoPreviewBookUnlocked=false; saveState(); renderAll(); });
       document.getElementById("rewardsGrid").innerHTML = [
-        { i:"🩺", lbl:t("badgeScan"), ok: prof.scans.length>=1 },
-        { i:"🔑", lbl:t("badgeCode"), ok: prof.contacts.length>1 },
-        { i:"🌱", lbl:t("badgeEco"), ok: prof.scans.length>=5 }
-      ].map(b => `<div class="card badge ${b.ok?"":"locked"}">${b.i} ${escapeHtml(b.lbl)} · ${b.ok?t("unlockedLabel"):t("lockedLabel")}</div>`).join("");
+        { e:"🩺", ok:prof.scans.length>=1 }, { e:"🧩", ok:(state.sudokuSolvedLevels||[]).length>=3 }, { e:"🔑", ok:prof.contacts.length>1 }
+      ].map(b => `<div class="card badge ${b.ok?"":"locked"}">${b.e} ${b.ok?"✅":"🔒"}</div>`).join("");
 
-      document.getElementById("tasksList").innerHTML = "";
+      const tList = document.getElementById("tasksList"); tList.innerHTML = "";
+      let done = 0;
       prof.tasks.forEach(tk => {
-        const r = document.createElement("div"); r.className = "card row";
-        r.innerHTML = `<input type="checkbox" ${tk.done?"checked":""} style="width:auto;" /><span>${escapeHtml(tk.title)}</span>`;
-        r.querySelector("input").onchange = e => { tk.done = e.target.checked; saveState(); };
-        document.getElementById("tasksList").appendChild(r);
+        if (tk.done) done++;
+        const r = document.createElement("div"); r.className = "card row"; r.style.justifyContent="space-between";
+        r.innerHTML = `<label class="row" style="cursor:pointer; flex:1;"><input type="checkbox" ${tk.done?"checked":""} style="width:auto;" /><span>${escapeHtml(tk.title)}</span></label><button class="ghost" style="padding:5px 10px;">✕</button>`;
+        r.querySelector("input").onchange = e => { tk.done=e.target.checked; saveState(); renderAll(); };
+        r.querySelector("button").onclick = () => { prof.tasks=prof.tasks.filter(x=>x.id!==tk.id); saveState(); renderAll(); };
+        tList.appendChild(r);
       });
+      document.getElementById("tasksProgressSummary").textContent = `${done} / ${prof.tasks.length}`;
 
-      document.getElementById("habitsGrid").innerHTML = "";
-      prof.habits.forEach(h => {
+      const hGrid = document.getElementById("habitsGrid"); hGrid.innerHTML = "";
+      prof.habits.forEach(hb => {
         const d = document.createElement("div"); d.className = "card";
-        d.innerHTML = `<strong>${escapeHtml(h.title)}</strong><div class="metric-val">${h.count}</div><button class="primary mt-12">+1</button>`;
-        d.querySelector("button").onclick = () => { h.count++; saveState(); renderAll(); };
-        document.getElementById("habitsGrid").appendChild(d);
+        d.innerHTML = `<strong>${escapeHtml(hb.title)}</strong><div class="metric-val">${hb.count}</div><div class="row mt-12"><button class="primary">+1</button><button class="danger">✕</button></div>`;
+        d.querySelector(".primary").onclick = () => { hb.count++; saveState(); renderAll(); };
+        d.querySelector(".danger").onclick = () => { prof.habits=prof.habits.filter(x=>x.id!==hb.id); saveState(); renderAll(); };
+        hGrid.appendChild(d);
       });
 
       document.getElementById("helpTicketsLog").innerHTML = prof.tickets.slice().reverse().map(x => `<div class="card" style="padding:8px;"><strong>${escapeHtml(x.topic)}</strong> <span class="muted">${escapeHtml(x.time)}</span><div>${escapeHtml(x.msg)}</div></div>`).join("");
-      document.getElementById("clinicalFactText").textContent = FACTS[state.factIndex % FACTS.length];
+      document.getElementById("clinicalFactText").textContent = CLINICAL_FACTS[state.factIndex % CLINICAL_FACTS.length];
       document.querySelectorAll(".mood-card-btn").forEach(b => b.classList.toggle("selected", prof.mood === b.dataset.mood));
+      document.getElementById("moodExplanationText").textContent = prof.mood ? `${prof.mood}: ${prof.moodDesc}` : "";
 
-      drawChart(); renderPlaces(); renderCalendar(); renderMessenger();
+      const round = ODD_ROUNDS[state.oddIndexRound % ODD_ROUNDS.length];
+      document.getElementById("oddPromptText").textContent = round.prompt;
+      const oRow = document.getElementById("oddOptionsRow"); oRow.innerHTML = "";
+      round.options.forEach((lbl, i) => { const b = document.createElement("button"); b.className="ghost"; b.textContent=lbl; b.onclick=()=>{ document.getElementById("oddExplanationBox").textContent=(i===round.odd?"✅ ":"💡 ")+round.explain; }; oRow.appendChild(b); });
+
+      renderClinics(false); renderCalendar(); renderMessenger();
     }
 
-    function initAnalytics() {
-      state.launches = Number(state.launches || 0) + 1; saveState();
-      document.getElementById("drawerLaunchCount").textContent = String(state.launches);
-      if (!GOATCOUNTER_ENDPOINT) return;
-      fetch(GOATCOUNTER_ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ path:location.pathname||"/" }) })
-        .then(r => { document.getElementById("goatCounterStatus").textContent = r.ok ? "GoatCounter: OK" : "GoatCounter: check"; })
-        .catch(() => {});
+    // Relay
+    async function sendCloudPacket(targetCode, payload) {
+      const topic = `${CLOUD_TOPIC_PREFIX}${String(targetCode||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"")}`;
+      if (!topic) return false;
+      const bodyStr = JSON.stringify({ ...payload, ts: Date.now() });
+      const res = await Promise.all(CLOUD_RELAY_BASES.map(base => fetch(`${base}/${encodeURIComponent(topic)}`, { method:"POST", body:bodyStr }).then(r=>r.ok).catch(()=>false)));
+      return res.some(Boolean);
+    }
+
+    async function pollCloud() {
+      const myCode = (state.profile.personalCode||"").trim().toUpperCase(); if (!myCode) return;
+      const topic = `${CLOUD_TOPIC_PREFIX}${myCode}`;
+      for (const base of CLOUD_RELAY_BASES) {
+        try {
+          const r = await fetch(`${base}/${encodeURIComponent(topic)}/json?poll=1&since=${lastRelayTimestamp}`);
+          if (!r.ok) continue;
+          const lines = (await r.text()).trim().split("\n").filter(Boolean);
+          for (const line of lines) {
+            const w = JSON.parse(line);
+            if (w.time > lastRelayTimestamp) lastRelayTimestamp = w.time;
+            if (w.event !== "message" || !w.message || seenRelayIds.has(w.id||w.message)) continue;
+            seenRelayIds.add(w.id||w.message);
+            const pkt = JSON.parse(w.message);
+            if (pkt.fromCode === myCode) continue;
+            if (pkt.type === "chat_message") {
+              let c = state.profile.contacts.find(x=>x.code===pkt.fromCode);
+              if (!c) { c={id:"auto_"+Date.now(),name:pkt.fromName||pkt.fromCode,role:"Peer",code:pkt.fromCode,status:"accepted"}; state.profile.contacts.push(c); state.profile.chats[c.id]=[]; }
+              state.profile.chats[c.id].push({sender:"in",text:pkt.text});
+              pushNotif(c.name, pkt.text, "messenger");
+              renderMessenger();
+            }
+          }
+        } catch {}
+      }
     }
 
     // Події
     document.getElementById("gdprAgreeCheckbox").onchange = e => { document.getElementById("btnEnterApp").disabled = !e.target.checked; };
-    document.getElementById("btnEnterApp").onclick = () => { state.gdprAccepted = true; saveState(); document.getElementById("splashOverlay").classList.add("hidden"); };
+    document.getElementById("btnEnterApp").onclick = () => { state.gdprAccepted=true; saveState(); document.getElementById("splashOverlay").classList.add("hidden"); };
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt=e; });
+    document.getElementById("btnSplashInstall").onclick = async () => { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt=null; } else showToast("PWA"); };
+
     document.getElementById("btnOpenDrawer").onclick = () => setDrawerOpen(true);
     document.getElementById("btnCloseDrawer").onclick = () => setDrawerOpen(false);
     document.getElementById("drawerBackdrop").onclick = () => setDrawerOpen(false);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { setDrawerOpen(false); document.getElementById("helpModalOverlay").classList.add("hidden"); document.getElementById("restOverlay").classList.add("hidden"); } });
+    document.addEventListener("keydown", e => { if (e.key==="Escape") { setDrawerOpen(false); ["helpModalOverlay","restOverlay"].forEach(id=>document.getElementById(id).classList.add("hidden")); } });
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
     document.getElementById("btnQuickProfile").onclick = () => switchTab("settings");
 
@@ -777,22 +1022,24 @@
     document.getElementById("btnCloseHelpModal").onclick = () => document.getElementById("helpModalOverlay").classList.add("hidden");
     document.getElementById("btnSendHelpMessage").onclick = () => {
       const msg = document.getElementById("helpMessageInput").value.trim(); if (!msg) return;
-      const topic = document.getElementById("helpTopicSelect").value;
-      const contact = document.getElementById("helpReplyContact").value.trim();
+      const topic = document.getElementById("helpTopicSelect").value, contact = document.getElementById("helpReplyContact").value.trim();
       state.profile.tickets.push({ topic, contact, msg, time: new Date().toLocaleString() });
       document.getElementById("helpMessageInput").value = ""; saveState(); renderAll();
-      window.open(`mailto:${DISPATCH_MAIL}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(msg + (contact ? "\n" + contact : ""))}`, "_blank");
-      toast(t("ticketSavedMsg"));
+      window.open(`mailto:${SUPPORT_DISPATCH_TARGET}?subject=${encodeURIComponent("CapillaryVision Pulse: "+topic)}&body=${encodeURIComponent(msg+(contact?"\n"+contact:""))}`, "_blank");
+      showToast(t("ticketSavedMsg"));
     };
-    document.getElementById("btnCopyHelpDraft").onclick = () => {
-      navigator.clipboard?.writeText(document.getElementById("helpMessageInput").value || "");
-      toast(t("copiedMsg"));
-    };
+    document.getElementById("btnCopyHelpDraft").onclick = () => { navigator.clipboard?.writeText(document.getElementById("helpMessageInput").value||""); showToast(t("copiedMsg")); };
 
-    document.getElementById("btnToggleVoice").onclick = () => { state.settings.voiceEnabled = !state.settings.voiceEnabled; saveState(); applyThemeAndLang(); };
-    document.getElementById("btnToggleNotifs").onclick = () => document.getElementById("notifInboxCard").classList.toggle("show");
-    document.getElementById("btnClearNotifs").onclick = () => { state.profile.notifications = []; saveState(); renderAll(); };
-    document.getElementById("btnClosePopup").onclick = () => document.getElementById("popupBanner").classList.remove("show");
+    document.getElementById("btnToggleVoice").onclick = () => { state.settings.voiceEnabled=!state.settings.voiceEnabled; saveState(); renderAll(); };
+    document.getElementById("chkVoiceAssistEnabled").onchange = e => { state.settings.voiceEnabled=e.target.checked; saveState(); renderAll(); };
+    document.getElementById("btnEnableNotifications").onclick = async () => {
+      if ("Notification" in window && Notification.permission==="default") { try{await Notification.requestPermission();}catch{} }
+      const card = document.getElementById("notifInboxCard"); card.classList.toggle("show");
+      state.unreadNotificationsCount = 0; saveState(); renderNotifs();
+    };
+    document.getElementById("btnMarkAllNotifsRead").onclick = () => { state.notifications=[]; state.unreadNotificationsCount=0; saveState(); renderNotifs(); };
+    document.getElementById("btnCloseNotifInbox").onclick = () => document.getElementById("notifInboxCard").classList.remove("show");
+
     document.getElementById("btnOpenRestManual").onclick = () => document.getElementById("restOverlay").classList.remove("hidden");
     document.getElementById("btnCloseRest").onclick = () => document.getElementById("restOverlay").classList.add("hidden");
     document.getElementById("btnGoAudioFromRest").onclick = () => { document.getElementById("restOverlay").classList.add("hidden"); switchTab("audio"); };
@@ -801,93 +1048,128 @@
     document.getElementById("chkFingerFocus").onchange = updateGatekeeper;
     document.getElementById("btnToggleCamera").onclick = async () => {
       const v = document.getElementById("videoFeed"), p = document.getElementById("camPlaceholder");
-      if (camStream) { camStream.getTracks().forEach(t=>t.stop()); camStream=null; v.style.display="none"; p.style.display="block"; return; }
-      try { camStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } }); v.srcObject = camStream; v.style.display="block"; p.style.display="none"; } catch {}
+      if (cameraStream) { cameraStream.getTracks().forEach(t=>t.stop()); cameraStream=null; v.style.display="none"; p.style.display="block"; return; }
+      try { cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}); v.srcObject=cameraStream; v.style.display="block"; p.style.display="none"; } catch {}
     };
     document.getElementById("btnStartScan").onclick = () => {
-      if (scanTimer) return; let s = 0; document.getElementById("btnStartScan").disabled = true;
-      scanTimer = setInterval(() => { s++; document.getElementById("scanProgressBar").style.width = Math.round(s/30*100)+"%"; if (s>=30) { clearInterval(scanTimer); scanTimer=null; updateGatekeeper(); playCueTone(880,180); recordScan(86,23,t("statusOk")); } }, 1000);
+      if (scanInterval) return; let s=0; document.getElementById("btnStartScan").disabled=true;
+      scanInterval = setInterval(() => { s++; document.getElementById("scanProgressBar").style.width=Math.round(s/30*100)+"%"; document.getElementById("scanTimerText").textContent=`${s} / 30 s`;
+        if (s>=30) { clearInterval(scanInterval); scanInterval=null; updateGatekeeper(); playCueTone(880,180);
+          recordScan({ dateISO:new Date().toISOString().slice(0,10), timestamp:new Date().toLocaleString(), tone:86+Math.floor(Math.random()*8), bioAge:23, spasm:t("statusOk") });
+        }
+      }, 1000);
     };
-    document.getElementById("btnQuickSimScan").onclick = () => recordScan(68, 31, t("statusWarn"));
+    document.getElementById("btnQuickSimScan").onclick = () => {
+      const m = ["normal","elevated","critical"][state.profile.scans.length%3];
+      recordScan({ dateISO:new Date().toISOString().slice(0,10), timestamp:new Date().toLocaleString(), tone:m==="normal"?88:m==="elevated"?64:48, bioAge:m==="normal"?23:m==="elevated"?34:41, spasm:m==="normal"?t("statusOk"):m==="elevated"?t("statusWarn"):t("statusCrit") });
+    };
 
-    document.getElementById("gameSelector").onchange = e => {
-      ["sudoku","odd","rhythm"].forEach(k => document.getElementById("game-"+k).style.display = e.target.value===k ? "block" : "none");
-    };
+    document.getElementById("gameSelector").onchange = e => { ["sudoku","odd","rhythm"].forEach(k=>document.getElementById("game-"+k).style.display=e.target.value===k?"block":"none"); };
     document.getElementById("btnCheckSudoku").onclick = () => {
-      const sol = SUDOKU_BOARDS[state.sudokuIdx % SUDOKU_BOARDS.length].sol;
-      let ok = true;
-      document.querySelectorAll(".sudoku-cell").forEach(i => { if (Number(i.value) !== sol[i.dataset.r][i.dataset.c]) ok = false; });
+      const idx = state.sudokuLevelIndex%SUDOKU_LEVELS.length, sol = SUDOKU_LEVELS[idx].solution;
+      let ok = true; document.querySelectorAll(".sudoku-cell").forEach(i=>{ if(Number(i.value)!==sol[i.dataset.r][i.dataset.c]) ok=false; });
+      if (ok) { if(!state.sudokuSolvedLevels.includes(idx)) state.sudokuSolvedLevels.push(idx); state.sudokuLevelIndex=(idx+1)%SUDOKU_LEVELS.length; saveState(); renderSudoku(); renderAll(); }
       document.getElementById("sudokuFeedback").textContent = ok ? "✅" : "❌";
     };
-    document.getElementById("btnSwitchSudokuLevel").onclick = () => { state.sudokuIdx++; saveState(); renderSudoku(); };
+    document.getElementById("btnResetSudoku").onclick = renderSudoku;
+    document.getElementById("btnSwitchSudokuLevel").onclick = () => { state.sudokuLevelIndex++; saveState(); renderSudoku(); };
+    document.getElementById("btnNextOddRound").onclick = () => { state.oddIndexRound++; saveState(); renderAll(); };
     document.getElementById("btnStartRhythm").onclick = () => {
-      clearInterval(rhythmTimer); rhythmCount=0; rhythmHits=0;
-      document.getElementById("btnTapRhythm").disabled = false;
+      clearInterval(rhythmTimer); rhythmBeatCount=0; rhythmHits=0; document.getElementById("btnTapRhythm").disabled=false;
       const orb = document.getElementById("rhythmOrb");
-      rhythmTimer = setInterval(() => { rhythmCount++; playCueTone(520,100); orb.classList.add("beat-active"); rhythmCanTap=true; setTimeout(()=>{orb.classList.remove("beat-active"); rhythmCanTap=false;},350); if (rhythmCount>=8){clearInterval(rhythmTimer); document.getElementById("btnTapRhythm").disabled=true;} }, 750);
+      rhythmTimer = setInterval(()=>{ rhythmBeatCount++; playCueTone(520,100); orb.classList.add("beat-active"); rhythmCanTap=true; setTimeout(()=>{orb.classList.remove("beat-active");rhythmCanTap=false;},350); if(rhythmBeatCount>=8){clearInterval(rhythmTimer);document.getElementById("btnTapRhythm").disabled=true;} },750);
     };
-    document.getElementById("btnTapRhythm").onclick = () => { if (rhythmCanTap) { rhythmCanTap=false; rhythmHits++; document.getElementById("rhythmScoreText").textContent = `${rhythmHits} / 8`; } };
+    document.getElementById("btnTapRhythm").onclick = () => { if(rhythmCanTap){rhythmCanTap=false;rhythmHits++;document.getElementById("rhythmScoreText").textContent=`${rhythmHits} / 8`;} };
 
-    document.querySelectorAll(".mood-card-btn").forEach(b => b.onclick = () => { state.profile.mood = b.dataset.mood; saveState(); renderAll(); });
+    document.querySelectorAll(".mood-card-btn").forEach(b=>b.onclick=()=>{ state.profile.mood=b.dataset.mood; state.profile.moodDesc=b.dataset.desc; saveState(); renderAll(); });
     document.getElementById("btnNextFact").onclick = () => { state.factIndex++; saveState(); renderAll(); };
+    document.getElementById("historyFilter").onchange = renderAll;
     document.getElementById("btnClearHistory").onclick = () => { state.profile.scans=[]; saveState(); renderAll(); };
     document.getElementById("forecastMonths").oninput = renderAll;
 
-    ["clinicCountrySelect","clinicSpecSelect"].forEach(id => document.getElementById(id).onchange = renderPlaces);
-    document.getElementById("clinicCityFilter").oninput = renderPlaces;
+    ["clinicCountrySelect","clinicSpecSelect","clinicOwnershipSelect","clinicBookingSelect"].forEach(id=>document.getElementById(id).onchange=()=>renderClinics(false));
+    document.getElementById("clinicCityFilter").oninput = () => renderClinics(false);
+    document.getElementById("btnSearchClinicsByCriteria").onclick = () => renderClinics(true);
+    document.getElementById("btnCopyReportForClinic").onclick = () => { const l=state.profile.scans[0]; navigator.clipboard?.writeText(l?`${l.tone}% / ${l.spasm}`:""); showToast(t("copiedMsg")); };
 
     document.getElementById("btnAddTask").onclick = () => { const i=document.getElementById("newTaskInput"); if(!i.value.trim())return; state.profile.tasks.push({id:"t_"+Date.now(),title:i.value.trim(),done:false}); i.value=""; saveState(); renderAll(); };
+    document.getElementById("btnResetTasks").onclick = () => { state.profile.tasks.forEach(x=>x.done=false); saveState(); renderAll(); };
     document.getElementById("btnAddHabit").onclick = () => { const i=document.getElementById("newHabitInput"); if(!i.value.trim())return; state.profile.habits.push({id:"h_"+Date.now(),title:i.value.trim(),count:0}); i.value=""; saveState(); renderAll(); };
-    document.getElementById("chkTrackingReminder").onchange = e => { state.settings.trackingReminder = e.target.checked; saveState(); };
-    document.getElementById("btnTestReminderNow").onclick = () => { document.getElementById("popupBannerTitle").textContent="⏰"; document.getElementById("popupBannerText").textContent=state.profile.habits[0]?.title||""; document.getElementById("popupBanner").classList.add("show"); };
+
+    const setupReminder = () => {
+      clearInterval(reminderTimer);
+      if (!state.settings.trackingReminderEnabled) return;
+      reminderTimer = setInterval(()=>pushNotif("⏰", state.profile.habits[0]?.title||"Habit", "habits"), Math.max(15,Number(state.settings.reminderIntervalSec)||3600)*1000);
+    };
+    document.getElementById("chkTrackingReminder").onchange = e => { state.settings.trackingReminderEnabled=e.target.checked; saveState(); setupReminder(); };
+    document.getElementById("reminderIntervalSec").onchange = e => { state.settings.reminderIntervalSec=Number(e.target.value); saveState(); setupReminder(); };
+    document.getElementById("btnTestReminderNow").onclick = () => pushNotif("⏰", state.profile.habits[0]?.title||"Habit", "habits");
 
     document.getElementById("btnPrevMonth").onclick = () => { state.calendarMonthOffset--; saveState(); renderCalendar(); };
     document.getElementById("btnNextMonth").onclick = () => { state.calendarMonthOffset++; saveState(); renderCalendar(); };
 
     document.getElementById("btnToggleTone").onclick = () => {
-      ensureAudio();
-      if (toneOsc) { toneOsc.stop(); toneOsc=null; return; }
-      toneOsc = audioCtx.createOscillator(); toneGain = audioCtx.createGain();
-      toneOsc.frequency.value = Number(document.getElementById("freqSelect").value);
-      toneGain.gain.value = (Number(document.getElementById("toneVolume").value)/100)*0.15;
+      ensureAudio(); if(toneOsc){toneOsc.stop();toneOsc=null;return;}
+      toneOsc=audioCtx.createOscillator(); toneGain=audioCtx.createGain();
+      toneOsc.frequency.value=Number(document.getElementById("freqSelect").value); toneGain.gain.value=(Number(document.getElementById("toneVolume").value)/100)*0.15;
       toneOsc.connect(toneGain); toneGain.connect(audioCtx.destination); toneOsc.start();
     };
+    document.getElementById("toneVolume").oninput = e => { document.getElementById("toneVolLabel").textContent=`${e.target.value}%`; if(toneGain) toneGain.gain.value=(Number(e.target.value)/100)*0.15; };
     document.getElementById("btnToggleNature").onclick = () => {
-      ensureAudio();
-      if (natureSrc) { natureSrc.stop(); natureSrc=null; return; }
-      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate*2, audioCtx.sampleRate), ch = buf.getChannelData(0);
-      for (let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1;
-      natureSrc = audioCtx.createBufferSource(); natureSrc.buffer=buf; natureSrc.loop=true;
-      const g = audioCtx.createGain(); g.gain.value=0.05; natureSrc.connect(g); g.connect(audioCtx.destination); natureSrc.start();
+      ensureAudio(); if(natureSource){clearInterval(natureModTimer);natureSource.stop();natureSource=null;return;}
+      const buf=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate), ch=buf.getChannelData(0);
+      for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1;
+      natureSource=audioCtx.createBufferSource(); natureSource.buffer=buf; natureSource.loop=true;
+      const g=audioCtx.createGain(); g.gain.value=0.06; natureSource.connect(g); g.connect(audioCtx.destination); natureSource.start();
     };
-    document.getElementById("btnStopAllAudio").onclick = () => { if(toneOsc){toneOsc.stop();toneOsc=null;} if(natureSrc){natureSrc.stop();natureSrc=null;} };
+    document.getElementById("customAudioInput").onchange = e => { const f=e.target.files[0]; if(!f)return; const p=document.getElementById("customAudioPlayer"); p.src=URL.createObjectURL(f); p.style.display="block"; };
+    document.getElementById("btnStartRelaxTimer").onclick = () => {
+      clearInterval(relaxCountdown); let left=Number(document.getElementById("relaxTimerMinutes").value)*60;
+      const tick=()=>{ document.getElementById("relaxTimerDisplay").textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`; if(left<=0){clearInterval(relaxCountdown);document.getElementById("btnStopAllAudio").click();} left--; };
+      tick(); relaxCountdown=setInterval(tick,1000);
+    };
+    document.getElementById("btnStopAllAudio").onclick = () => { clearInterval(relaxCountdown); clearInterval(natureModTimer); if(toneOsc){try{toneOsc.stop();}catch{}toneOsc=null;} if(natureSource){try{natureSource.stop();}catch{}natureSource=null;} document.getElementById("relaxTimerDisplay").textContent=""; };
 
-    document.getElementById("btnSendConnectionRequest").onclick = () => {
-      const code = document.getElementById("contactCodeInput").value.trim().toUpperCase(); if(!code)return;
-      const id = "c_"+Date.now();
-      state.profile.contacts.push({id,name:code,role:"Peer",code}); state.profile.chats[id]=[]; state.profile.activeChatId=id;
-      document.getElementById("contactCodeInput").value=""; saveState(); renderMessenger();
+    document.getElementById("btnSendConnectionRequest").onclick = async () => {
+      const code=document.getElementById("contactCodeInput").value.trim().toUpperCase(); if(!code)return;
+      const id="c_"+Date.now(), role=document.getElementById("codeContactRole").value, name=document.getElementById("codeContactAlias").value.trim()||code;
+      await sendCloudPacket(code,{type:"chat_request",fromCode:state.profile.personalCode,fromName:state.profile.fullName||state.profile.personalCode,role});
+      state.profile.contacts.push({id,name,role,code,status:"pending_approval"}); state.profile.chats[id]=[]; state.profile.activeChatId=id;
+      document.getElementById("contactCodeInput").value=""; document.getElementById("codeContactAlias").value=""; saveState(); renderMessenger();
     };
-    document.getElementById("btnSendChat").onclick = () => {
-      const i = document.getElementById("chatInput"), txt = i.value.trim(); if(!txt)return;
-      const cid = state.profile.activeChatId; state.profile.chats[cid].push({sender:"out",text:txt});
-      if (cid==="c_ai") state.profile.chats[cid].push({sender:"in",text:"OK"});
+    document.getElementById("btnSendChat").onclick = async () => {
+      const i=document.getElementById("chatInput"), txt=i.value.trim(); if(!txt)return;
+      const cid=state.profile.activeChatId, c=state.profile.contacts.find(x=>x.id===cid);
+      state.profile.chats[cid].push({sender:"out",text:txt});
+      if(cid==="c_ai") state.profile.chats[cid].push({sender:"in",text:state.profile.scans[0]?`${state.profile.scans[0].tone}%`:t("savedMsg")});
+      else if(c?.code) await sendCloudPacket(c.code,{type:"chat_message",fromCode:state.profile.personalCode,fromName:state.profile.fullName||state.profile.personalCode,text:txt});
       i.value=""; saveState(); renderMessenger();
     };
+    document.getElementById("btnSendSummaryReport").onclick = async () => {
+      const l=state.profile.scans[0], msg=l?`${l.tone}% · ${l.spasm}`:"--", cid=state.profile.activeChatId, c=state.profile.contacts.find(x=>x.id===cid);
+      state.profile.chats[cid].push({sender:"out",text:msg}); if(c?.code&&c.id!=="c_ai") await sendCloudPacket(c.code,{type:"chat_message",fromCode:state.profile.personalCode,text:msg});
+      saveState(); renderMessenger();
+    };
 
-    document.getElementById("btnSaveProfile").onclick = () => { state.profile.fullName=document.getElementById("profFullName").value.trim(); state.profile.email=document.getElementById("profEmail").value.trim(); saveState(); renderAll(); toast(t("savedMsg")); };
+    document.getElementById("btnSaveBaseline").onclick = () => { state.profile.baselineNotes=document.getElementById("baselineNotesInput").value; saveState(); document.getElementById("baselineSavedBadge").textContent=t("savedMsg"); };
+    document.getElementById("btnSaveProfileData").onclick = () => {
+      const p=state.profile; p.fullName=document.getElementById("profFullName").value.trim(); p.phone=document.getElementById("profPhone").value.trim();
+      p.email=document.getElementById("profEmail").value.trim(); p.occupation=document.getElementById("profOccupation").value.trim();
+      p.heightCm=document.getElementById("profHeight").value.trim(); p.weightKg=document.getElementById("profWeight").value.trim();
+      p.completed=!!(p.fullName&&p.email&&p.occupation); saveState(); renderAll(); showToast(t("savedMsg"));
+    };
+    document.getElementById("btnCopyPersonalCode").onclick = () => { navigator.clipboard?.writeText(state.profile.personalCode).catch(()=>{}); showToast(t("copiedMsg")); };
     document.getElementById("themeSelect").onchange = e => { state.settings.theme=e.target.value; saveState(); renderAll(); };
     document.getElementById("langSelect").onchange = e => { state.settings.lang=e.target.value; saveState(); renderAll(); };
     document.getElementById("btnExportJson").onclick = () => { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download="capillaryvision-pulse.json"; a.click(); };
     document.getElementById("btnDeleteAllData").onclick = () => { localStorage.removeItem(STORAGE_KEY); state=createDefaultState(); saveState(); renderAll(); document.getElementById("splashOverlay").classList.remove("hidden"); };
-    document.getElementById("btnSplashInstall").onclick = () => toast("PWA");
 
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    if ("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch(()=>{});
     }
-
     if (state.gdprAccepted) document.getElementById("splashOverlay").classList.add("hidden");
-    initAnalytics(); renderSudoku(); updateGatekeeper(); renderAll(); switchTab(state.activeTab || "scan");
+    renderSudoku(); updateGatekeeper(); setupReminder(); renderAll(); switchTab(state.activeTab || "scan");
+    pollCloud(); cloudPollTimer = setInterval(pollCloud, 3000);
   </script>
 </body>
 </html>
