@@ -8,143 +8,481 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CapillaryPulse" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%239f1239'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 46 C58 28, 134 28, 134 46 L142 112 C145 142, 124 162, 96 162 C68 162, 47 142, 50 112 Z' stroke-width='9' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M96 150 L96 100' stroke-width='7'/%3E%3Cpath d='M96 116 C78 110, 70 94, 72 74' stroke-width='6'/%3E%3Cpath d='M96 108 C114 102, 122 86, 120 66' stroke-width='6'/%3E%3Ccircle cx='96' cy='98' r='6' fill='%23ffd6e0' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%239f1239'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 46 C58 28, 134 28, 134 46 L142 112 C145 142, 124 162, 96 162 C68 162, 47 142, 50 112 Z' stroke-width='9' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M96 150 L96 100' stroke-width='7'/%3E%3Cpath d='M96 116 C78 110, 70 94, 72 74' stroke-width='6'/%3E%3Cpath d='M96 108 C114 102, 122 86, 120 66' stroke-width='6'/%3E%3Ccircle cx='96' cy='98' r='6' fill='%23ffd6e0' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%239f1239'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 46 C58 28, 134 28, 134 46 L142 112 C145 142, 124 162, 96 162 C68 162, 47 142, 50 112 Z' stroke-width='9' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M68 142 C80 128, 112 128, 124 142' stroke-width='6' opacity='0.85'/%3E%3Cpath d='M96 150 L96 100' stroke-width='7'/%3E%3Cpath d='M96 116 C78 110, 70 94, 72 74' stroke-width='6'/%3E%3Cpath d='M96 108 C114 102, 122 86, 120 66' stroke-width='6'/%3E%3Cpath d='M72 74 C75 60, 86 55, 92 64' stroke-width='5'/%3E%3Cpath d='M120 66 C117 52, 106 49, 100 58' stroke-width='5'/%3E%3Ccircle cx='96' cy='98' r='6' fill='%23ffd6e0' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%239f1239'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 46 C58 28, 134 28, 134 46 L142 112 C145 142, 124 162, 96 162 C68 162, 47 142, 50 112 Z' stroke-width='9' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M68 142 C80 128, 112 128, 124 142' stroke-width='6' opacity='0.85'/%3E%3Cpath d='M96 150 L96 100' stroke-width='7'/%3E%3Cpath d='M96 116 C78 110, 70 94, 72 74' stroke-width='6'/%3E%3Cpath d='M96 108 C114 102, 122 86, 120 66' stroke-width='6'/%3E%3Cpath d='M72 74 C75 60, 86 55, 92 64' stroke-width='5'/%3E%3Cpath d='M120 66 C117 52, 106 49, 100 58' stroke-width='5'/%3E%3Ccircle cx='96' cy='98' r='6' fill='%23ffd6e0' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
   <title>CapillaryVision Pulse — HealthTech & DeepTech Ecosystem</title>
   <style>
     :root {
-      --bg-main: #240912; --bg-panel: #330c19; --bg-card: #421121; --bg-card-hover: #4e1528;
-      --bg-input: #2a0a15; --text-main: #fff5f7; --text-muted: #e5b8c2; --accent: #e11d48;
-      --accent-hover: #be123c; --accent-soft: rgba(225, 29, 72, 0.2); --border: rgba(255, 214, 224, 0.16);
-      --ok: #10b981; --warn: #f59e0b; --crit: #ef4444; --info: #38bdf8; --gold: #fbbf24;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38); --radius: 16px;
+      --bg-main: #240912;
+      --bg-panel: #330c19;
+      --bg-card: #421121;
+      --bg-card-hover: #4e1528;
+      --bg-input: #2a0a15;
+      --text-main: #fff5f7;
+      --text-muted: #e5b8c2;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.2);
+      --border: rgba(255, 214, 224, 0.16);
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+      --info: #38bdf8;
+      --gold: #fbbf24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --radius: 16px;
     }
+
     body[data-theme="navy"] {
-      --bg-main: #08111e; --bg-panel: #0e1a2d; --bg-card: #13233b; --bg-card-hover: #192d4b;
-      --bg-input: #0b1524; --text-main: #f1f5f9; --text-muted: #94a3b8; --accent: #0ea5e9;
-      --accent-hover: #0284c7; --accent-soft: rgba(14, 165, 233, 0.18); --border: rgba(148, 163, 184, 0.18);
+      --bg-main: #08111e;
+      --bg-panel: #0e1a2d;
+      --bg-card: #13233b;
+      --bg-card-hover: #192d4b;
+      --bg-input: #0b1524;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(14, 165, 233, 0.18);
+      --border: rgba(148, 163, 184, 0.18);
       --shadow: 0 12px 32px rgba(2, 6, 23, 0.5);
     }
+
     body[data-theme="light"] {
-      --bg-main: #f8fafc; --bg-panel: #ffffff; --bg-card: #f1f5f9; --bg-card-hover: #e2e8f0;
-      --bg-input: #ffffff; --text-main: #0f172a; --text-muted: #475569; --accent: #9f1239;
-      --accent-hover: #881337; --accent-soft: rgba(159, 18, 57, 0.12); --border: rgba(15, 23, 42, 0.14);
+      --bg-main: #f8fafc;
+      --bg-panel: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-card-hover: #e2e8f0;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #9f1239;
+      --accent-hover: #881337;
+      --accent-soft: rgba(159, 18, 57, 0.12);
+      --border: rgba(15, 23, 42, 0.14);
       --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
+
     * { box-sizing: border-box; }
-    html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-main); color: var(--text-main); min-height: 100vh; line-height: 1.5; overflow-x: hidden; max-width: 100%; }
+
+    html, body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     button, input, select, textarea { font-family: inherit; color: var(--text-main); max-width: 100%; }
-    button { cursor: pointer; border: 1px solid transparent; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 0.92rem; background: var(--bg-card); transition: 0.15s ease; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: var(--bg-card);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
     button:hover:not(:disabled) { background: var(--bg-card-hover); transform: translateY(-1px); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-    button.primary { background: var(--accent); color: #fff; }
+    button.primary { background: var(--accent); color: #ffffff; }
     button.primary:hover:not(:disabled) { background: var(--accent-hover); }
     button.ghost { background: transparent; border-color: var(--border); }
-    button.danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    button.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
     body[data-theme="light"] button.danger { color: #991b1b; }
-    input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; }
-    input[type="range"] { width: 100%; padding: 0; margin-top: 8px; }
-    input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
-    .overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.68); backdrop-filter: blur(4px); }
-    .overlay.splash-bg { background: radial-gradient(circle at 50% 22%, rgba(255,77,109,0.34), transparent 55%), radial-gradient(circle at 80% 80%, rgba(225,29,72,0.22), transparent 50%), var(--bg-main); backdrop-filter: none; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      box-sizing: border-box;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    input:focus, select:focus, textarea:focus, button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+    }
+
+    .overlay.splash-bg {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 77, 109, 0.34), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(225, 29, 72, 0.22), transparent 50%),
+        var(--bg-main);
+      backdrop-filter: none;
+    }
+
     .overlay.hidden { display: none; }
-    .splash-box, .modal-box { width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); }
 
-    .wow-hero { position: relative; width: 112px; height: 112px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; }
-    .wow-halo { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,130,155,0.65); animation: wowRipple 2.4s infinite ease-out; }
-    .wow-core { position: relative; width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(145deg, #ff4d6d, #9f1239); box-shadow: 0 0 28px rgba(225,29,72,0.65); display: flex; align-items: center; justify-content: center; color: #fff; animation: pulseBeat 2.4s infinite ease-in-out; }
-    @keyframes wowRipple { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.38); opacity: 0; } }
-    @keyframes pulseBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .splash-box, .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
 
-    .topbar { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 20px; background: var(--bg-panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+    .wow-hero {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wow-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 130, 155, 0.65);
+      animation: wowRipple 2.4s infinite ease-out;
+    }
+
+    .wow-core {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff4d6d, #9f1239);
+      box-shadow: 0 0 28px rgba(225, 29, 72, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      animation: pulseBeat 2.4s infinite ease-in-out;
+    }
+
+    @keyframes wowRipple {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      max-width: 100%;
+    }
+
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulseBeat 1.8s infinite; flex-shrink: 0; }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulseBeat 1.8s infinite;
+      flex-shrink: 0;
+    }
     .brand-title { font-weight: 800; font-size: 1.12rem; }
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    .drawer-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,0.55); display: none; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+    }
     .drawer-backdrop.open { display: block; }
-    .drawer-nav { position: fixed; top: 0; left: 0; bottom: 0; width: 295px; max-width: 86vw; z-index: 60; background: var(--bg-panel); border-right: 1px solid var(--border); padding: 18px 14px; box-shadow: var(--shadow); transform: translateX(-100%); transition: transform 0.22s ease; overflow-y: auto; }
-    html[dir="rtl"] .drawer-nav { left: auto; right: 0; border-right: none; border-left: 1px solid var(--border); transform: translateX(100%); }
+
+    .drawer-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 295px;
+      max-width: 86vw;
+      z-index: 60;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      overflow-y: auto;
+    }
+    html[dir="rtl"] .drawer-nav {
+      left: auto;
+      right: 0;
+      border-right: none;
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+    }
     .drawer-nav.open { transform: translateX(0); }
 
-    .nav-btn { width: 100%; text-align: left; background: transparent; color: var(--text-main); padding: 10px 14px; border-radius: 10px; margin-bottom: 4px; font-weight: 500; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 500;
+    }
     html[dir="rtl"] .nav-btn { text-align: right; }
     .nav-btn.active { background: var(--accent); color: #ffffff; font-weight: 700; }
 
-    .app-shell { max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px; }
-    .main-content { display: flex; flex-direction: column; gap: 16px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); font-size: 0.84rem; font-weight: 600; }
-    .notif-counter-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #ffffff; font-size: 0.75rem; font-weight: 800; }
-    .disclaimer { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: var(--radius); padding: 12px 16px; font-size: 0.88rem; }
-    .popup-banner, .notif-inbox-card { background: var(--bg-panel); border: 2px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); display: none; }
+    .notif-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--accent);
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .main-content { display: flex; flex-direction: column; gap: 18px; min-width: 0; max-width: 100%; }
+
+    .disclaimer {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+    }
+
+    .popup-banner, .notif-inbox-card {
+      background: var(--bg-panel);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
     .popup-banner.show, .notif-inbox-card.show { display: block; }
-    .notif-item-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); margin-top: 8px; }
-    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+
+    .notif-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+    }
+
     .panel h2 { margin: 0 0 8px; font-size: 1.35rem; }
     .muted { color: var(--text-muted); font-size: 0.9rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .metric-val { font-size: 1.45rem; font-weight: 800; margin-top: 6px; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; min-width: 0; max-width: 100%; }
+    .metric-val { font-size: 1.5rem; font-weight: 800; margin-top: 6px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
 
-    .cam-box { background: #090608; border: 1px dashed var(--border); border-radius: 14px; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    video { max-width: 100%; max-height: 230px; border-radius: 10px; }
+    .cam-box {
+      position: relative;
+      background: #090608;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px;
+    }
+    video { max-width: 100%; max-height: 240px; border-radius: 10px; }
+
     .progress-bar { width: 100%; height: 10px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
     .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s linear; }
 
     .sudoku-grid { display: grid; grid-template-columns: repeat(4, 48px); gap: 6px; margin: 12px 0; }
-    .sudoku-cell { width: 48px; height: 48px; text-align: center; padding: 0; font-weight: 700; }
+    .sudoku-cell { width: 48px; height: 48px; text-align: center; padding: 0; font-weight: 700; font-size: 1.05rem; }
     .sudoku-cell.fixed { background: var(--bg-panel); opacity: 0.85; }
-    .rhythm-orb { width: 82px; height: 82px; border-radius: 50%; background: var(--bg-input); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-    .rhythm-orb.beat-active { transform: scale(1.15); background: var(--accent); color: #fff; }
-    .mood-card-btn { flex: 1 1 135px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; border-color: var(--border); background: var(--bg-input); }
+
+    .rhythm-orb {
+      width: 86px; height: 86px; border-radius: 50%; background: var(--bg-input); border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 12px 0;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .rhythm-orb.beat-active { transform: scale(1.16); background: var(--accent); color: #ffffff; }
+
+    .mood-card-btn { flex: 1 1 140px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; border-color: var(--border); background: var(--bg-input); }
     .mood-card-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
     .cal-day { padding: 12px 8px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg-card); text-align: center; font-weight: 800; }
-    .cal-day.st-ok { background: #10b981; border-color: #047857; color: #fff; }
+    .cal-day.st-ok { background: #10b981; border-color: #047857; color: #ffffff; }
     .cal-day.st-warn { background: #f59e0b; border-color: #b45309; color: #111827; }
-    .cal-day.st-crit { background: #ef4444; border-color: #991b1b; color: #fff; }
-    .cal-day.st-info { background: #0ea5e9; border-color: #0369a1; color: #fff; }
+    .cal-day.st-crit { background: #ef4444; border-color: #991b1b; color: #ffffff; }
+    .cal-day.st-info { background: #0ea5e9; border-color: #0369a1; color: #ffffff; }
+
+    .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin-right: 4px; }
 
     .chat-layout { display: grid; grid-template-columns: 265px 1fr; gap: 16px; }
     .contact-row { display: flex; align-items: center; gap: 6px; }
-    .contact-row .nav-btn { margin-bottom: 0; flex: 1; }
-    .chat-messages { min-height: 210px; max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; }
+    .contact-row .nav-btn { margin-bottom: 0; flex: 1; min-width: 0; }
+    .contact-del-btn { padding: 8px 10px; font-size: 0.82rem; line-height: 1; flex-shrink: 0; }
+
+    .chat-messages {
+      min-height: 210px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      padding: 12px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;
+    }
     .msg { padding: 10px 12px; border-radius: 12px; max-width: 85%; font-size: 0.9rem; white-space: pre-line; }
     .msg.in { background: var(--bg-card); align-self: flex-start; }
-    .msg.out { background: var(--accent); color: #fff; align-self: flex-end; }
+    .msg.out { background: var(--accent); color: #ffffff; align-self: flex-end; }
+    .msg.alert { background: rgba(239, 68, 68, 0.24); border: 1px solid #ef4444; align-self: stretch; max-width: 100%; }
 
     .history-item.highlighted { border: 2px solid var(--accent); background: var(--accent-soft); }
-    .superprize-card { border: 2px solid var(--gold); background: linear-gradient(145deg, rgba(251,191,36,0.16), var(--bg-card)); }
     .badge.locked { opacity: 0.56; }
+    .superprize-card { border: 2px solid var(--gold); background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), var(--bg-card)); }
     .clinic-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag-chip { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); }
+
     .rest-diagram-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
 
-    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 120; background: var(--bg-panel); border: 1px solid var(--accent); color: var(--text-main); padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); max-width: 360px; display: none; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 120; background: var(--bg-panel);
+      border: 1px solid var(--accent); color: var(--text-main); padding: 12px 18px; border-radius: 12px;
+      box-shadow: var(--shadow); max-width: 360px; display: none;
+    }
     .toast.show { display: block; }
-    @media (max-width: 900px) { .grid-2, .grid-3, .chat-layout { grid-template-columns: 1fr; } .panel { padding: 16px; } }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .chat-layout { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
+    }
   </style>
 </head>
 <body data-theme="burgundy">
-  <div id="ariaLivePolite" class="sr-only" aria-live="polite"></div>
 
-  <!-- Splash -->
-  <div id="splashOverlay" class="overlay splash-bg" role="dialog" aria-modal="true">
+  <div id="ariaLivePolite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="ariaLiveAssertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Стартове вікно -->
+  <div id="splashOverlay" class="overlay splash-bg" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
     <div class="splash-box">
       <div class="wow-hero">
         <div class="wow-halo"></div>
-        <div class="wow-core">
+        <div class="wow-core" role="img" aria-label="Контур нігтя з капілярною сіткою">
           <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 14 C18 7, 46 7, 46 14 L49 38 C50 49, 42 56, 32 56 C22 56, 14 49, 15 38 Z" stroke-width="3" fill="rgba(255,255,255,0.12)" />
+            <path d="M22 49 C26 44, 38 44, 42 49" stroke-width="2" opacity="0.85" />
             <path d="M32 52 L32 34" stroke-width="2.2" />
             <path d="M32 40 C26 38, 23 32, 24 25" stroke-width="2" />
             <path d="M32 37 C38 35, 41 29, 40 22" stroke-width="2" />
@@ -152,22 +490,25 @@
           </svg>
         </div>
       </div>
-      <h1 style="margin:0 0 8px; text-align:center;" data-i18n="appName"></h1>
-      <p class="muted" style="text-align:center;" data-i18n="splashDesc"></p>
-      <div class="disclaimer mt-16" data-i18n="splashDisclaimer"></div>
-      <label class="row mt-16" style="cursor:pointer;"><input type="checkbox" id="gdprAgreeCheckbox" style="width:auto;" /><span data-i18n="gdprAgree"></span></label>
-      <div class="row mt-16" style="justify-content:space-between;">
+      <h1 id="splashTitle" style="margin:0 0 8px; text-align:center; font-size:1.6rem;" data-i18n="appName">CapillaryVision Pulse</h1>
+      <p id="splashDesc" class="muted" style="text-align:center; margin:0 0 18px;" data-i18n="splashDesc"></p>
+      <div id="splashDisclaimer" class="disclaimer" style="margin-bottom:16px;" data-i18n="splashDisclaimer"></div>
+      <label class="row" style="margin-bottom:16px; cursor:pointer;">
+        <input type="checkbox" id="gdprAgreeCheckbox" style="width:auto;" />
+        <span id="splashGdprLabel" style="font-size:0.9rem;" data-i18n="gdprAgree"></span>
+      </label>
+      <div class="row" style="justify-content:space-between;">
         <button class="ghost" id="btnSplashInstall" data-i18n="installBtn"></button>
         <button class="primary" id="btnEnterApp" disabled data-i18n="enterBtn"></button>
       </div>
     </div>
   </div>
 
-  <!-- Модалка «?» -->
-  <div id="helpModalOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+  <!-- Модальне вікно «?» (довідка та звернення без показу пошти) -->
+  <div id="helpModalOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
     <div class="modal-box">
       <div class="row" style="justify-content:space-between;">
-        <h2 style="margin:0;" data-i18n="helpTitle"></h2>
+        <h2 id="helpModalTitle" style="margin:0;" data-i18n="helpTitle"></h2>
         <button class="ghost" id="btnCloseHelpModal" style="padding:6px 12px;">✕</button>
       </div>
       <p class="muted mt-12" data-i18n="helpDesc"></p>
@@ -189,22 +530,27 @@
     </div>
   </div>
 
-  <!-- Модалка відновлення -->
-  <div id="restOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+  <!-- Модальне вікно відновлення -->
+  <div id="restOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="restModalTitle">
     <div class="modal-box">
-      <h2 data-i18n="restTitle"></h2>
+      <h2 id="restModalTitle" style="margin:0 0 8px;" data-i18n="restTitle"></h2>
       <p id="restReasonText" class="muted"></p>
       <div class="card mt-12">
-        <div class="rest-diagram-box">
-          <svg width="100%" height="122" viewBox="0 0 420 122" fill="none" aria-hidden="true">
-            <rect x="6" y="6" width="408" height="110" rx="12" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 4" />
+        <strong data-i18n="restDiagramTitle"></strong>
+        <div class="rest-diagram-box" role="img" aria-label="Схема розслаблення: плечі вниз, плавний нахил шиї та розкриття кистей">
+          <svg width="100%" height="126" viewBox="0 0 420 126" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="408" height="114" rx="12" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 4" />
             <circle cx="85" cy="36" r="13" stroke="#ff8fa3" stroke-width="2.5" />
             <path d="M52 76 C58 56, 112 56, 118 76" stroke="#ff8fa3" stroke-width="2.5" stroke-linecap="round" />
             <path d="M52 82 L52 98 M118 82 L118 98" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
-            <text x="85" y="109" text-anchor="middle" fill="currentColor" font-size="11">4-6s</text>
-            <rect x="176" y="50" width="68" height="34" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.6" />
-            <text x="210" y="71" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">4s / 6s</text>
-            <path d="M305 72 C305 52, 345 52, 345 72 L340 90 L310 90 Z" stroke="#fbbf24" stroke-width="2.2" />
+            <path d="M47 93 L52 99 L57 93 M113 93 L118 99 L123 93" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="85" y="112" text-anchor="middle" fill="currentColor" font-size="11">4-6s</text>
+            <path d="M185 38 C196 26, 214 26, 225 38" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="176" y="54" width="68" height="34" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.6" />
+            <text x="210" y="75" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">4s / 6s</text>
+            <text x="210" y="112" text-anchor="middle" fill="currentColor" font-size="11">Breath</text>
+            <path d="M305 72 C305 52, 345 52, 345 72 L340 90 L310 90 Z" stroke="#fbbf24" stroke-width="2.2" fill="rgba(251,191,36,0.12)" />
+            <text x="325" y="112" text-anchor="middle" fill="currentColor" font-size="11">Hands</text>
           </svg>
         </div>
         <ul style="margin:10px 0 0; padding-left:20px; font-size:0.92rem;">
@@ -220,9 +566,9 @@
     </div>
   </div>
 
-  <!-- Drawer (☰) -->
+  <!-- Бокове меню (☰ Drawer) -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="sidebarDrawer" class="drawer-nav" aria-label="Меню розділів">
+  <aside id="sidebarDrawer" class="drawer-nav" aria-label="Основна навігація">
     <div class="row" style="justify-content:space-between; margin-bottom:12px;">
       <strong data-i18n="menuLabel"></strong>
       <button class="ghost" id="btnCloseDrawer" style="padding:5px 10px;">✕</button>
@@ -241,11 +587,11 @@
     <button class="nav-btn" data-tab="settings" id="nav-settings" data-i18n="nav_settings"></button>
   </aside>
 
-  <!-- Topbar -->
+  <!-- Верхня панель -->
   <header class="topbar">
     <div class="brand">
-      <button class="ghost" id="btnOpenDrawer" aria-label="Меню" aria-expanded="false" style="padding:8px 12px;">☰</button>
-      <div class="brand-dot"></div>
+      <button class="ghost" id="btnOpenDrawer" aria-label="Відкрити меню" aria-expanded="false" style="padding:8px 12px;">☰</button>
+      <div class="brand-dot" aria-hidden="true"></div>
       <div>
         <div class="brand-title">CapillaryVision <span style="color:var(--accent);">Pulse</span></div>
         <div class="brand-sub" id="activeProfileBanner"></div>
@@ -253,13 +599,12 @@
     </div>
     <div class="topbar-actions">
       <span class="pill" id="headerStreakPill">🔥 0</span>
-      <button class="ghost" id="btnToggleVoice">🔊</button>
-      <button class="ghost" id="btnOpenHelpModal" aria-label="Довідка">?</button>
+      <button class="ghost" id="btnToggleVoice" aria-pressed="true">🔊</button>
+      <button class="ghost" id="btnOpenHelpModal" aria-label="Довідка та зв'язок">?</button>
       <button class="ghost" id="btnEnableNotifications">🔔 <span id="notifBadgeCount" class="notif-counter-badge" style="display:none;">0</span></button>
       <button class="primary" id="btnQuickProfile" data-i18n="profileBtn"></button>
     </div>
-  </header>
-
+  </header> 
   <div class="app-shell">
     <main class="main-content">
       <div id="notifInboxCard" class="notif-inbox-card">
@@ -271,6 +616,13 @@
           </div>
         </div>
         <div id="notifInboxList"></div>
+      </div>
+
+      <div id="popupBanner" class="popup-banner">
+        <div class="row" style="justify-content:space-between; align-items:flex-start;">
+          <div style="flex:1;"><strong id="popupBannerTitle"></strong><div id="popupBannerText" class="muted"></div></div>
+          <div class="row" id="popupBannerActions"></div>
+        </div>
       </div>
 
       <div class="disclaimer" data-i18n="disclaimer"></div>
@@ -593,7 +945,6 @@
   </div>
 
   <div id="toastBox" class="toast" role="status"></div>
-
   <script>
     const CV_I18N = (() => {
       const BASE = {
@@ -612,24 +963,21 @@
           replyContactPh: "Ваш контакт для відповіді...", messagePh: "Опишіть повідомлення...",
           sendBtn: "Надіслати звернення", copyBtn: "Скопіювати текст",
           copiedMsg: "Текст скопійовано.", ticketSavedMsg: "Звернення збережено.",
-          restTitle: "🌿 Режим дбайливого відновлення",
+          restTitle: "🌿 Режим дбайливого відновлення", restDiagramTitle: "Схема розслаблення",
           restStep1: "Опустіть плечі вниз, розслабте шию та розкрийте кисті.",
           restStep2: "4 повільні цикли: вдих 4 с, спокійний видих 6 с.",
           restStep3: "Випийте води та увімкніть частоту або звук природи.",
           goAudio: "Перейти в Аудіорелакс", closeRest: "Завершити паузу",
           notifsTitle: "📥 Зібрані сповіщення та запити на чат", clearBtn: "Очистити список", collapseBtn: "Згорнути",
-          scanHeading: "Мікроциркуляторний скринінг",
-          scanSubtitle: "Результати зберігаються та підсвічуються в «Історії сканувань».",
-          scanSavedNotice: "Сеанс завершено та підсвічено в «Історії сканувань».",
-          openHistoryBtn: "Відкрити історію сканувань",
+          scanHeading: "Мікроциркуляторний скринінг", scanSubtitle: "Результати зберігаються та підсвічуються в «Історії сканувань».",
+          scanSavedNotice: "Сеанс завершено та підсвічено в «Історії сканувань».", openHistoryBtn: "Відкрити історію сканувань",
           camHint: "Увімкніть камеру або використайте тест-результат.",
           chk1: "1. Адаптер та підсвітка зафіксовані", chk2: "2. Палець стабільно у фокусі без руху",
           camBtn: "Увімкнути камеру", startScanBtn: "Запустити 30-с аналіз", simScanBtn: "Тест-результат",
           gateReady: "Умови виконано", gateWait: "Умови не виконано",
           gamesHeading: "Когнітивна пауза", gameSudoku: "Судоку (4x4, 3 рівні)", gameOdd: "Виділи зайве", gameRhythm: "Влови ритм",
           checkBtn: "Перевірити", resetBtn: "Очистити", nextBoardBtn: "Наступна дошка", startBtn: "Старт ритму", tapBtn: "У ритм!",
-          moodHeading: "Як ви почуваєтеся зараз?",
-          moodCalm: "Спокійно", moodEnergy: "Енергійно", moodStress: "Напружено", moodTired: "Втома / спазм",
+          moodHeading: "Як ви почуваєтеся зараз?", moodCalm: "Спокійно", moodEnergy: "Енергійно", moodStress: "Напружено", moodTired: "Втома / спазм",
           factHeading: "Клінічний факт дня", nextBtn: "Наступний факт",
           historyHeading: "Історія сканувань та вимірювань", historySubtitle: "Останній сеанс підсвічується автоматично.",
           filterAll: "Усі сеанси", filterNormal: "Стабільний тонус", filterElevated: "Підвищений / спазм",
@@ -640,10 +988,9 @@
           diagWarn: "Помітна напруга або спазм. Рекомендована пауза відновлення та консультація фахівця.",
           diagEmpty: "Виконайте сканування, щоб отримати розшифровку.",
           forecastTitle: "Симулятор прогнозу біо-віку", forecastLabel: "Період відновлення:",
-          clinicsHeading: "Лікарні України та сусідніх країн",
-          clinicsSubtitle: "Основний акцент — заклади України. Впишіть потрібну категорію вручну.",
-          copyReportBtn: "Скопіювати звіт", searchCriteriaBtn: "Знайти за критеріями",
-          allCountries: "Усі країни", ownerAll: "Усі види установ", ownerPublic: "Державні / інститути", ownerPrivate: "Приватні центри",
+          clinicsHeading: "Лікарні України та сусідніх країн", clinicsSubtitle: "Основний акцент — заклади України. Впишіть категорію вручну.",
+          copyReportBtn: "Скопіювати звіт", searchCriteriaBtn: "Знайти за критеріями", allCountries: "Усі країни",
+          ownerAll: "Усі види установ", ownerPublic: "Державні / інститути", ownerPrivate: "Приватні центри",
           bookAll: "Неважливо", bookYes: "Є запис", bookNo: "Реєстратура",
           cityFilterPh: "Місто (Харків, Київ, Львів...)", specCustomPh: "Категорія вручну (флеболог, психолог, зал...)",
           tasksHeading: "Щоденні завдання", resetTasksBtn: "Скинути", addBtn: "Додати",
@@ -658,8 +1005,8 @@
           aiWelcome: "Вітаю! Я — ШІ-асистент CapillaryVision Pulse. Можу: 1) розшифрувати результати сканувань і спазму; 2) підібрати дихальну або аудіопаузу; 3) зорієнтувати у виборі клініки чи звички; 4) відповісти на запитання по застосунку.",
           progressHeading: "Прогрес & Еко-вплив", ecoPaper: "ЗБЕРЕЖЕНО ПАПЕРУ", ecoScans: "ВИКОНАНО СКАНУВАНЬ",
           baselineTitle: "Початкові дані та скарги", saveBaselineBtn: "Зберегти",
-          rewardsHeading: "🏆 Нагороди та серії (Streak)",
-          daysUnit: "дн.", daysWord: "днів", bestLabel: "НАЙКРАЩА СЕРІЯ", currentLabel: "ПОТОЧНА СЕРІЯ",
+          rewardsHeading: "🏆 Нагороди та серії (Streak)", daysUnit: "дн.", daysWord: "днів",
+          bestLabel: "НАЙКРАЩА СЕРІЯ", currentLabel: "ПОТОЧНА СЕРІЯ",
           prize30Title: "Авторська книга про здоров'я судин та превентивний самоконтроль",
           prize30Locked: "Головна нагорода за 30 днів серії у додатку",
           badgeScan: "Перший скринінг", badgeScanDesc: "Виконано 1 сканування",
@@ -668,12 +1015,10 @@
           badgeEco: "Еко-внесок", badgeEcoDesc: "5+ цифрових сеансів",
           unlockedLabel: "Відкрито", lockedLabel: "Заблоковано",
           settingsHeading: "Профіль та налаштування",
-          codeRequirementNote: "Заповніть і збережіть ПІБ, Email та сферу діяльності — після цього поле коду стане активним для вашого коду.",
-          codeInputPh: "Поле для коду (заповнюється після збереження профілю)",
-          saveProfileBtn: "Зберегти профіль", copyCodeBtn: "Скопіювати код",
+          codeRequirementNote: "Заповніть і збережіть ПІБ, Email та сферу діяльності — після цього поле коду стане активним.",
+          codeInputPh: "Поле для коду", saveProfileBtn: "Зберегти профіль", copyCodeBtn: "Скопіювати код",
           themeBurgundy: "Бордова", themeNavy: "Dark Navy", themeLight: "Світла денна",
-          exportBtn: "Експорт JSON", deleteAllBtn: "Видалити все",
-          voiceLabel: "Голосовий супровід",
+          exportBtn: "Експорт JSON", deleteAllBtn: "Видалити все", voiceLabel: "Голосовий супровід",
           statusOk: "Низький", statusWarn: "Підвищений", statusCrit: "Критичний",
           nav_scan: "Сканування", nav_history: "Історія сканувань", nav_diagnostics: "Діагностика судин",
           nav_clinics: "Лікарні України", nav_tasks: "Завдання", nav_habits: "Трекер звичок",
@@ -681,26 +1026,25 @@
           nav_progress: "Прогрес & Еко-вплив", nav_rewards: "Нагороди", nav_settings: "Профіль та налаштування"
         },
         en: {
-          appName: "CapillaryVision Pulse",
-          splashDesc: "DeepTech ecosystem for preventive microcirculation self-monitoring and recovery.",
-          splashDisclaimer: "<strong>GDPR & Medical Disclaimer:</strong> Built for preventive wellness, not a medical diagnosis.",
+          appName: "CapillaryVision Pulse", splashDesc: "DeepTech ecosystem for preventive microcirculation self-monitoring.",
+          splashDisclaimer: "<strong>GDPR & Medical Disclaimer:</strong> Preventive wellness only, not a diagnosis.",
           gdprAgree: "I agree to GDPR terms.", installBtn: "Install App", enterBtn: "Enter Ecosystem",
           disclaimer: "<strong>Medical Disclaimer:</strong> Preventive self-monitoring; not a medical diagnosis.",
           menuLabel: "Sections", profileBtn: "Profile", restBtn: "Rest Mode",
-          helpTitle: "Help & Team Contact", helpDesc: "Use ☰ for navigation. Requests stay locally without showing email.",
+          helpTitle: "Help & Team Contact", helpDesc: "Use ☰ for navigation. Requests stay locally.",
           writeTeam: "Message the team", topicIdea: "Idea", topicBug: "Issue", topicCollab: "Collaboration",
           replyContactPh: "Reply contact...", messagePh: "Describe your message...", sendBtn: "Send", copyBtn: "Copy",
-          copiedMsg: "Copied.", ticketSavedMsg: "Saved.", restTitle: "🌿 Gentle Recovery Mode",
+          copiedMsg: "Copied.", ticketSavedMsg: "Saved.", restTitle: "🌿 Gentle Recovery Mode", restDiagramTitle: "Relaxation scheme",
           restStep1: "Drop shoulders, relax neck, open hands.", restStep2: "4 cycles: 4s inhale, 6s exhale.",
           restStep3: "Drink water and play a tone or nature sound.", goAudio: "Audio Relax", closeRest: "Finish",
           notifsTitle: "📥 Notifications", clearBtn: "Clear", collapseBtn: "Collapse",
           scanHeading: "Microcirculatory Screening", scanSubtitle: "Results are highlighted in Scan History.",
-          scanSavedNotice: "Session completed and highlighted in Scan History.", openHistoryBtn: "Open Scan History",
+          scanSavedNotice: "Saved and highlighted in Scan History.", openHistoryBtn: "Open Scan History",
           camHint: "Enable camera or use a test scan.", chk1: "1. Adapter & light fixed", chk2: "2. Finger steady in focus",
           camBtn: "Enable camera", startScanBtn: "Start 30s scan", simScanBtn: "Test scan",
           gateReady: "Ready", gateWait: "Waiting", gamesHeading: "Cognitive Break",
           gameSudoku: "Sudoku (4x4, 3 levels)", gameOdd: "Odd One Out", gameRhythm: "Rhythm",
-          checkBtn: "Check", resetBtn: "Clear", nextBoardBtn: "Next board", startBtn: "Start", tapBtn: "On beat!",
+          checkBtn: "Check", resetBtn: "Clear", nextBoardBtn: "Next board", startBtn: "Start rhythm", tapBtn: "On beat!",
           moodHeading: "How do you feel?", moodCalm: "Calm", moodEnergy: "Energized", moodStress: "Tense", moodTired: "Fatigue / spasm",
           factHeading: "Clinical Fact", nextBtn: "Next", historyHeading: "Scan History", historySubtitle: "Latest scan is highlighted.",
           filterAll: "All", filterNormal: "Stable", filterElevated: "Elevated / spasm",
@@ -725,17 +1069,16 @@
           badgeScan: "First scan", badgeScanDesc: "1 scan completed", badgeSudoku: "Sudoku master", badgeSudokuDesc: "All 3 boards solved",
           badgeCode: "Linked code", badgeCodeDesc: "Contact added", badgeEco: "Eco impact", badgeEcoDesc: "5+ scans",
           unlockedLabel: "Unlocked", lockedLabel: "Locked", settingsHeading: "Profile & Settings",
-          codeRequirementNote: "Fill and save Name, Email, and Occupation to unlock the code field.",
-          codeInputPh: "Code field (enabled after saving profile)", saveProfileBtn: "Save profile", copyCodeBtn: "Copy code",
-          themeBurgundy: "Burgundy", themeNavy: "Dark Navy", themeLight: "Light", exportBtn: "Export JSON", deleteAllBtn: "Delete all",
-          voiceLabel: "Voice assist", statusOk: "Low", statusWarn: "Elevated", statusCrit: "Critical",
+          codeRequirementNote: "Save Name, Email, and Occupation to enable the code field.", codeInputPh: "Code field",
+          saveProfileBtn: "Save profile", copyCodeBtn: "Copy code", themeBurgundy: "Burgundy", themeNavy: "Dark Navy", themeLight: "Light",
+          exportBtn: "Export JSON", deleteAllBtn: "Delete all", voiceLabel: "Voice assist",
+          statusOk: "Low", statusWarn: "Elevated", statusCrit: "Critical",
           nav_scan: "Scan", nav_history: "Scan History", nav_diagnostics: "Vessel Diagnostics", nav_clinics: "Clinics",
           nav_tasks: "Tasks", nav_habits: "Habit Tracker", nav_calendar: "Self-Check Calendar", nav_audio: "Audio Relax",
           nav_messenger: "Clinical Messenger", nav_progress: "Progress & Eco", nav_rewards: "Rewards", nav_settings: "Profile & Settings"
         },
         ru: {
-          appName: "CapillaryVision Pulse",
-          splashDesc: "DeepTech-экосистема превентивного самоконтроля микроциркуляции и восстановления.",
+          appName: "CapillaryVision Pulse", splashDesc: "DeepTech-экосистема превентивного самоконтроля микроциркуляции.",
           splashDisclaimer: "<strong>GDPR и дисклеймер:</strong> Для превентивного самоконтроля, не диагноз.",
           gdprAgree: "Согласен с условиями GDPR.", installBtn: "Установить", enterBtn: "Войти",
           disclaimer: "<strong>Дисклеймер:</strong> Превентивный самоконтроль; не диагноз.",
@@ -743,13 +1086,14 @@
           helpTitle: "Справка и связь", helpDesc: "Меню — ☰. Почта не отображается.", writeTeam: "Написать команде",
           topicIdea: "Идея", topicBug: "Замечание", topicCollab: "Сотрудничество", replyContactPh: "Контакт...",
           messagePh: "Сообщение...", sendBtn: "Отправить", copyBtn: "Копировать", copiedMsg: "Скопировано.",
-          ticketSavedMsg: "Сохранено.", restTitle: "🌿 Режим восстановления", restStep1: "Опустите плечи и расслабьте шею.",
-          restStep2: "4 цикла: вдох 4 с, выдох 6 с.", restStep3: "Выпейте воды и включите звук.", goAudio: "Аудиорелакс", closeRest: "Завершить",
+          ticketSavedMsg: "Сохранено.", restTitle: "🌿 Режим восстановления", restDiagramTitle: "Схема расслабления",
+          restStep1: "Опустите плечи и расслабьте шею.", restStep2: "4 цикла: вдох 4 с, выдох 6 с.",
+          restStep3: "Выпейте воды и включите звук.", goAudio: "Аудиорелакс", closeRest: "Завершить",
           notifsTitle: "📥 Уведомления", clearBtn: "Очистить", collapseBtn: "Свернуть", scanHeading: "Скрининг",
           scanSubtitle: "Результаты подсвечиваются в «Истории сканирований».", scanSavedNotice: "Сеанс добавлен в историю.",
           openHistoryBtn: "Открыть историю", camHint: "Камера или тест.", chk1: "1. Адаптер зафиксирован", chk2: "2. Палец в фокусе",
-          camBtn: "Камера", startScanBtn: "30-с анализ", simScanBtn: "Тест",
-          gateReady: "Готово", gateWait: "Ожидание", gamesHeading: "Пауза", gameSudoku: "Судоку", gameOdd: "Лишнее", gameRhythm: "Ритм",
+          camBtn: "Камера", startScanBtn: "30-с анализ", simScanBtn: "Тест", gateReady: "Готово", gateWait: "Ожидание",
+          gamesHeading: "Пауза", gameSudoku: "Судоку", gameOdd: "Лишнее", gameRhythm: "Ритм",
           checkBtn: "Проверить", resetBtn: "Очистить", nextBoardBtn: "Далее", startBtn: "Старт", tapBtn: "В ритм!",
           moodHeading: "Состояние", moodCalm: "Спокойно", moodEnergy: "Бодро", moodStress: "Напряжение", moodTired: "Усталость",
           factHeading: "Факт дня", nextBtn: "Далее", historyHeading: "История сканирований", historySubtitle: "Последний скан подсвечен.",
@@ -772,7 +1116,7 @@
           prize30Title: "Авторская книга", prize30Locked: "Награда за 30 дней", badgeScan: "Первый скан", badgeScanDesc: "1 скан",
           badgeSudoku: "Судоку", badgeSudokuDesc: "3 доски", badgeCode: "Код", badgeCodeDesc: "Контакт",
           badgeEco: "Эко", badgeEcoDesc: "5+ сканов", unlockedLabel: "Открыто", lockedLabel: "Закрыто",
-          settingsHeading: "Профиль и настройки", codeRequirementNote: "Заполните ФИО, Email и сферу для активации поля кода.",
+          settingsHeading: "Профиль и настройки", codeRequirementNote: "Сохраните ФИО, Email и сферу для активации поля кода.",
           codeInputPh: "Поле кода", saveProfileBtn: "Сохранить", copyCodeBtn: "Копировать",
           themeBurgundy: "Бордовая", themeNavy: "Dark Navy", themeLight: "Светлая", exportBtn: "JSON", deleteAllBtn: "Удалить всё",
           voiceLabel: "Голос", statusOk: "Низкий", statusWarn: "Повышенный", statusCrit: "Критичный",
@@ -806,7 +1150,7 @@
       return { get, applyDom };
     })();
 
-    const STORAGE_KEY = "capillaryvision_pulse_v16";
+    const STORAGE_KEY = "capillaryvision_pulse_v17";
     const SUPPORT_DISPATCH_TARGET = ["ailusova23", "gmail.com"].join("@");
     const CLOUD_RELAY_BASES = ["https://ntfy.sh", "https://relay.capillaryvision-pulse.org"];
     const CLOUD_TOPIC_PREFIX = "capillaryvision-pulse-v1-";
@@ -845,7 +1189,8 @@
       { puzzle: [[0,2,0,4],[3,0,1,0],[0,4,0,2],[2,0,4,0]], solution: [[1,2,3,4],[3,4,1,2],[4,3,2,1],[2,1,4,3]] },
       { puzzle: [[4,0,2,0],[0,1,0,3],[3,0,1,0],[0,2,0,4]], solution: [[4,3,2,1],[2,1,4,3],[3,4,1,2],[1,2,3,4]] }
     ];
-
+  </script> 
+  <script>
     function genCode() {
       const ch = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       const r = n => Array.from({ length: n }, () => ch[Math.floor(Math.random() * ch.length)]).join("");
@@ -855,16 +1200,52 @@
 
     function createDefaultState() {
       return {
-        gdprAccepted: false, activeTab: "scan", activeDays: [todayISO()], lastHighlightedScanId: "",
-        calendarMonthOffset: 0, factIndex: 0, oddIndexRound: 0, sudokuLevelIndex: 0, sudokuSolvedLevels: [],
-        demoPreviewBookUnlocked: false, unreadNotificationsCount: 0, notifications: [],
-        settings: { theme: "burgundy", lang: "uk", voiceEnabled: true, trackingReminderEnabled: false, reminderIntervalSec: 3600 },
+        gdprAccepted: false,
+        activeTab: "scan",
+        activeDays: [todayISO()],
+        lastHighlightedScanId: "",
+        calendarMonthOffset: 0,
+        factIndex: 0,
+        oddIndexRound: 0,
+        sudokuLevelIndex: 0,
+        sudokuSolvedLevels: [],
+        demoPreviewBookUnlocked: false,
+        unreadNotificationsCount: 0,
+        notifications: [],
+        settings: {
+          theme: "burgundy",
+          lang: "uk",
+          voiceEnabled: true,
+          trackingReminderEnabled: false,
+          reminderIntervalSec: 3600
+        },
         profile: {
-          personalCode: genCode(), completed: false, fullName: "", phone: "", email: "", occupation: "", heightCm: "", weightKg: "",
-          mood: "", moodDesc: "", baselineNotes: "", scans: [], tickets: [],
-          tasks: [{ id: "t1", title: "Норма води (до 2 л)", done: false }, { id: "t2", title: "3 хв глибокого дихання", done: false }],
-          habits: [{ id: "h1", title: "Водний баланс дня", count: 0 }],
-          contacts: [{ id: "c_ai", name: "ШІ-асистент", role: "AI", code: "AI-CORE", status: "accepted" }],
+          personalCode: genCode(),
+          completed: false,
+          fullName: "",
+          phone: "",
+          email: "",
+          occupation: "",
+          heightCm: "",
+          weightKg: "",
+          mood: "",
+          moodDesc: "",
+          baselineNotes: "",
+          scans: [],
+          tickets: [],
+          tasks: [
+            { id: "t1", title: "Норма води (до 2 л)", done: false },
+            { id: "t2", title: "3 хв глибокого дихання", done: false },
+            { id: "t3", title: "Розминка / рух", done: false }
+          ],
+          habits: [
+            { id: "h1", title: "Без зайвого кофеїну", count: 0 },
+            { id: "h2", title: "Водний баланс дня", count: 0 }
+          ],
+          contacts: [
+            { id: "c_ai", name: "ШІ-асистент", role: "AI", code: "AI-CORE", status: "accepted" }
+          ],
+          incomingRequests: [],
           activeChatId: "c_ai",
           chats: { c_ai: [] }
         }
@@ -873,195 +1254,391 @@
 
     let state = loadState();
     let audioCtx = null, toneOsc = null, toneGain = null, natureSource = null, natureModTimer = null, relaxCountdown = null;
-    let scanInterval = null, cameraStream = null, reminderTimer = null;
+    let scanInterval = null, cameraStream = null, reminderTimer = null, cloudPollTimer = null;
     let rhythmTimer = null, rhythmBeatCount = 0, rhythmHits = 0, rhythmCanTap = false, deferredInstallPrompt = null;
+    let lastRelayTimestamp = Math.floor(Date.now() / 1000) - 300, seenRelayIds = new Set();
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
         const p = JSON.parse(raw), d = createDefaultState();
-        return { ...d, ...p, settings: { ...d.settings, ...(p.settings || {}) }, profile: { ...d.profile, ...(p.profile || {}) } };
-      } catch { return createDefaultState(); }
+        return {
+          ...d,
+          ...p,
+          settings: { ...d.settings, ...(p.settings || {}) },
+          profile: { ...d.profile, ...(p.profile || {}) }
+        };
+      } catch {
+        return createDefaultState();
+      }
     }
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
-    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
     const t = key => CV_I18N.get(state.settings.lang, key);
 
     function ensureAiWelcome() {
       if (!state.profile.chats.c_ai) state.profile.chats.c_ai = [];
-      if (!state.profile.chats.c_ai.length) state.profile.chats.c_ai.push({ sender: "in", text: t("aiWelcome") });
+      if (!state.profile.chats.c_ai.length) {
+        state.profile.chats.c_ai.push({ sender: "in", text: t("aiWelcome") });
+      }
     }
+
     function recordAppDay() {
       const today = todayISO();
       if (!Array.isArray(state.activeDays)) state.activeDays = [];
       if (!state.activeDays.includes(today)) state.activeDays.push(today);
     }
+
     function computeAppDayStreak() {
       const days = Array.from(new Set(state.activeDays || [])).sort();
       if (!days.length) return { current: 1, best: 1 };
       let best = 1, run = 1;
       for (let i = 1; i < days.length; i++) {
         const diff = Math.round((new Date(days[i]) - new Date(days[i - 1])) / 86400000);
-        if (diff === 1) { run += 1; if (run > best) best = run; } else run = 1;
+        if (diff === 1) {
+          run += 1;
+          if (run > best) best = run;
+        } else {
+          run = 1;
+        }
       }
       return { current: run, best };
     }
+
     function ensureAudio() {
-      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
     }
+
     function playCueTone(freq = 740, ms = 120) {
       try {
-        ensureAudio(); if (!audioCtx) return;
+        ensureAudio();
+        if (!audioCtx) return;
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-        osc.frequency.value = freq; g.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.05, audioCtx.currentTime);
         g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + ms / 1000);
-        osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + ms / 1000);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + ms / 1000);
       } catch {}
     }
-    function toast(msg) { const b = document.getElementById("toastBox"); b.textContent = msg; b.classList.add("show"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("show"), 3400); }
+
+    function speakText(text, urgent = false) {
+      const live = document.getElementById(urgent ? "ariaLiveAssertive" : "ariaLivePolite");
+      if (live) live.textContent = text;
+      if (!state.settings.voiceEnabled || !("speechSynthesis" in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = state.settings.lang || "uk";
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function toast(msg) {
+      const b = document.getElementById("toastBox");
+      b.textContent = msg;
+      b.classList.add("show");
+      speakText(msg);
+      clearTimeout(b._t);
+      b._t = setTimeout(() => b.classList.remove("show"), 3400);
+    }
+
     function setDrawerOpen(open) {
       document.getElementById("sidebarDrawer").classList.toggle("open", open);
       document.getElementById("drawerBackdrop").classList.toggle("open", open);
       document.getElementById("btnOpenDrawer").setAttribute("aria-expanded", String(open));
     }
+
     function switchTab(tab) {
-      state.activeTab = tab; saveState();
+      state.activeTab = tab;
+      saveState();
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      document.querySelectorAll("main > section.panel").forEach(s => { s.style.display = s.id === "tab-" + tab ? "block" : "none"; });
+      document.querySelectorAll("main > section.panel").forEach(s => {
+        s.style.display = s.id === "tab-" + tab ? "block" : "none";
+      });
       setDrawerOpen(false);
     }
+
     function pushNotif(title, text, tab = "history") {
-      state.notifications.unshift({ title, text, tab, time: new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" }) });
+      state.notifications.unshift({
+        title,
+        text,
+        tab,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
       state.unreadNotificationsCount = Number(state.unreadNotificationsCount || 0) + 1;
       saveState();
     }
+
     function updateGatekeeper() {
       const ready = document.getElementById("chkLensFixed").checked && document.getElementById("chkFingerFocus").checked;
       document.getElementById("btnStartScan").disabled = !ready;
       document.getElementById("gatekeeperStatus").textContent = ready ? t("gateReady") : t("gateWait");
       document.getElementById("scanPhaseText").textContent = ready ? t("gateReady") : t("gateWait");
     }
+
     function recordScanSilent(entry) {
       state.profile.scans.unshift(entry);
       state.lastHighlightedScanId = entry.id;
       pushNotif(t("nav_history"), entry.timestamp, "history");
-      saveState(); renderAll();
+      saveState();
+      renderAll();
       document.getElementById("scanNoticeBox").style.display = "block";
       document.getElementById("scanNoticeText").textContent = t("scanSavedNotice");
-      if (entry.tone < 75) { document.getElementById("restReasonText").textContent = t("diagWarn"); document.getElementById("restOverlay").classList.remove("hidden"); }
-    }
-    function renderSudoku() {
-      const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length, lvl = SUDOKU_LEVELS[idx];
-      document.getElementById("sudokuLevelBadge").textContent = `${idx + 1} / ${SUDOKU_LEVELS.length}`;
-      document.getElementById("sudokuCompletedSummary").textContent = `${(state.sudokuSolvedLevels||[]).length} / ${SUDOKU_LEVELS.length}`;
-      const board = document.getElementById("sudokuBoard"); board.innerHTML = "";
-      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
-        const inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 1; inp.className = "sudoku-cell"; inp.dataset.r = r; inp.dataset.c = c;
-        if (lvl.puzzle[r][c]) { inp.value = lvl.puzzle[r][c]; inp.disabled = true; inp.classList.add("fixed"); }
-        board.appendChild(inp);
+      if (entry.tone < 75) {
+        document.getElementById("restReasonText").textContent = t("diagWarn");
+        document.getElementById("restOverlay").classList.remove("hidden");
       }
     }
+
+    function renderSudoku() {
+      const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length;
+      const lvl = SUDOKU_LEVELS[idx];
+      document.getElementById("sudokuLevelBadge").textContent = `${idx + 1} / ${SUDOKU_LEVELS.length}`;
+      document.getElementById("sudokuCompletedSummary").textContent = `${(state.sudokuSolvedLevels || []).length} / ${SUDOKU_LEVELS.length}`;
+      const board = document.getElementById("sudokuBoard");
+      board.innerHTML = "";
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.maxLength = 1;
+          inp.className = "sudoku-cell";
+          inp.dataset.r = r;
+          inp.dataset.c = c;
+          if (lvl.puzzle[r][c]) {
+            inp.value = lvl.puzzle[r][c];
+            inp.disabled = true;
+            inp.classList.add("fixed");
+          }
+          board.appendChild(inp);
+        }
+      }
+    }
+
     function drawChart() {
-      const c = document.getElementById("historyChart"), ctx = c.getContext("2d");
-      const axisColor = document.body.getAttribute("data-theme") === "light" ? "#0f172a" : "#e5b8c2";
+      const c = document.getElementById("historyChart");
+      const ctx = c.getContext("2d");
+      const isLight = document.body.getAttribute("data-theme") === "light";
+      const axisColor = isLight ? "#0f172a" : "#e5b8c2";
       ctx.clearRect(0, 0, c.width, c.height);
+
       const left = 56, right = c.width - 24, top = 22, bottom = c.height - 34;
-      ctx.strokeStyle = axisColor; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, bottom); ctx.lineTo(right, bottom); ctx.stroke();
-      ctx.fillStyle = axisColor; ctx.font = "12px sans-serif";
-      ctx.fillText("100%", 12, top + 6); ctx.fillText("75%", 18, top + (bottom - top) * 0.42); ctx.fillText("40%", 18, bottom);
-      const scans = state.profile.scans.slice().reverse(); if (!scans.length) return;
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.35)" : "rgba(255,255,255,0.3)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(left, top);
+      ctx.lineTo(left, bottom);
+      ctx.lineTo(right, bottom);
+      ctx.stroke();
+
+      ctx.fillStyle = axisColor;
+      ctx.font = "12px sans-serif";
+      ctx.fillText("100%", 12, top + 6);
+      ctx.fillText("75%", 18, top + (bottom - top) * 0.42);
+      ctx.fillText("40%", 18, bottom);
+
+      const scans = state.profile.scans.slice().reverse();
+      if (!scans.length) return;
+
       const w = right - left - 20, h = bottom - top - 10;
-      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.strokeStyle = "#e11d48";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
       scans.forEach((s, i) => {
         const x = left + 10 + (scans.length === 1 ? w / 2 : (i / (scans.length - 1)) * w);
         const y = top + 6 + h - ((Math.max(40, Math.min(100, s.tone)) - 40) / 60) * h;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
       });
       ctx.stroke();
+
       scans.forEach((s, i) => {
         const x = left + 10 + (scans.length === 1 ? w / 2 : (i / (scans.length - 1)) * w);
         const y = top + 6 + h - ((Math.max(40, Math.min(100, s.tone)) - 40) / 60) * h;
         ctx.fillStyle = s.id === state.lastHighlightedScanId ? "#fbbf24" : "#ff4d6d";
-        ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = axisColor; ctx.fillText(`#${i + 1} (${s.tone}%)`, x - 18, y - 10);
+        ctx.beginPath();
+        ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = axisColor;
+        ctx.fillText(`#${i + 1} (${s.tone}%)`, x - 18, y - 10);
       });
     }
+
     function renderClinics() {
       const country = document.getElementById("clinicCountrySelect").value;
       const specQ = document.getElementById("clinicSpecInput").value.trim().toLowerCase();
       const own = document.getElementById("clinicOwnershipSelect").value;
       const book = document.getElementById("clinicBookingSelect").value;
       const cityQ = document.getElementById("clinicCityFilter").value.trim().toLowerCase();
-      const list = PLACES_DIRECTORY.filter(p => (country === "all" || p.country === country) && (own === "all" || p.ownership === own) && (book === "all" || (book === "yes" ? p.booking : !p.booking)) && (!cityQ || p.city.toLowerCase().includes(cityQ)) && (!specQ || p.category.toLowerCase().includes(specQ) || p.name.toLowerCase().includes(specQ)));
+
+      const list = PLACES_DIRECTORY.filter(p =>
+        (country === "all" || p.country === country) &&
+        (own === "all" || p.ownership === own) &&
+        (book === "all" || (book === "yes" ? p.booking : !p.booking)) &&
+        (!cityQ || p.city.toLowerCase().includes(cityQ)) &&
+        (!specQ || p.category.toLowerCase().includes(specQ) || p.name.toLowerCase().includes(specQ))
+      );
+
       document.getElementById("clinicsCriteriaSummary").textContent = String(list.length);
-      const box = document.getElementById("clinicsList"); box.innerHTML = "";
+      const box = document.getElementById("clinicsList");
+      box.innerHTML = "";
       list.forEach(p => {
-        const d = document.createElement("div"); d.className = "card clinic-card";
+        const d = document.createElement("div");
+        d.className = "card clinic-card";
         d.innerHTML = `<div><div class="tag-list"><span class="tag-chip">${escapeHtml(p.country)} · ${escapeHtml(p.city)}</span><span class="tag-chip">${escapeHtml(p.category)}</span></div><strong class="mt-12" style="display:block;">${escapeHtml(p.name)}</strong><div class="muted mt-12">📍 ${escapeHtml(p.addr)}</div></div><button class="ghost mt-12" style="align-self:flex-start; padding:6px 12px;">📋</button>`;
-        d.querySelector("button").onclick = () => { navigator.clipboard?.writeText(`${p.name} (${p.addr})`).catch(() => {}); toast(t("copiedMsg")); };
+        d.querySelector("button").onclick = () => {
+          navigator.clipboard?.writeText(`${p.name} (${p.addr})`).catch(() => {});
+          toast(t("copiedMsg"));
+        };
         box.appendChild(d);
       });
     }
+
     function renderCalendar() {
-      const now = new Date(), target = new Date(now.getFullYear(), now.getMonth() + state.calendarMonthOffset, 1);
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth() + state.calendarMonthOffset, 1);
       document.getElementById("calendarMonthTitle").textContent = target.toLocaleDateString(state.settings.lang || "uk", { month: "long", year: "numeric" });
       const days = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
-      const grid = document.getElementById("calendarGrid"); grid.innerHTML = "";
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
       for (let d = 1; d <= days; d++) {
         const iso = `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         const sc = state.profile.scans.filter(x => x.dateISO === iso);
-        const cls = sc.length ? (Math.min(...sc.map(x => x.tone)) < 55 ? "st-crit" : Math.min(...sc.map(x => x.tone)) < 75 ? "st-warn" : "st-ok") : ((state.activeDays || []).includes(iso) ? "st-info" : "");
-        const btn = document.createElement("button"); btn.className = `cal-day ${cls}`; btn.textContent = d;
-        btn.onclick = () => { document.getElementById("calendarDayDetails").textContent = sc.length ? `${iso}: ${sc.length} · ${sc[0].tone}%` : iso; };
+        let cls = "";
+        if (sc.length) {
+          const minTone = Math.min(...sc.map(x => x.tone));
+          cls = minTone < 55 ? "st-crit" : minTone < 75 ? "st-warn" : "st-ok";
+        } else if ((state.activeDays || []).includes(iso)) {
+          cls = "st-info";
+        }
+        const btn = document.createElement("button");
+        btn.className = `cal-day ${cls}`;
+        btn.textContent = d;
+        btn.onclick = () => {
+          document.getElementById("calendarDayDetails").textContent = sc.length
+            ? `${iso}: ${sc.length} · ${sc[0].tone}%`
+            : iso;
+        };
         grid.appendChild(btn);
       }
     }
+
     function renderMessenger() {
       ensureAiWelcome();
-      const prof = state.profile, list = document.getElementById("chatContactsList"); list.innerHTML = "";
+      const prof = state.profile;
+      const list = document.getElementById("chatContactsList");
+      list.innerHTML = "";
       prof.contacts.forEach(c => {
-        const row = document.createElement("div"); row.className = "contact-row mt-12";
-        const b = document.createElement("button"); b.className = `nav-btn ${prof.activeChatId === c.id ? "active" : ""}`; b.textContent = c.name;
-        b.onclick = () => { prof.activeChatId = c.id; saveState(); renderMessenger(); }; row.appendChild(b);
+        const row = document.createElement("div");
+        row.className = "contact-row mt-12";
+        const b = document.createElement("button");
+        b.className = `nav-btn ${prof.activeChatId === c.id ? "active" : ""}`;
+        b.textContent = c.name;
+        b.onclick = () => {
+          prof.activeChatId = c.id;
+          saveState();
+          renderMessenger();
+        };
+        row.appendChild(b);
         if (c.id !== "c_ai") {
-          const del = document.createElement("button"); del.className = "danger"; del.style.padding = "8px 10px"; del.textContent = "✕";
-          del.onclick = () => { prof.contacts = prof.contacts.filter(x => x.id !== c.id); delete prof.chats[c.id]; if (prof.activeChatId === c.id) prof.activeChatId = "c_ai"; saveState(); renderMessenger(); };
+          const del = document.createElement("button");
+          del.className = "danger contact-del-btn";
+          del.textContent = "✕";
+          del.onclick = () => {
+            prof.contacts = prof.contacts.filter(x => x.id !== c.id);
+            delete prof.chats[c.id];
+            if (prof.activeChatId === c.id) prof.activeChatId = "c_ai";
+            saveState();
+            renderMessenger();
+          };
           row.appendChild(del);
         }
         list.appendChild(row);
       });
+
       const active = prof.contacts.find(c => c.id === prof.activeChatId) || prof.contacts[0];
       document.getElementById("activeChatTitle").textContent = active.name;
       document.getElementById("activeChatStatus").textContent = active.code || "";
       document.getElementById("btnDeleteActiveChat").style.display = active.id !== "c_ai" ? "inline-block" : "none";
-      const box = document.getElementById("chatMessages"); box.innerHTML = "";
-      (prof.chats[active.id] || []).forEach(m => { const d = document.createElement("div"); d.className = `msg ${m.sender}`; d.textContent = m.text; box.appendChild(d); });
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = "";
+      (prof.chats[active.id] || []).forEach(m => {
+        const d = document.createElement("div");
+        d.className = `msg ${m.sender}`;
+        d.textContent = m.text;
+        box.appendChild(d);
+      });
     }
+
     function toggleNatureSound() {
       ensureAudio();
-      if (natureSource) { clearInterval(natureModTimer); natureSource.stop(); natureSource = null; return; }
-      const kind = document.getElementById("natureSelect").value, len = audioCtx.sampleRate * 3;
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), ch = buf.getChannelData(0);
+      if (natureSource) {
+        clearInterval(natureModTimer);
+        natureSource.stop();
+        natureSource = null;
+        return;
+      }
+      const kind = document.getElementById("natureSelect").value;
+      const len = audioCtx.sampleRate * 3;
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const ch = buf.getChannelData(0);
+
       if (kind === "rain") {
         let pink = 0;
-        for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; pink = (pink + 0.04 * w) / 1.04; ch[i] = pink * 0.7 + (Math.random() > 0.9965 ? (Math.random() * 2 - 1) * 0.7 : 0); }
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          pink = (pink + 0.04 * w) / 1.04;
+          ch[i] = pink * 0.7 + (Math.random() > 0.9965 ? (Math.random() * 2 - 1) * 0.7 : 0);
+        }
       } else if (kind === "waves") {
         let brown = 0;
-        for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; brown = (brown + 0.02 * w) / 1.02; const swell = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * 0.16 * (i / audioCtx.sampleRate)), 2); ch[i] = brown * 2.1 * swell; }
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          brown = (brown + 0.02 * w) / 1.02;
+          const swell = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * 0.16 * (i / audioCtx.sampleRate)), 2);
+          ch[i] = brown * 2.1 * swell;
+        }
       } else {
         let air = 0;
-        for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; air = (air + 0.06 * w) / 1.06; const gust = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.24 * (i / audioCtx.sampleRate) - 0.8)); ch[i] = air * 1.4 * gust; }
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          air = (air + 0.06 * w) / 1.06;
+          const gust = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.24 * (i / audioCtx.sampleRate) - 0.8));
+          ch[i] = air * 1.4 * gust;
+        }
       }
-      natureSource = audioCtx.createBufferSource(); natureSource.buffer = buf; natureSource.loop = true;
-      const filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+
+      natureSource = audioCtx.createBufferSource();
+      natureSource.buffer = buf;
+      natureSource.loop = true;
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
       filter.type = kind === "waves" ? "lowpass" : "bandpass";
       filter.frequency.value = kind === "rain" ? 1800 : kind === "waves" ? 420 : 680;
       gain.gain.value = kind === "waves" ? 0.16 : 0.11;
-      natureSource.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); natureSource.start();
+      natureSource.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      natureSource.start();
     }
+
     function renderAll() {
       CV_I18N.applyDom(state.settings.lang || "uk");
       document.body.setAttribute("data-theme", state.settings.theme || "burgundy");
@@ -1075,23 +1652,32 @@
       const prof = state.profile;
       document.getElementById("activeProfileBanner").textContent = prof.fullName || "";
       ["profFullName","profPhone","profEmail","profOccupation","profHeight","profWeight"].forEach(id => {
-        const map = { profFullName:"fullName", profPhone:"phone", profEmail:"email", profOccupation:"occupation", profHeight:"heightCm", profWeight:"weightKg" };
+        const map = { profFullName: "fullName", profPhone: "phone", profEmail: "email", profOccupation: "occupation", profHeight: "heightCm", profWeight: "weightKg" };
         document.getElementById(id).value = prof[map[id]] || "";
       });
       const h = Number(prof.heightCm) / 100, w = Number(prof.weightKg);
       document.getElementById("profBmiValue").textContent = h > 0 && w > 0 ? `${(w / (h * h)).toFixed(1)}` : "--";
       const codeInp = document.getElementById("personalCodeInput");
-      codeInp.disabled = !prof.completed; codeInp.value = prof.completed ? prof.personalCode : "";
+      codeInp.disabled = !prof.completed;
+      codeInp.value = prof.completed ? prof.personalCode : "";
 
       const n = Number(state.unreadNotificationsCount || 0);
-      const badge = document.getElementById("notifBadgeCount"); badge.textContent = String(n); badge.style.display = n ? "inline-flex" : "none";
-      document.getElementById("notifInboxList").innerHTML = state.notifications.slice(0, 10).map(x => `<div class="notif-item-row"><div><strong>${escapeHtml(x.title)}</strong> <span class="muted">${escapeHtml(x.time)}</span></div><span class="muted">${escapeHtml(x.text)}</span></div>`).join("");
+      const badge = document.getElementById("notifBadgeCount");
+      badge.textContent = String(n);
+      badge.style.display = n ? "inline-flex" : "none";
+      document.getElementById("notifInboxList").innerHTML = state.notifications.slice(0, 10).map(x =>
+        `<div class="notif-item-row"><div><strong>${escapeHtml(x.title)}</strong> <span class="muted">${escapeHtml(x.time)}</span></div><span class="muted">${escapeHtml(x.text)}</span></div>`
+      ).join("");
 
       const filter = document.getElementById("historyFilter").value;
-      const hList = document.getElementById("historyList"); hList.innerHTML = "";
+      const hList = document.getElementById("historyList");
+      hList.innerHTML = "";
       prof.scans.filter(s => filter === "normal" ? s.tone >= 75 : filter === "elevated" ? s.tone < 75 : true).forEach(s => {
-        const d = document.createElement("div"); d.className = `card row history-item ${s.id === state.lastHighlightedScanId ? "highlighted" : ""}`; d.style.justifyContent = "space-between";
-        d.innerHTML = `<strong>${escapeHtml(s.timestamp)}</strong><span>${s.tone}% · ${s.bioAge} · ${escapeHtml(s.spasm)}</span>`; hList.appendChild(d);
+        const d = document.createElement("div");
+        d.className = `card row history-item ${s.id === state.lastHighlightedScanId ? "highlighted" : ""}`;
+        d.style.justifyContent = "space-between";
+        d.innerHTML = `<strong>${escapeHtml(s.timestamp)}</strong><span>${s.tone}% · ${s.bioAge} · ${escapeHtml(s.spasm)}</span>`;
+        hList.appendChild(d);
       });
       drawChart();
 
@@ -1101,14 +1687,16 @@
       document.getElementById("diagSpasm").textContent = last ? last.spasm : "--";
       document.getElementById("diagSummaryText").textContent = !last ? t("diagEmpty") : last.tone >= 75 ? t("diagOk") : t("diagWarn");
       const m = Number(document.getElementById("forecastMonths").value);
-      document.getElementById("forecastMonthsLabel").textContent = `${m}`; document.getElementById("forecastResultText").textContent = `-${(m * 0.35).toFixed(1)}`;
+      document.getElementById("forecastMonthsLabel").textContent = `${m}`;
+      document.getElementById("forecastResultText").textContent = `-${(m * 0.35).toFixed(1)}`;
 
       document.getElementById("ecoPaperVal").textContent = `${prof.scans.length * 2}`;
       document.getElementById("ecoCo2Val").textContent = `${(prof.scans.length * 0.08).toFixed(2)} kg`;
       document.getElementById("ecoScansVal").textContent = `${prof.scans.length}`;
       document.getElementById("baselineNotesInput").value = prof.baselineNotes || "";
 
-      const streak = computeAppDayStreak(), best = state.demoPreviewBookUnlocked ? Math.max(30, streak.best) : streak.best;
+      const streak = computeAppDayStreak();
+      const best = state.demoPreviewBookUnlocked ? Math.max(30, streak.best) : streak.best;
       document.getElementById("headerStreakPill").textContent = `🔥 ${streak.current} ${t("daysUnit")}`;
       document.getElementById("rewardCurrentStreak").textContent = `${streak.current} ${t("daysWord")}`;
       document.getElementById("rewardBestStreak").textContent = `${best} ${t("daysWord")}`;
@@ -1119,17 +1707,23 @@
       document.getElementById("btnResetBookPreview")?.addEventListener("click", () => { state.demoPreviewBookUnlocked = false; saveState(); renderAll(); });
 
       const badges = [
-        { e:"🩺", title:t("badgeScan"), desc:t("badgeScanDesc"), ok:prof.scans.length >= 1 },
-        { e:"🧩", title:t("badgeSudoku"), desc:t("badgeSudokuDesc"), ok:(state.sudokuSolvedLevels || []).length >= 3 },
-        { e:"🔑", title:t("badgeCode"), desc:t("badgeCodeDesc"), ok:prof.contacts.length > 1 },
-        { e:"🌱", title:t("badgeEco"), desc:t("badgeEcoDesc"), ok:prof.scans.length >= 5 }
+        { e: "🩺", title: t("badgeScan"), desc: t("badgeScanDesc"), ok: prof.scans.length >= 1 },
+        { e: "🧩", title: t("badgeSudoku"), desc: t("badgeSudokuDesc"), ok: (state.sudokuSolvedLevels || []).length >= 3 },
+        { e: "🔑", title: t("badgeCode"), desc: t("badgeCodeDesc"), ok: prof.contacts.length > 1 },
+        { e: "🌱", title: t("badgeEco"), desc: t("badgeEcoDesc"), ok: prof.scans.length >= 5 }
       ];
-      document.getElementById("rewardsGrid").innerHTML = badges.map(b => `<div class="card badge ${b.ok ? "" : "locked"}"><div style="font-size:1.4rem;">${b.e}</div><strong class="mt-12" style="display:block;">${escapeHtml(b.title)}</strong><div class="muted mt-12">${escapeHtml(b.desc)}</div><div class="mt-12"><span class="pill">${b.ok ? t("unlockedLabel") : t("lockedLabel")}</span></div></div>`).join("");
+      document.getElementById("rewardsGrid").innerHTML = badges.map(b =>
+        `<div class="card badge ${b.ok ? "" : "locked"}"><div style="font-size:1.4rem;">${b.e}</div><strong class="mt-12" style="display:block;">${escapeHtml(b.title)}</strong><div class="muted mt-12">${escapeHtml(b.desc)}</div><div class="mt-12"><span class="pill">${b.ok ? t("unlockedLabel") : t("lockedLabel")}</span></div></div>`
+      ).join("");
 
-      const tList = document.getElementById("tasksList"); tList.innerHTML = ""; let done = 0;
+      const tList = document.getElementById("tasksList");
+      tList.innerHTML = "";
+      let done = 0;
       prof.tasks.forEach(tk => {
         if (tk.done) done++;
-        const r = document.createElement("div"); r.className = "card row"; r.style.justifyContent = "space-between";
+        const r = document.createElement("div");
+        r.className = "card row";
+        r.style.justifyContent = "space-between";
         r.innerHTML = `<label class="row" style="cursor:pointer; flex:1;"><input type="checkbox" ${tk.done ? "checked" : ""} style="width:auto;" /><span>${escapeHtml(tk.title)}</span></label><button class="ghost" style="padding:5px 10px;">✕</button>`;
         r.querySelector("input").onchange = e => { tk.done = e.target.checked; saveState(); renderAll(); };
         r.querySelector("button").onclick = () => { prof.tasks = prof.tasks.filter(x => x.id !== tk.id); saveState(); renderAll(); };
@@ -1137,66 +1731,147 @@
       });
       document.getElementById("tasksProgressSummary").textContent = `${done} / ${prof.tasks.length}`;
 
-      const hGrid = document.getElementById("habitsGrid"); hGrid.innerHTML = "";
+      const hGrid = document.getElementById("habitsGrid");
+      hGrid.innerHTML = "";
       prof.habits.forEach(hb => {
-        const d = document.createElement("div"); d.className = "card";
+        const d = document.createElement("div");
+        d.className = "card";
         d.innerHTML = `<strong>${escapeHtml(hb.title)}</strong><div class="metric-val">${hb.count}</div><div class="row mt-12"><button class="primary">+1</button><button class="danger">✕</button></div>`;
         d.querySelector(".primary").onclick = () => { hb.count++; saveState(); renderAll(); };
         d.querySelector(".danger").onclick = () => { prof.habits = prof.habits.filter(x => x.id !== hb.id); saveState(); renderAll(); };
         hGrid.appendChild(d);
       });
 
-      document.getElementById("helpTicketsLog").innerHTML = prof.tickets.slice().reverse().map(x => `<div class="card" style="padding:8px;"><strong>${escapeHtml(x.topic)}</strong> <span class="muted">${escapeHtml(x.time)}</span><div>${escapeHtml(x.msg)}</div></div>`).join("");
+      document.getElementById("helpTicketsLog").innerHTML = prof.tickets.slice().reverse().map(x =>
+        `<div class="card" style="padding:8px;"><strong>${escapeHtml(x.topic)}</strong> <span class="muted">${escapeHtml(x.time)}</span><div>${escapeHtml(x.msg)}</div></div>`
+      ).join("");
       document.getElementById("clinicalFactText").textContent = CLINICAL_FACTS[state.factIndex % CLINICAL_FACTS.length];
       document.querySelectorAll(".mood-card-btn").forEach(b => b.classList.toggle("selected", prof.mood === b.dataset.mood));
       document.getElementById("moodExplanationText").textContent = prof.mood ? `${prof.mood}: ${prof.moodDesc}` : "";
 
       const round = ODD_ROUNDS[state.oddIndexRound % ODD_ROUNDS.length];
       document.getElementById("oddPromptText").textContent = round.prompt;
-      const oRow = document.getElementById("oddOptionsRow"); oRow.innerHTML = "";
-      round.options.forEach((lbl, i) => { const b = document.createElement("button"); b.className = "ghost"; b.textContent = lbl; b.onclick = () => { document.getElementById("oddExplanationBox").textContent = (i === round.odd ? "✅ " : "💡 ") + round.explain; }; oRow.appendChild(b); });
+      const oRow = document.getElementById("oddOptionsRow");
+      oRow.innerHTML = "";
+      round.options.forEach((lbl, i) => {
+        const b = document.createElement("button");
+        b.className = "ghost";
+        b.textContent = lbl;
+        b.onclick = () => {
+          document.getElementById("oddExplanationBox").textContent = (i === round.odd ? "✅ " : "💡 ") + round.explain;
+        };
+        oRow.appendChild(b);
+      });
 
-      renderClinics(); renderCalendar(); renderMessenger();
+      renderClinics();
+      renderCalendar();
+      renderMessenger();
     }
 
     async function sendCloudPacket(targetCode, payload) {
       const topic = `${CLOUD_TOPIC_PREFIX}${String(targetCode || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "")}`;
       if (!topic) return false;
       const bodyStr = JSON.stringify({ ...payload, ts: Date.now() });
-      const res = await Promise.all(CLOUD_RELAY_BASES.map(base => fetch(`${base}/${encodeURIComponent(topic)}`, { method: "POST", body: bodyStr }).then(r => r.ok).catch(() => false)));
+      const res = await Promise.all(
+        CLOUD_RELAY_BASES.map(base =>
+          fetch(`${base}/${encodeURIComponent(topic)}`, { method: "POST", body: bodyStr }).then(r => r.ok).catch(() => false)
+        )
+      );
       return res.some(Boolean);
     }
 
+    async function pollCloud() {
+      const myCode = (state.profile.personalCode || "").trim().toUpperCase();
+      if (!myCode) return;
+      const topic = `${CLOUD_TOPIC_PREFIX}${myCode}`;
+      for (const base of CLOUD_RELAY_BASES) {
+        try {
+          const r = await fetch(`${base}/${encodeURIComponent(topic)}/json?poll=1&since=${lastRelayTimestamp}`);
+          if (!r.ok) continue;
+          const lines = (await r.text()).trim().split("\n").filter(Boolean);
+          for (const line of lines) {
+            const w = JSON.parse(line);
+            if (w.time > lastRelayTimestamp) lastRelayTimestamp = w.time;
+            if (w.event !== "message" || !w.message || seenRelayIds.has(w.id || w.message)) continue;
+            seenRelayIds.add(w.id || w.message);
+            const pkt = JSON.parse(w.message);
+            if (pkt.fromCode === myCode) continue;
+            if (pkt.type === "chat_message") {
+              let c = state.profile.contacts.find(x => x.code === pkt.fromCode);
+              if (!c) {
+                c = { id: "auto_" + Date.now(), name: pkt.fromName || pkt.fromCode, role: "Peer", code: pkt.fromCode, status: "accepted" };
+                state.profile.contacts.push(c);
+                state.profile.chats[c.id] = [];
+              }
+              state.profile.chats[c.id].push({ sender: "in", text: pkt.text });
+              pushNotif(c.name, pkt.text, "messenger");
+              renderMessenger();
+            }
+          }
+        } catch {}
+      }
+    }
+
+    // Обробники подій
     document.getElementById("gdprAgreeCheckbox").onchange = e => { document.getElementById("btnEnterApp").disabled = !e.target.checked; };
-    document.getElementById("btnEnterApp").onclick = () => { state.gdprAccepted = true; recordAppDay(); saveState(); document.getElementById("splashOverlay").classList.add("hidden"); };
+    document.getElementById("btnEnterApp").onclick = () => {
+      state.gdprAccepted = true;
+      recordAppDay();
+      saveState();
+      document.getElementById("splashOverlay").classList.add("hidden");
+    };
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
-    document.getElementById("btnSplashInstall").onclick = async () => { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; } else toast("PWA"); };
+    document.getElementById("btnSplashInstall").onclick = async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        toast("PWA");
+      }
+    };
 
     document.getElementById("btnOpenDrawer").onclick = () => setDrawerOpen(true);
     document.getElementById("btnCloseDrawer").onclick = () => setDrawerOpen(false);
     document.getElementById("drawerBackdrop").onclick = () => setDrawerOpen(false);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { setDrawerOpen(false); ["helpModalOverlay","restOverlay"].forEach(id => document.getElementById(id).classList.add("hidden")); } });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        setDrawerOpen(false);
+        ["helpModalOverlay", "restOverlay"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      }
+    });
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
     document.getElementById("btnQuickProfile").onclick = () => switchTab("settings");
 
     document.getElementById("btnOpenHelpModal").onclick = () => document.getElementById("helpModalOverlay").classList.remove("hidden");
     document.getElementById("btnCloseHelpModal").onclick = () => document.getElementById("helpModalOverlay").classList.add("hidden");
     document.getElementById("btnSendHelpMessage").onclick = () => {
-      const msg = document.getElementById("helpMessageInput").value.trim(); if (!msg) return;
-      const topic = document.getElementById("helpTopicSelect").value, contact = document.getElementById("helpReplyContact").value.trim();
+      const msg = document.getElementById("helpMessageInput").value.trim();
+      if (!msg) return;
+      const topic = document.getElementById("helpTopicSelect").value;
+      const contact = document.getElementById("helpReplyContact").value.trim();
       state.profile.tickets.push({ topic, contact, msg, time: new Date().toLocaleString() });
-      document.getElementById("helpMessageInput").value = ""; saveState(); renderAll();
+      document.getElementById("helpMessageInput").value = "";
+      saveState();
+      renderAll();
       window.open(`mailto:${SUPPORT_DISPATCH_TARGET}?subject=${encodeURIComponent("CapillaryVision Pulse: " + topic)}&body=${encodeURIComponent(msg + (contact ? "\n" + contact : ""))}`, "_blank");
       toast(t("ticketSavedMsg"));
     };
-    document.getElementById("btnCopyHelpDraft").onclick = () => { navigator.clipboard?.writeText(document.getElementById("helpMessageInput").value || ""); toast(t("copiedMsg")); };
+    document.getElementById("btnCopyHelpDraft").onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById("helpMessageInput").value || "");
+      toast(t("copiedMsg"));
+    };
 
     document.getElementById("btnToggleVoice").onclick = () => { state.settings.voiceEnabled = !state.settings.voiceEnabled; saveState(); renderAll(); };
     document.getElementById("chkVoiceAssistEnabled").onchange = e => { state.settings.voiceEnabled = e.target.checked; saveState(); renderAll(); };
     document.getElementById("btnEnableNotifications").onclick = async () => {
-      if ("Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
       document.getElementById("notifInboxCard").classList.toggle("show");
-      state.unreadNotificationsCount = 0; saveState(); renderAll();
+      state.unreadNotificationsCount = 0;
+      saveState();
+      renderAll();
     };
     document.getElementById("btnMarkAllNotifsRead").onclick = () => { state.notifications = []; state.unreadNotificationsCount = 0; saveState(); renderAll(); };
     document.getElementById("btnCloseNotifInbox").onclick = () => document.getElementById("notifInboxCard").classList.remove("show");
@@ -1210,61 +1885,149 @@
     document.getElementById("chkFingerFocus").onchange = updateGatekeeper;
     document.getElementById("btnToggleCamera").onclick = async () => {
       const v = document.getElementById("videoFeed"), p = document.getElementById("camPlaceholder");
-      if (cameraStream) { cameraStream.getTracks().forEach(trk => trk.stop()); cameraStream = null; v.style.display = "none"; p.style.display = "block"; return; }
-      try { cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); v.srcObject = cameraStream; v.style.display = "block"; p.style.display = "none"; } catch {}
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(trk => trk.stop());
+        cameraStream = null;
+        v.style.display = "none";
+        p.style.display = "block";
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        v.srcObject = cameraStream;
+        v.style.display = "block";
+        p.style.display = "none";
+      } catch {}
     };
     document.getElementById("btnStartScan").onclick = () => {
-      if (scanInterval) return; let s = 0; document.getElementById("btnStartScan").disabled = true;
+      if (scanInterval) return;
+      let s = 0;
+      document.getElementById("btnStartScan").disabled = true;
       scanInterval = setInterval(() => {
-        s++; document.getElementById("scanProgressBar").style.width = Math.round(s / 30 * 100) + "%";
+        s++;
+        document.getElementById("scanProgressBar").style.width = Math.round(s / 30 * 100) + "%";
         document.getElementById("scanTimerText").textContent = `${s} / 30 s`;
         if (s >= 30) {
-          clearInterval(scanInterval); scanInterval = null; updateGatekeeper(); playCueTone(880, 180);
-          recordScanSilent({ id: "sc_" + Date.now(), dateISO: todayISO(), timestamp: new Date().toLocaleString(), tone: 86 + Math.floor(Math.random() * 8), bioAge: 23, spasm: t("statusOk") });
+          clearInterval(scanInterval);
+          scanInterval = null;
+          updateGatekeeper();
+          playCueTone(880, 180);
+          recordScanSilent({
+            id: "sc_" + Date.now(),
+            dateISO: todayISO(),
+            timestamp: new Date().toLocaleString(),
+            tone: 86 + Math.floor(Math.random() * 8),
+            bioAge: 23,
+            spasm: t("statusOk")
+          });
         }
       }, 1000);
     };
     document.getElementById("btnQuickSimScan").onclick = () => {
-      const m = ["normal","elevated","critical"][state.profile.scans.length % 3];
-      recordScanSilent({ id: "sc_" + Date.now(), dateISO: todayISO(), timestamp: new Date().toLocaleString(), tone: m === "normal" ? 88 : m === "elevated" ? 64 : 48, bioAge: m === "normal" ? 23 : m === "elevated" ? 34 : 41, spasm: m === "normal" ? t("statusOk") : m === "elevated" ? t("statusWarn") : t("statusCrit") });
+      const m = ["normal", "elevated", "critical"][state.profile.scans.length % 3];
+      recordScanSilent({
+        id: "sc_" + Date.now(),
+        dateISO: todayISO(),
+        timestamp: new Date().toLocaleString(),
+        tone: m === "normal" ? 88 : m === "elevated" ? 64 : 48,
+        bioAge: m === "normal" ? 23 : m === "elevated" ? 34 : 41,
+        spasm: m === "normal" ? t("statusOk") : m === "elevated" ? t("statusWarn") : t("statusCrit")
+      });
     };
 
-    document.getElementById("gameSelector").onchange = e => { ["sudoku","odd","rhythm"].forEach(k => document.getElementById("game-" + k).style.display = e.target.value === k ? "block" : "none"); };
+    document.getElementById("gameSelector").onchange = e => {
+      ["sudoku", "odd", "rhythm"].forEach(k => document.getElementById("game-" + k).style.display = e.target.value === k ? "block" : "none");
+    };
     document.getElementById("btnCheckSudoku").onclick = () => {
-      const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length, sol = SUDOKU_LEVELS[idx].solution;
-      let ok = true; document.querySelectorAll(".sudoku-cell").forEach(i => { if (Number(i.value) !== sol[i.dataset.r][i.dataset.c]) ok = false; });
-      if (ok) { if (!state.sudokuSolvedLevels.includes(idx)) state.sudokuSolvedLevels.push(idx); state.sudokuLevelIndex = (idx + 1) % SUDOKU_LEVELS.length; saveState(); renderSudoku(); renderAll(); }
+      const idx = state.sudokuLevelIndex % SUDOKU_LEVELS.length;
+      const sol = SUDOKU_LEVELS[idx].solution;
+      let ok = true;
+      document.querySelectorAll(".sudoku-cell").forEach(i => {
+        if (Number(i.value) !== sol[i.dataset.r][i.dataset.c]) ok = false;
+      });
+      if (ok) {
+        if (!state.sudokuSolvedLevels.includes(idx)) state.sudokuSolvedLevels.push(idx);
+        state.sudokuLevelIndex = (idx + 1) % SUDOKU_LEVELS.length;
+        saveState();
+        renderSudoku();
+        renderAll();
+      }
       document.getElementById("sudokuFeedback").textContent = ok ? "✅" : "❌";
     };
     document.getElementById("btnResetSudoku").onclick = renderSudoku;
     document.getElementById("btnSwitchSudokuLevel").onclick = () => { state.sudokuLevelIndex++; saveState(); renderSudoku(); };
     document.getElementById("btnNextOddRound").onclick = () => { state.oddIndexRound++; saveState(); renderAll(); };
     document.getElementById("btnStartRhythm").onclick = () => {
-      clearInterval(rhythmTimer); rhythmBeatCount = 0; rhythmHits = 0; document.getElementById("btnTapRhythm").disabled = false;
+      clearInterval(rhythmTimer);
+      rhythmBeatCount = 0;
+      rhythmHits = 0;
+      document.getElementById("btnTapRhythm").disabled = false;
       const orb = document.getElementById("rhythmOrb");
-      rhythmTimer = setInterval(() => { rhythmBeatCount++; playCueTone(520, 100); orb.classList.add("beat-active"); rhythmCanTap = true; setTimeout(() => { orb.classList.remove("beat-active"); rhythmCanTap = false; }, 350); if (rhythmBeatCount >= 8) { clearInterval(rhythmTimer); document.getElementById("btnTapRhythm").disabled = true; } }, 750);
+      rhythmTimer = setInterval(() => {
+        rhythmBeatCount++;
+        playCueTone(520, 100);
+        orb.classList.add("beat-active");
+        rhythmCanTap = true;
+        setTimeout(() => { orb.classList.remove("beat-active"); rhythmCanTap = false; }, 350);
+        if (rhythmBeatCount >= 8) {
+          clearInterval(rhythmTimer);
+          document.getElementById("btnTapRhythm").disabled = true;
+        }
+      }, 750);
     };
-    document.getElementById("btnTapRhythm").onclick = () => { if (rhythmCanTap) { rhythmCanTap = false; rhythmHits++; document.getElementById("rhythmScoreText").textContent = `${rhythmHits} / 8`; } };
+    document.getElementById("btnTapRhythm").onclick = () => {
+      if (rhythmCanTap) {
+        rhythmCanTap = false;
+        rhythmHits++;
+        document.getElementById("rhythmScoreText").textContent = `${rhythmHits} / 8`;
+      }
+    };
 
-    document.querySelectorAll(".mood-card-btn").forEach(b => b.onclick = () => { state.profile.mood = b.dataset.mood; state.profile.moodDesc = b.dataset.desc; saveState(); renderAll(); });
+    document.querySelectorAll(".mood-card-btn").forEach(b => b.onclick = () => {
+      state.profile.mood = b.dataset.mood;
+      state.profile.moodDesc = b.dataset.desc;
+      saveState();
+      renderAll();
+    });
     document.getElementById("btnNextFact").onclick = () => { state.factIndex++; saveState(); renderAll(); };
     document.getElementById("historyFilter").onchange = renderAll;
     document.getElementById("btnClearHistory").onclick = () => { state.profile.scans = []; state.lastHighlightedScanId = ""; saveState(); renderAll(); };
     document.getElementById("forecastMonths").oninput = renderAll;
 
-    ["clinicCountrySelect","clinicOwnershipSelect","clinicBookingSelect"].forEach(id => document.getElementById(id).onchange = renderClinics);
-    ["clinicSpecInput","clinicCityFilter"].forEach(id => document.getElementById(id).oninput = renderClinics);
+    ["clinicCountrySelect", "clinicOwnershipSelect", "clinicBookingSelect"].forEach(id => document.getElementById(id).onchange = renderClinics);
+    ["clinicSpecInput", "clinicCityFilter"].forEach(id => document.getElementById(id).oninput = renderClinics);
     document.getElementById("btnSearchClinicsByCriteria").onclick = renderClinics;
-    document.getElementById("btnCopyReportForClinic").onclick = () => { const l = state.profile.scans[0]; navigator.clipboard?.writeText(l ? `${l.tone}% · ${l.spasm}` : ""); toast(t("copiedMsg")); };
+    document.getElementById("btnCopyReportForClinic").onclick = () => {
+      const l = state.profile.scans[0];
+      navigator.clipboard?.writeText(l ? `${l.tone}% · ${l.spasm}` : "");
+      toast(t("copiedMsg"));
+    };
 
-    document.getElementById("btnAddTask").onclick = () => { const i = document.getElementById("newTaskInput"); if (!i.value.trim()) return; state.profile.tasks.push({ id: "t_" + Date.now(), title: i.value.trim(), done: false }); i.value = ""; saveState(); renderAll(); };
+    document.getElementById("btnAddTask").onclick = () => {
+      const i = document.getElementById("newTaskInput");
+      if (!i.value.trim()) return;
+      state.profile.tasks.push({ id: "t_" + Date.now(), title: i.value.trim(), done: false });
+      i.value = "";
+      saveState();
+      renderAll();
+    };
     document.getElementById("btnResetTasks").onclick = () => { state.profile.tasks.forEach(x => x.done = false); saveState(); renderAll(); };
-    document.getElementById("btnAddHabit").onclick = () => { const i = document.getElementById("newHabitInput"); if (!i.value.trim()) return; state.profile.habits.push({ id: "h_" + Date.now(), title: i.value.trim(), count: 0 }); i.value = ""; saveState(); renderAll(); };
+    document.getElementById("btnAddHabit").onclick = () => {
+      const i = document.getElementById("newHabitInput");
+      if (!i.value.trim()) return;
+      state.profile.habits.push({ id: "h_" + Date.now(), title: i.value.trim(), count: 0 });
+      i.value = "";
+      saveState();
+      renderAll();
+    };
 
     const setupReminder = () => {
       clearInterval(reminderTimer);
       if (!state.settings.trackingReminderEnabled) return;
-      reminderTimer = setInterval(() => { pushNotif("⏰", state.profile.habits[0]?.title || "Habit", "habits"); renderAll(); }, Math.max(15, Number(state.settings.reminderIntervalSec) || 3600) * 1000);
+      reminderTimer = setInterval(() => {
+        pushNotif("⏰", state.profile.habits[0]?.title || "Habit", "habits");
+        renderAll();
+      }, Math.max(15, Number(state.settings.reminderIntervalSec) || 3600) * 1000);
     };
     document.getElementById("chkTrackingReminder").onchange = e => { state.settings.trackingReminderEnabled = e.target.checked; saveState(); setupReminder(); };
     document.getElementById("reminderIntervalSec").onchange = e => { state.settings.reminderIntervalSec = Number(e.target.value); saveState(); setupReminder(); };
@@ -1274,64 +2037,157 @@
     document.getElementById("btnNextMonth").onclick = () => { state.calendarMonthOffset++; saveState(); renderCalendar(); };
 
     document.getElementById("btnToggleTone").onclick = () => {
-      ensureAudio(); if (toneOsc) { toneOsc.stop(); toneOsc = null; return; }
-      toneOsc = audioCtx.createOscillator(); toneGain = audioCtx.createGain();
-      toneOsc.frequency.value = Number(document.getElementById("freqSelect").value); toneGain.gain.value = (Number(document.getElementById("toneVolume").value) / 100) * 0.15;
-      toneOsc.connect(toneGain); toneGain.connect(audioCtx.destination); toneOsc.start();
+      ensureAudio();
+      if (toneOsc) { toneOsc.stop(); toneOsc = null; return; }
+      toneOsc = audioCtx.createOscillator();
+      toneGain = audioCtx.createGain();
+      toneOsc.frequency.value = Number(document.getElementById("freqSelect").value);
+      toneGain.gain.value = (Number(document.getElementById("toneVolume").value) / 100) * 0.15;
+      toneOsc.connect(toneGain);
+      toneGain.connect(audioCtx.destination);
+      toneOsc.start();
     };
-    document.getElementById("toneVolume").oninput = e => { document.getElementById("toneVolLabel").textContent = `${e.target.value}%`; if (toneGain) toneGain.gain.value = (Number(e.target.value) / 100) * 0.15; };
+    document.getElementById("toneVolume").oninput = e => {
+      document.getElementById("toneVolLabel").textContent = `${e.target.value}%`;
+      if (toneGain) toneGain.gain.value = (Number(e.target.value) / 100) * 0.15;
+    };
     document.getElementById("btnToggleNature").onclick = toggleNatureSound;
-    document.getElementById("customAudioInput").onchange = e => { const f = e.target.files[0]; if (!f) return; const p = document.getElementById("customAudioPlayer"); p.src = URL.createObjectURL(f); p.style.display = "block"; };
-    document.getElementById("btnStartRelaxTimer").onclick = () => {
-      clearInterval(relaxCountdown); let left = Number(document.getElementById("relaxTimerMinutes").value) * 60;
-      const tick = () => { document.getElementById("relaxTimerDisplay").textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`; if (left <= 0) { clearInterval(relaxCountdown); document.getElementById("btnStopAllAudio").click(); } left--; };
-      tick(); relaxCountdown = setInterval(tick, 1000);
+    document.getElementById("customAudioInput").onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const p = document.getElementById("customAudioPlayer");
+      p.src = URL.createObjectURL(f);
+      p.style.display = "block";
     };
-    document.getElementById("btnStopAllAudio").onclick = () => { clearInterval(relaxCountdown); clearInterval(natureModTimer); if (toneOsc) { try { toneOsc.stop(); } catch {} toneOsc = null; } if (natureSource) { try { natureSource.stop(); } catch {} natureSource = null; } document.getElementById("relaxTimerDisplay").textContent = ""; };
+    document.getElementById("btnStartRelaxTimer").onclick = () => {
+      clearInterval(relaxCountdown);
+      let left = Number(document.getElementById("relaxTimerMinutes").value) * 60;
+      const tick = () => {
+        document.getElementById("relaxTimerDisplay").textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+        if (left <= 0) {
+          clearInterval(relaxCountdown);
+          document.getElementById("btnStopAllAudio").click();
+        }
+        left--;
+      };
+      tick();
+      relaxCountdown = setInterval(tick, 1000);
+    };
+    document.getElementById("btnStopAllAudio").onclick = () => {
+      clearInterval(relaxCountdown);
+      clearInterval(natureModTimer);
+      if (toneOsc) { try { toneOsc.stop(); } catch {} toneOsc = null; }
+      if (natureSource) { try { natureSource.stop(); } catch {} natureSource = null; }
+      document.getElementById("relaxTimerDisplay").textContent = "";
+    };
 
     document.getElementById("btnSendConnectionRequest").onclick = async () => {
-      const code = document.getElementById("contactCodeInput").value.trim().toUpperCase(); if (!code) return;
-      const id = "c_" + Date.now(), role = document.getElementById("codeContactRole").value, name = document.getElementById("codeContactAlias").value.trim() || code;
-      await sendCloudPacket(code, { type: "chat_request", fromCode: state.profile.personalCode, fromName: state.profile.fullName || state.profile.personalCode, role });
-      state.profile.contacts.push({ id, name, role, code, status: "pending_approval" }); state.profile.chats[id] = []; state.profile.activeChatId = id;
-      document.getElementById("contactCodeInput").value = ""; document.getElementById("codeContactAlias").value = ""; saveState(); renderMessenger();
+      const code = document.getElementById("contactCodeInput").value.trim().toUpperCase();
+      if (!code) return;
+      const id = "c_" + Date.now();
+      const role = document.getElementById("codeContactRole").value;
+      const name = document.getElementById("codeContactAlias").value.trim() || code;
+      await sendCloudPacket(code, {
+        type: "chat_request",
+        fromCode: state.profile.personalCode,
+        fromName: state.profile.fullName || state.profile.personalCode,
+        role
+      });
+      state.profile.contacts.push({ id, name, role, code, status: "pending_approval" });
+      state.profile.chats[id] = [];
+      state.profile.activeChatId = id;
+      document.getElementById("contactCodeInput").value = "";
+      document.getElementById("codeContactAlias").value = "";
+      saveState();
+      renderMessenger();
     };
     document.getElementById("btnSendChat").onclick = async () => {
-      const i = document.getElementById("chatInput"), txt = i.value.trim(); if (!txt) return;
-      const cid = state.profile.activeChatId, c = state.profile.contacts.find(x => x.id === cid);
+      const i = document.getElementById("chatInput");
+      const txt = i.value.trim();
+      if (!txt) return;
+      const cid = state.profile.activeChatId;
+      const c = state.profile.contacts.find(x => x.id === cid);
       state.profile.chats[cid].push({ sender: "out", text: txt });
       if (cid === "c_ai") {
         const last = state.profile.scans[0];
-        state.profile.chats[cid].push({ sender: "in", text: last ? `${last.timestamp}: ${last.tone}% · ${last.spasm}. ${t("diagOk")}` : t("aiWelcome") });
+        state.profile.chats[cid].push({
+          sender: "in",
+          text: last ? `${last.timestamp}: ${last.tone}% · ${last.spasm}. ${t("diagOk")}` : t("aiWelcome")
+        });
       } else if (c?.code) {
-        await sendCloudPacket(c.code, { type: "chat_message", fromCode: state.profile.personalCode, fromName: state.profile.fullName || state.profile.personalCode, text: txt });
+        await sendCloudPacket(c.code, {
+          type: "chat_message",
+          fromCode: state.profile.personalCode,
+          fromName: state.profile.fullName || state.profile.personalCode,
+          text: txt
+        });
       }
-      i.value = ""; saveState(); renderMessenger();
+      i.value = "";
+      saveState();
+      renderMessenger();
     };
     document.getElementById("btnSendSummaryReport").onclick = async () => {
-      const l = state.profile.scans[0], msg = l ? `${l.tone}% · ${l.spasm}` : "--", cid = state.profile.activeChatId, c = state.profile.contacts.find(x => x.id === cid);
+      const l = state.profile.scans[0];
+      const msg = l ? `${l.tone}% · ${l.spasm}` : "--";
+      const cid = state.profile.activeChatId;
+      const c = state.profile.contacts.find(x => x.id === cid);
       state.profile.chats[cid].push({ sender: "out", text: msg });
-      if (c?.code && c.id !== "c_ai") await sendCloudPacket(c.code, { type: "chat_message", fromCode: state.profile.personalCode, text: msg });
-      saveState(); renderMessenger();
+      if (c?.code && c.id !== "c_ai") {
+        await sendCloudPacket(c.code, { type: "chat_message", fromCode: state.profile.personalCode, text: msg });
+      }
+      saveState();
+      renderMessenger();
     };
 
-    document.getElementById("btnSaveBaseline").onclick = () => { state.profile.baselineNotes = document.getElementById("baselineNotesInput").value; saveState(); document.getElementById("baselineSavedBadge").textContent = t("ticketSavedMsg"); };
+    document.getElementById("btnSaveBaseline").onclick = () => {
+      state.profile.baselineNotes = document.getElementById("baselineNotesInput").value;
+      saveState();
+      document.getElementById("baselineSavedBadge").textContent = t("ticketSavedMsg");
+    };
     document.getElementById("btnSaveProfileData").onclick = () => {
       const p = state.profile;
-      p.fullName = document.getElementById("profFullName").value.trim(); p.phone = document.getElementById("profPhone").value.trim();
-      p.email = document.getElementById("profEmail").value.trim(); p.occupation = document.getElementById("profOccupation").value.trim();
-      p.heightCm = document.getElementById("profHeight").value.trim(); p.weightKg = document.getElementById("profWeight").value.trim();
-      p.completed = !!(p.fullName && p.email && p.occupation); saveState(); renderAll(); toast(t("ticketSavedMsg"));
+      p.fullName = document.getElementById("profFullName").value.trim();
+      p.phone = document.getElementById("profPhone").value.trim();
+      p.email = document.getElementById("profEmail").value.trim();
+      p.occupation = document.getElementById("profOccupation").value.trim();
+      p.heightCm = document.getElementById("profHeight").value.trim();
+      p.weightKg = document.getElementById("profWeight").value.trim();
+      p.completed = !!(p.fullName && p.email && p.occupation);
+      saveState();
+      renderAll();
+      toast(t("ticketSavedMsg"));
     };
-    document.getElementById("btnCopyPersonalCode").onclick = () => { if (!state.profile.completed) return; navigator.clipboard?.writeText(state.profile.personalCode).catch(() => {}); toast(t("copiedMsg")); };
+    document.getElementById("btnCopyPersonalCode").onclick = () => {
+      if (!state.profile.completed) return;
+      navigator.clipboard?.writeText(state.profile.personalCode).catch(() => {});
+      toast(t("copiedMsg"));
+    };
     document.getElementById("themeSelect").onchange = e => { state.settings.theme = e.target.value; saveState(); renderAll(); };
     document.getElementById("langSelect").onchange = e => { state.settings.lang = e.target.value; saveState(); renderAll(); };
-    document.getElementById("btnExportJson").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "capillaryvision-pulse.json"; a.click(); };
-    document.getElementById("btnDeleteAllData").onclick = () => { localStorage.removeItem(STORAGE_KEY); state = createDefaultState(); saveState(); renderAll(); document.getElementById("splashOverlay").classList.remove("hidden"); };
+    document.getElementById("btnExportJson").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "capillaryvision-pulse.json";
+      a.click();
+    };
+    document.getElementById("btnDeleteAllData").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      saveState();
+      renderAll();
+      document.getElementById("splashOverlay").classList.remove("hidden");
+    };
 
-    recordAppDay(); ensureAiWelcome();
+    recordAppDay();
+    ensureAiWelcome();
     if (state.gdprAccepted) document.getElementById("splashOverlay").classList.add("hidden");
-    renderSudoku(); updateGatekeeper(); setupReminder(); renderAll(); switchTab(state.activeTab || "scan");
+    renderSudoku();
+    updateGatekeeper();
+    setupReminder();
+    renderAll();
+    switchTab(state.activeTab || "scan");
+    pollCloud();
+    cloudPollTimer = setInterval(pollCloud, 3000);
   </script>
 </body>
 </html>
