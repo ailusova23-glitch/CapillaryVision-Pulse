@@ -601,7 +601,7 @@
       <p class="muted">Коротка інструкція з використання платформи:</p>
       <ul style="margin:10px 0 0; padding-left:20px; font-size:0.92rem;">
         <li><strong>Сканування:</strong> підтвердіть фіксацію макролінзи та пальця, щоб запустити 30-секундний аналіз.</li>
-        <li><strong>Історія та діагностика:</strong> усі вимірювання зберігаються локально на вашому пристрої.</li>
+        <li><strong>Історія та діагностика:</strong> усі вимірювання зберігаються локально на вашому пристрої та доступні у медичному PDF-звіті (навіть без скріншотів).</li>
         <li><strong>Заклади та спеціалісти:</strong> довідник включає кардіологію, ангіологію, флебологію, психологію та спортивну медицину в Україні та сусідніх країнах.</li>
         <li><strong>Аудіорелакс:</strong> спочатку оберіть таймер, потім частоту або звук природи.</li>
         <li><strong>Конфіденційність:</strong> дані сканувань не передаються третім особам без вашої дії.</li>
@@ -653,7 +653,7 @@
     </div>
   </div>
 
-  <!-- Верхня панель -->
+  <!-- Верхня панель (без кнопки Профіль — доступ через меню з трьох смужок) -->
   <header class="topbar">
     <div class="brand">
       <button class="icon-btn" id="btnToggleMenu" aria-label="Відкрити або згорнути меню" aria-expanded="true">☰</button>
@@ -670,7 +670,6 @@
       <button class="ghost" id="btnEnableNotifications" aria-label="Сповіщення та запити на чат">
         🔔 <span id="notifBtnLabel">Сповіщення</span> <span class="notif-counter-badge" id="notifBadgeCount">0</span>
       </button>
-      <button class="primary" id="btnQuickProfile">Профіль</button>
     </div>
   </header>
 
@@ -859,9 +858,10 @@
         <div class="row" style="justify-content:space-between;">
           <div>
             <h2>Історія сканувань та вимірювань</h2>
-            <p class="muted" style="margin:0;">Зберігається лише на цьому пристрої.</p>
+            <p class="muted" style="margin:0;">Зберігається лише на цьому пристрої. Медичний PDF-звіт доступний навіть без скріншотів.</p>
           </div>
           <div class="row">
+            <button class="primary" id="btnExportMedicalPdfHistory">📄 Завантажити PDF-звіт</button>
             <select id="historyFilter" aria-label="Фільтр історії сканувань" style="width:auto;">
               <option value="all">Усі сеанси</option>
               <option value="normal">Стабільний тонус</option>
@@ -883,8 +883,13 @@
 
       <!-- 3. ДІАГНОСТИКА СУДИН -->
       <section id="tab-diagnostics" class="panel" style="display:none;">
-        <h2>Морфологічний та функціональний аналіз капілярів</h2>
-        <p class="muted">Показники формуються локально після кожного сканування.</p>
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2>Морфологічний та функціональний аналіз капілярів</h2>
+            <p class="muted" style="margin:0;">Показники формуються локально після кожного сканування.</p>
+          </div>
+          <button class="primary" id="btnExportMedicalPdfDiag">📄 Медичний PDF-звіт</button>
+        </div>
 
         <div class="grid-3 mt-16">
           <div class="card"><div class="muted">СУДИННИЙ БІО-ВІК</div><div class="metric-val" id="diagBioAge">--</div></div>
@@ -914,7 +919,10 @@
             <h2 id="clinicsHeading">Медичні заклади та центри (Україна та сусідні країни)</h2>
             <p class="muted" id="clinicsSubtitle" style="margin:0;">Оберіть місто, спеціалізацію (кардіологія, флебологія, психологія, спорт), вид установи та критерій.</p>
           </div>
-          <button class="ghost" id="btnCopyReportForClinic">Скопіювати мій звіт для прийому</button>
+          <div class="row">
+            <button class="ghost" id="btnExportMedicalPdfClinic">📄 PDF-звіт для прийому</button>
+            <button class="ghost" id="btnCopyReportForClinic">Скопіювати мій звіт для прийому</button>
+          </div>
         </div>
 
         <div class="card mt-16">
@@ -1159,6 +1167,7 @@
               </div>
               <div class="row">
                 <button class="ghost" id="btnSendSummaryReport" style="padding:6px 12px; font-size:0.84rem;">Сформувати звіт</button>
+                <button class="ghost" id="btnExportMedicalPdfChat" style="padding:6px 12px; font-size:0.84rem;">PDF-звіт</button>
                 <button class="danger" id="btnDeleteActiveChat" style="padding:6px 12px; font-size:0.84rem; display:none;">Видалити чат</button>
               </div>
             </div>
@@ -1279,6 +1288,7 @@
             </label>
 
             <div class="row mt-16">
+              <button class="primary" id="btnExportMedicalPdfSettings">📄 Медичний PDF-звіт</button>
               <button class="ghost" id="btnExportJson">Завантажити дані (JSON)</button>
               <button class="danger" id="btnDeleteAllData">Видалити всі дані</button>
             </div>
@@ -1824,6 +1834,263 @@
       box._t = setTimeout(() => box.classList.remove("show"), 3500);
     }
 
+    function computeBmiText(prof) {
+      const h = Number(prof.heightCm) / 100;
+      const w = Number(prof.weightKg);
+      if (h > 0 && w > 0) return `${(w / (h * h)).toFixed(1)} кг/м²`;
+      return "Не вказано";
+    }
+
+    function buildMedicalPdfHtml() {
+      const prof = state.profile;
+      const scans = Array.isArray(prof.scans) ? prof.scans : [];
+      const latest = scans[0] || null;
+      const generatedAt = nowStamp();
+      const bmi = computeBmiText(prof);
+      const hasScans = scans.length > 0;
+
+      const avgTone = hasScans
+        ? Math.round(scans.reduce((acc, s) => acc + Number(s.tone || 0), 0) / scans.length) + "%"
+        : "Немає даних";
+      const avgBioAge = hasScans
+        ? (scans.reduce((acc, s) => acc + Number(s.bioAge || 0), 0) / scans.length).toFixed(1) + " р."
+        : "Немає даних";
+
+      const scanRowsHtml = hasScans
+        ? scans.slice(0, 20).map((s, idx) => `
+            <tr>
+              <td>#${scans.length - idx}</td>
+              <td>${escapeHtml(s.timestamp || s.dateISO || "—")}</td>
+              <td><strong>${escapeHtml(String(s.tone))}%</strong></td>
+              <td>${escapeHtml(String(s.bioAge))} р.</td>
+              <td>${escapeHtml(s.spasm || "—")}</td>
+              <td>${escapeHtml(s.mood || "Не вказано")}</td>
+            </tr>
+          `).join("")
+        : `
+            <tr>
+              <td colspan="6" style="text-align:center; color:#6b7280; padding:16px;">
+                Інструментальні скріншоти та вимірювання капілярів ще не зафіксовано на пристрої. Звіт сформовано як первинний протокол самоконтролю.
+              </td>
+            </tr>
+          `;
+
+      const tasksDone = (prof.tasks || []).filter(t => t.done).length;
+      const tasksTotal = (prof.tasks || []).length;
+      const habitsSummary = (prof.habits || []).map(h => `${escapeHtml(h.title)}: ${h.count}`).join(" · ") || "Немає";
+
+      return `<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Медичний звіт — CapillaryVision Pulse</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+      color: #1f1418;
+      background: #ffffff;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid #881337;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .brand { font-size: 22px; font-weight: 800; color: #881337; margin: 0; }
+    .sub { color: #5c4048; font-size: 12px; margin-top: 4px; }
+    .meta-box { text-align: right; font-size: 12px; color: #4b5563; }
+    .status-banner {
+      border-left: 4px solid ${hasScans ? "#059669" : "#d97706"};
+      background: ${hasScans ? "#ecfdf5" : "#fffbeb"};
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      border: 1px solid #e5d4d9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fdf9fa;
+    }
+    .card-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #881337; font-weight: 700; margin-bottom: 6px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .kpi { border: 1px solid #e5d4d9; border-radius: 10px; padding: 10px; text-align: center; }
+    .kpi-val { font-size: 18px; font-weight: 800; color: #881337; }
+    .kpi-lbl { font-size: 11px; color: #6b7280; margin-top: 2px; }
+    h2 { font-size: 14px; color: #881337; margin: 18px 0 8px; border-bottom: 1px solid #f3e5e9; padding-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    th, td { border: 1px solid #e5d4d9; padding: 8px 10px; text-align: left; }
+    th { background: #4c0519; color: #ffffff; font-weight: 700; }
+    .doctor-box {
+      border: 1px dashed #881337;
+      border-radius: 10px;
+      padding: 14px;
+      min-height: 92px;
+      margin-top: 8px;
+      background: #fffdfd;
+    }
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid #e5d4d9;
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .print-actions {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .print-actions button {
+      background: #881337;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .print-actions button.sec { background: #374151; }
+    @media print {
+      body { padding: 0; }
+      .print-actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-actions">
+    <button onclick="window.print()">Зберегти / Друк PDF</button>
+    <button class="sec" onclick="window.close()">Закрити</button>
+  </div>
+
+  <div class="header">
+    <div>
+      <h1 class="brand">CapillaryVision Pulse</h1>
+      <div class="sub">Медичний витяг превентивного самоконтролю мікроциркуляції</div>
+    </div>
+    <div class="meta-box">
+      <div><strong>Дата формування:</strong> ${escapeHtml(generatedAt)}</div>
+      <div><strong>Код пацієнта:</strong> ${escapeHtml(prof.personalCode || "—")}</div>
+    </div>
+  </div>
+
+  <div class="status-banner">
+    ${hasScans
+      ? `<strong>Статус даних:</strong> Зафіксовано ${scans.length} локальних вимірювань. Останній тонус: <strong>${escapeHtml(String(latest.tone))}%</strong>, судинний біо-вік: <strong>${escapeHtml(String(latest.bioAge))} р.</strong>, спазм: <strong>${escapeHtml(latest.spasm || "—")}</strong>.`
+      : `<strong>Статус даних:</strong> Скріншоти капілярів та інструментальні вимірювання ще не завантажено. Документ сформовано як первинний бланк для консультації лікаря — без помилок та обмежень завантаження.`
+    }
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Дані пацієнта / користувача</div>
+      <div><strong>ПІБ / Ім'я:</strong> ${escapeHtml(prof.fullName || "Не вказано")}</div>
+      <div><strong>Телефон:</strong> ${escapeHtml(prof.phone || "Не вказано")}</div>
+      <div><strong>Пошта:</strong> ${escapeHtml(prof.email || "Не вказано")}</div>
+      <div><strong>Сфера / діяльність:</strong> ${escapeHtml(prof.occupation || "Не вказано")}</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Антропометрія та стан</div>
+      <div><strong>Зріст / Маса:</strong> ${escapeHtml(prof.heightCm ? prof.heightCm + " см" : "—")} / ${escapeHtml(prof.weightKg ? prof.weightKg + " кг" : "—")}</div>
+      <div><strong>BMI:</strong> ${escapeHtml(bmi)}</div>
+      <div><strong>Поточне самопочуття:</strong> ${escapeHtml(prof.mood || "Не вказано")}</div>
+      <div><strong>Завдання / звички:</strong> ${tasksDone}/${tasksTotal} завдань · ${habitsSummary}</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-val">${latest ? escapeHtml(String(latest.tone)) + "%" : "—"}</div>
+      <div class="kpi-lbl">Останній тонус</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">${avgTone}</div>
+      <div class="kpi-lbl">Середній тонус</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">${avgBioAge}</div>
+      <div class="kpi-lbl">Середній біо-вік</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">${scans.length}</div>
+      <div class="kpi-lbl">Кількість сканів</div>
+    </div>
+  </div>
+
+  <h2>Початкові нотатки та скарги</h2>
+  <div class="card">${escapeHtml(prof.baselineNotes || "Нотатки не додано.")}</div>
+
+  <h2>Історія вимірювань</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>Дата та час</th>
+        <th>Тонус</th>
+        <th>Біо-вік</th>
+        <th>Спазм</th>
+        <th>Стан</th>
+      </tr>
+    </thead>
+    <tbody>${scanRowsHtml}</tbody>
+  </table>
+
+  <h2>Висновок та рекомендації лікаря</h2>
+  <div class="doctor-box">
+    <div style="color:#6b7280; font-size:12px;">Місце для запису фахівця (кардіолога, ангіолога, флеболога або терапевта), дата та підпис:</div>
+  </div>
+
+  <div class="footer-note">
+    <strong>Медичне застереження:</strong> Звіт сформовано локально у вебдодатку CapillaryVision Pulse для превентивного самоконтролю та не є остаточним клінічним діагнозом.
+  </div>
+</body>
+</html>`;
+    }
+
+    function exportMedicalPdfReport(sourceLabel = "звіт") {
+      const html = buildMedicalPdfHtml();
+      const win = window.open("", "_blank", "width=920,height=740");
+      if (win && win.document) {
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+        win.focus();
+        setTimeout(() => {
+          try { win.print(); } catch {}
+        }, 350);
+        showToast(`Медичний PDF-звіт (${sourceLabel}) підготовлено до збереження.`);
+        return;
+      }
+
+      // Резервний варіант, якщо браузер заблокував нове вікно
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `CapillaryVision-Medical-Report-${new Date().toISOString().slice(0, 10)}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Звіт завантажено у форматі HTML (відкрийте та натисніть «Друк -> PDF»).");
+    }
+
     function renderNotificationBadgeAndInbox() {
       const count = Number(state.unreadNotificationsCount || 0);
       const badge = document.getElementById("notifBadgeCount");
@@ -2165,7 +2432,6 @@
       document.getElementById("settingsHeading").textContent = pack.settingsHeading;
       if (pack.settingsSubtitle) document.getElementById("settingsSubtitle").textContent = pack.settingsSubtitle;
       if (pack.notifBtn) document.getElementById("notifBtnLabel").textContent = pack.notifBtn;
-      if (pack.profileBtn) document.getElementById("btnQuickProfile").textContent = pack.profileBtn;
       if (pack.restBtn) document.getElementById("btnOpenRestManual").textContent = pack.restBtn;
       document.getElementById("btnSplashInstall").textContent = pack.installBtn;
       document.getElementById("btnEnterApp").textContent = pack.enterBtn;
@@ -2260,11 +2526,13 @@
           <button class="ghost" id="btnResultRest">Режим відпочинку</button>
           <button class="ghost" id="btnResultDiag">Діагностика судин</button>
           <button class="ghost" id="btnResultClinics">Підібрати заклад</button>
+          <button class="primary" id="btnResultPdf">📄 PDF-звіт</button>
         </div>
       `;
       document.getElementById("btnResultRest").onclick = () => openRestModal(`Тонус ${entry.tone}%, спазм "${entry.spasm}". Рекомендуємо паузу відновлення.`);
       document.getElementById("btnResultDiag").onclick = () => switchTab("diagnostics");
       document.getElementById("btnResultClinics").onclick = () => switchTab("clinics");
+      document.getElementById("btnResultPdf").onclick = () => exportMedicalPdfReport("сканування");
 
       speakText(`Аналіз завершено. Тонус ${entry.tone} відсотків, біо-вік ${entry.bioAge} років, спазм: ${entry.spasm}.`, true);
 
@@ -2439,8 +2707,9 @@
       const filtered = state.profile.scans.filter(s => filter === "normal" ? s.tone >= 75 : filter === "elevated" ? s.tone < 75 : true);
       const list = document.getElementById("historyList");
       list.innerHTML = "";
-      if (!filtered.length) { list.innerHTML = `<div class="card muted">Сеансів поки немає.</div>`; }
-      else {
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card muted">Сеансів поки немає. Ви можете сформувати первинний медичний PDF-звіт кнопкою вище — він завантажиться без скріншотів.</div>`;
+      } else {
         filtered.forEach(s => {
           const el = document.createElement("div"); el.className = "card row"; el.style.justifyContent = "space-between";
           el.innerHTML = `
@@ -2511,7 +2780,7 @@
         document.getElementById("diagBioAge").textContent = "--";
         document.getElementById("diagTone").textContent = "--";
         document.getElementById("diagSpasm").textContent = "--";
-        document.getElementById("diagSummaryText").textContent = "Виконайте сканування, щоб отримати актуальні показники.";
+        document.getElementById("diagSummaryText").textContent = "Виконайте сканування, щоб отримати актуальні показники (або сформуйте первинний PDF-звіт без скріншотів).";
       } else {
         document.getElementById("diagBioAge").textContent = `${latest.bioAge} р.`;
         document.getElementById("diagTone").textContent = `${latest.tone}%`;
@@ -3154,9 +3423,7 @@
       document.getElementById("profHeight").value = prof.heightCm || "";
       document.getElementById("profWeight").value = prof.weightKg || "";
 
-      const h = Number(prof.heightCm) / 100;
-      const w = Number(prof.weightKg);
-      document.getElementById("profBmiValue").textContent = h > 0 && w > 0 ? `${(w / (h * h)).toFixed(1)} кг/м²` : "--";
+      document.getElementById("profBmiValue").textContent = computeBmiText(prof);
 
       document.getElementById("personalCodeLocked").style.display = prof.completed ? "none" : "block";
       document.getElementById("personalCodeUnlocked").style.display = prof.completed ? "block" : "none";
@@ -3275,7 +3542,6 @@
     };
 
     document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
-    document.getElementById("btnQuickProfile").onclick = () => switchTab("settings");
     document.getElementById("btnOpenRestManual").onclick = () => openRestModal("Ручна пауза відновлення для зняття напруги.");
     document.getElementById("btnCloseRest").onclick = () => document.getElementById("restOverlay").classList.add("hidden");
     document.getElementById("btnGoAudioFromRest").onclick = () => { document.getElementById("restOverlay").classList.add("hidden"); switchTab("audio"); };
@@ -3329,6 +3595,12 @@
     document.getElementById("historyFilter").onchange = renderHistory;
     document.getElementById("btnClearHistory").onclick = () => { state.profile.scans = []; saveState(); renderAll(); };
     document.getElementById("forecastMonths").oninput = renderDiagnostics;
+
+    document.getElementById("btnExportMedicalPdfHistory").onclick = () => exportMedicalPdfReport("історія");
+    document.getElementById("btnExportMedicalPdfDiag").onclick = () => exportMedicalPdfReport("діагностика");
+    document.getElementById("btnExportMedicalPdfClinic").onclick = () => exportMedicalPdfReport("для прийому");
+    document.getElementById("btnExportMedicalPdfChat").onclick = () => exportMedicalPdfReport("месенджер");
+    document.getElementById("btnExportMedicalPdfSettings").onclick = () => exportMedicalPdfReport("налаштування");
 
     document.getElementById("clinicCitySelect").onchange = e => {
       state.settings.selectedCity = e.target.value;
